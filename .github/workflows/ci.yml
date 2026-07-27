@@ -12,12 +12,16 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            showcase/package-lock.json
       - run: npm ci
+      - run: npm ci --prefix showcase
       - run: npm run build
       - run: npm test
       - run: npm run showcase:build
