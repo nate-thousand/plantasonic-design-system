@@ -5,6 +5,19 @@ export function renderBsLists(): string {
   return bsSection(
     'Lists',
     'List groups — default, flush, and interactive.',
+    {
+      purpose: 'Vertical stacks of uniform rows — device lists, queue entries, settings indexes.',
+      usage: 'Bootstrap list-group markup (getbootstrap.com/docs/5.0/components/list-group). Rows sit on raised surface with subtle borders; the active row uses the same tokens as nav selection.',
+      dos: [
+        'Use list-group-item-action for rows that navigate or select — it brings hover and focus states',
+        'Use the flush variant inside cards and panels so borders do not double up',
+        'Mark the active row with aria-current or aria-selected, not color alone',
+      ],
+      donts: [
+        'Use lists for tabular data — three or more aligned columns is a table',
+        'Make some rows interactive and others static in one group — split the group instead',
+      ],
+    },
     `${renderListGroup()}${renderFlush()}${renderInteractive()}`,
   );
 }

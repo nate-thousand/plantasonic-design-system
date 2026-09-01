@@ -18,7 +18,13 @@ for (const [path, cssVar] of Object.entries(CSS_VAR_NAME)) {
   const scssName = '$ds-' + path.replace(/\./g, '-');
   const value = dark.resolved.get(path);
   if (value === undefined) continue;
-  lines.push(`${scssName}: var(${cssVar});`);
+  // Breakpoints must be literal values — CSS custom properties cannot be
+  // used inside @media queries.
+  if (path.startsWith('breakpoint.')) {
+    lines.push(`${scssName}: ${value};`);
+  } else {
+    lines.push(`${scssName}: var(${cssVar});`);
+  }
 }
 
 writeFileSync(OUT, lines.join('\n') + '\n', 'utf8');

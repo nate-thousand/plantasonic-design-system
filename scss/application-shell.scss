@@ -3,6 +3,8 @@
  * Extends navigation-framework with docks, overlays, notifications, and app shell grid.
  */
 
+@import 'tokens.generated';
+
 // ── Application Shell root ────────────────────────────────────────────────────
 
 .ps-app-shell {
@@ -28,10 +30,10 @@
 
 .ps-app-dock {
   display: flex;
-  gap: var(--ds-space-1);
+  gap: var(--ds-space-4);
   background: var(--ds-color-surface-dock);
   border: 1px solid var(--ds-color-border-subtle);
-  padding: var(--ds-space-1);
+  padding: var(--ds-space-4);
   z-index: 5;
 
   &--bottom {
@@ -69,12 +71,12 @@
 
   &--floating {
     position: absolute;
-    bottom: calc(var(--ps-dock-height) + var(--ds-space-3));
+    bottom: calc(var(--ps-dock-height) + var(--ds-space-16));
     left: 50%;
     transform: translateX(-50%);
     border-radius: var(--ds-radius-pill);
     box-shadow: var(--ps-shadow-overlay);
-    padding: var(--ds-space-1) var(--ds-space-2);
+    padding: var(--ds-space-4) var(--ds-space-8);
   }
 
   &--hidden { display: none; }
@@ -95,7 +97,8 @@
     transition: background var(--ds-transition-fast);
 
     &:hover,
-    &--active {
+    &--active,
+    &[aria-pressed='true'] {
       background: var(--ds-color-surface-overlay);
       color: var(--ds-color-text-accent);
     }
@@ -135,7 +138,7 @@
 
 .ps-app-panel__actions {
   display: flex;
-  gap: var(--ds-space-1);
+  gap: var(--ds-space-4);
   margin-left: auto;
 }
 
@@ -144,7 +147,7 @@
   background: transparent;
   color: var(--ds-color-text-muted);
   cursor: pointer;
-  padding: 0 var(--ds-space-1);
+  padding: 0 var(--ds-space-4);
   border-radius: var(--ds-radius-xs);
   font-size: var(--ds-font-size-caption);
 
@@ -174,7 +177,8 @@
   opacity: 0;
   transition: opacity var(--ds-transition-base);
 
-  &--open {
+  &--open,
+  &[aria-expanded='true'] {
     pointer-events: auto;
     opacity: 1;
   }
@@ -194,26 +198,27 @@
     background: var(--ds-color-surface-raised);
     border: 1px solid var(--ds-color-border-subtle);
     border-radius: var(--ds-radius-lg);
-    padding: var(--ds-space-4);
+    padding: var(--ds-space-24);
     box-shadow: var(--ps-shadow-overlay);
     transition: transform var(--ds-transition-base) var(--ds-ease-out);
   }
 
-  &--open &__dialog { transform: translate(-50%, -50%) scale(1); }
+  &--open &__dialog,
+  &[aria-expanded='true'] &__dialog { transform: translate(-50%, -50%) scale(1); }
 
   &__title {
     font-size: var(--ds-font-size-body);
     font-weight: var(--ds-font-weight-label);
-    margin: 0 0 var(--ds-space-2);
+    margin: 0 0 var(--ds-space-8);
   }
 
   &__message {
     font-size: var(--ds-font-size-body-sm);
     color: var(--ds-color-text-secondary);
-    margin: 0 0 var(--ds-space-3);
+    margin: 0 0 var(--ds-space-16);
   }
 
-  &__actions { display: flex; gap: var(--ds-space-2); justify-content: flex-end; }
+  &__actions { display: flex; gap: var(--ds-space-8); justify-content: flex-end; }
 
   &__drawer {
     position: absolute;
@@ -222,7 +227,7 @@
     width: min(20rem, 85%);
     background: var(--ds-color-surface-raised);
     border: 1px solid var(--ds-color-border-subtle);
-    padding: var(--ds-space-4);
+    padding: var(--ds-space-24);
     box-shadow: var(--ps-shadow-sidebar);
     transform: translateX(100%);
     transition: transform var(--ds-transition-base) var(--ds-ease-out);
@@ -230,7 +235,8 @@
 
   &--drawer.ps-app-overlay--right &__drawer { right: 0; }
   &--drawer.ps-app-overlay--left &__drawer { left: 0; transform: translateX(-100%); }
-  &--open.ps-app-overlay--drawer &__drawer { transform: translateX(0); }
+  &--open.ps-app-overlay--drawer &__drawer,
+  &[aria-expanded='true'].ps-app-overlay--drawer &__drawer { transform: translateX(0); }
 
   &__popover,
   &__menu {
@@ -241,7 +247,7 @@
     background: var(--ds-color-surface-raised);
     border: 1px solid var(--ds-color-border-subtle);
     border-radius: var(--ds-radius-default);
-    padding: var(--ds-space-2);
+    padding: var(--ds-space-8);
     box-shadow: var(--ps-shadow-overlay);
     font-size: var(--ds-font-size-body-sm);
   }
@@ -249,7 +255,7 @@
   &__menu-item {
     display: block;
     width: 100%;
-    padding: var(--ds-space-2) var(--ds-space-3);
+    padding: var(--ds-space-8) var(--ds-space-16);
     border: 0;
     background: transparent;
     text-align: left;
@@ -267,7 +273,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--ds-space-2);
+    gap: var(--ds-space-8);
     background: var(--ds-color-overlay-backdrop);
     color: var(--ds-color-text-primary);
   }
@@ -277,12 +283,12 @@
 
 .ps-app-notification-host {
   position: absolute;
-  top: var(--ds-space-3);
-  right: var(--ds-space-3);
+  top: var(--ds-space-16);
+  right: var(--ds-space-16);
   z-index: 110;
   display: flex;
   flex-direction: column;
-  gap: var(--ds-space-2);
+  gap: var(--ds-space-8);
   max-width: min(22rem, 90%);
   pointer-events: none;
 }
@@ -290,8 +296,8 @@
 .ps-app-notification {
   display: flex;
   align-items: flex-start;
-  gap: var(--ds-space-2);
-  padding: var(--ds-space-3);
+  gap: var(--ds-space-8);
+  padding: var(--ds-space-16);
   background: var(--ds-color-surface-raised);
   border: 1px solid var(--ds-color-border-default);
   border-radius: var(--ds-radius-default);
@@ -312,7 +318,7 @@
     height: 4px;
     background: var(--ds-color-surface-input);
     border-radius: var(--ds-radius-pill);
-    margin-top: var(--ds-space-1);
+    margin-top: var(--ds-space-4);
     overflow: hidden;
     > div { height: 100%; background: var(--ds-color-primary); transition: width var(--ds-transition-base); }
   }
@@ -324,7 +330,7 @@
     cursor: pointer;
     font-size: 1.1rem;
     line-height: 1;
-    padding: 0 var(--ds-space-1);
+    padding: 0 var(--ds-space-4);
     margin-left: auto;
     &:hover { color: var(--ds-color-text-primary); }
   }
@@ -337,7 +343,7 @@
 
 // ── Responsive layout engine ──────────────────────────────────────────────────
 
-@media (max-width: 992px) {
+@media (max-width: $ds-breakpoint-lg) {
   .ps-app-shell {
     grid-template-columns: 0 1fr 0;
     .ps-app-dock--left,
@@ -345,7 +351,8 @@
   }
 }
 
-@media (min-width: 1600px) {
+// Was 1600px; aligned to the xxl breakpoint token (1400px).
+@media (min-width: $ds-breakpoint-xxl) {
   .ps-app-shell .ps-shell {
     --ps-shell-inspector-width: 320px;
   }
@@ -355,8 +362,27 @@ html[data-ds-reduced-motion] {
   .ps-app-overlay,
   .ps-app-overlay__dialog,
   .ps-app-overlay__drawer,
-  .ps-app-notification {
+  .ps-app-dock__item,
+  .ps-app-notification,
+  .ps-app-notification__progress > div {
     animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-app-overlay,
+  .ps-app-overlay__dialog,
+  .ps-app-overlay__drawer,
+  .ps-app-dock__item,
+  .ps-app-notification,
+  .ps-app-notification__progress > div {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  // Dialog entrance scale reads as motion; land in the open state directly.
+  .ps-app-overlay__dialog {
+    transform: translate(-50%, -50%) scale(1);
   }
 }

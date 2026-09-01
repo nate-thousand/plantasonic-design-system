@@ -1,3 +1,4 @@
+import { icon } from '../../lib/icons';
 import { demoShell, navComponent, navSection } from '../../lib/nav-framework-ui';
 
 export function renderNavOverview(): string {
@@ -74,15 +75,15 @@ export function renderNavSidebar(): string {
       a11y: ['role="group" on sections', 'Active state on current item', 'Min touch target 44px'],
     },
     `
-    <div style="max-width:16rem;border:1px solid var(--ds-color-border-subtle);border-radius:var(--ds-radius-lg);padding:var(--ds-space-2);background:var(--ds-color-surface-nav)">
+    <div style="max-width:16rem;border:1px solid var(--ds-color-border-subtle);border-radius:var(--ds-radius-lg);padding:var(--ds-space-8);background:var(--ds-color-surface-nav)">
       <div class="ps-nav-group"><div class="ps-nav-group__label">Perform</div>
-        <button type="button" class="ps-nav-item ps-nav-item--active ps-nav-item--favorite"><span class="ps-nav-item__icon">◉</span>Stage</button>
-        <button type="button" class="ps-nav-item"><span class="ps-nav-item__icon">▤</span>Mixer</button>
+        <button type="button" class="ps-nav-item ps-nav-item--active ps-nav-item--favorite"><span class="ps-nav-item__icon">${icon('waveform', 'sm')}</span>Stage</button>
+        <button type="button" class="ps-nav-item"><span class="ps-nav-item__icon">${icon('sliders-horizontal', 'sm')}</span>Mixer</button>
         <button type="button" class="ps-nav-item ps-nav-item--nested">Inputs</button>
         <button type="button" class="ps-nav-item ps-nav-item--nested">Outputs</button>
       </div>
       <div class="ps-nav-group"><div class="ps-nav-group__label">Create</div>
-        <button type="button" class="ps-nav-item"><span class="ps-nav-item__icon">▦</span>Presets<span class="ps-nav-item__badge">12</span></button>
+        <button type="button" class="ps-nav-item"><span class="ps-nav-item__icon">${icon('leaf', 'sm')}</span>Presets<span class="ps-nav-item__badge">12</span></button>
       </div>
     </div>`,
   );
@@ -99,10 +100,10 @@ export function renderNavRail(): string {
     },
     `
     <nav class="ps-nav-rail" aria-label="Icon navigation" style="min-height:14rem">
-      <button type="button" class="ps-nav-rail__item ps-nav-rail__item--active" data-ps-rail-item data-tooltip="Stage" aria-current="page">◉</button>
-      <button type="button" class="ps-nav-rail__item" data-ps-rail-item data-tooltip="Mixer">▤</button>
-      <button type="button" class="ps-nav-rail__item" data-ps-rail-item data-tooltip="Presets">▦</button>
-      <button type="button" class="ps-nav-rail__item" data-ps-rail-item data-tooltip="Settings">⚙</button>
+      <button type="button" class="ps-nav-rail__item ps-nav-rail__item--active" data-ps-rail-item data-tooltip="Stage" aria-label="Stage" aria-current="page">${icon('waveform')}</button>
+      <button type="button" class="ps-nav-rail__item" data-ps-rail-item data-tooltip="Mixer" aria-label="Mixer">${icon('sliders-horizontal')}</button>
+      <button type="button" class="ps-nav-rail__item" data-ps-rail-item data-tooltip="Presets" aria-label="Presets">${icon('leaf')}</button>
+      <button type="button" class="ps-nav-rail__item" data-ps-rail-item data-tooltip="Settings" aria-label="Settings">${icon('gear')}</button>
     </nav>`,
   );
 }
@@ -120,7 +121,7 @@ export function renderNavTopbar(): string {
     <header class="ps-shell__topbar" style="border:1px solid var(--ds-color-border-subtle);border-radius:var(--ds-radius-lg)">
       <h2 class="ps-topbar-title">Perform</h2>
       <ol class="ps-breadcrumbs"><li><a href="#">Workspace</a></li><li><a href="#">Perform</a></li><li>Main Stage</li></ol>
-      <div class="ps-search"><span class="ps-search__icon">⌕</span><input class="ps-search__input" placeholder="Search…" aria-label="Search" /></div>
+      <div class="ps-search"><span class="ps-search__icon">${icon('magnifying-glass', 'sm')}</span><input class="ps-search__input" placeholder="Search…" aria-label="Search" /></div>
       <div class="ps-topbar-actions">
         <button type="button" class="ps-shell__topbar-action">Commands <kbd>⌘K</kbd></button>
       </div>
@@ -140,9 +141,9 @@ export function renderNavDock(): string {
     `
     <footer class="ps-shell__dock" style="border:1px solid var(--ds-color-border-subtle);border-radius:var(--ds-radius-lg)">
       <div class="ps-transport" style="border:0;background:transparent;padding:0;min-height:auto">
-        <button type="button" class="ps-transport-btn ps-transport-btn--primary" aria-label="Play">▶</button>
-        <button type="button" class="ps-transport-btn" aria-label="Stop">■</button>
-        <button type="button" class="ps-transport-btn" aria-label="Record">●</button>
+        <button type="button" class="ps-transport-btn ps-transport-btn--primary" aria-label="Play">${icon('play')}</button>
+        <button type="button" class="ps-transport-btn" aria-label="Stop">${icon('stop')}</button>
+        <button type="button" class="ps-transport-btn" aria-label="Record">${icon('record')}</button>
       </div>
       <div class="ps-shell__status"><span class="ps-status-dot ps-status-dot--active"></span> 120 BPM · MIDI In</div>
     </footer>`,
@@ -177,6 +178,7 @@ export function renderNavWorkspace(): string {
       description: 'Single, split, inspector, fullscreen, and floating panel modes.',
       usage: 'ps-workspace with --split, --floating modifiers inside ps-shell__main',
       responsive: ['Split stacks on mobile'],
+      a11y: ['Workspace is the main landmark', 'Split panes remain in document order for tab navigation'],
     },
     `
     <div class="row g-3">
@@ -197,8 +199,8 @@ export function renderNavPanels(): string {
     },
     `
     <div class="ps-panel-stack" style="max-width:24rem">
-      <div class="ps-panel"><div class="ps-panel__header" tabindex="0" data-ps-panel-toggle>Mixer <span aria-hidden="true">▼</span></div><div class="ps-panel__body">Channel strips…</div></div>
-      <div class="ps-panel ps-panel--collapsed"><div class="ps-panel__header" tabindex="0" data-ps-panel-toggle>Effects <span aria-hidden="true">▶</span></div><div class="ps-panel__body">Effect chain…</div></div>
+      <div class="ps-panel"><div class="ps-panel__header" tabindex="0" data-ps-panel-toggle>Mixer ${icon('caret-down', 'sm')}</div><div class="ps-panel__body">Channel strips…</div></div>
+      <div class="ps-panel ps-panel--collapsed"><div class="ps-panel__header" tabindex="0" data-ps-panel-toggle>Effects ${icon('caret-right', 'sm')}</div><div class="ps-panel__body">Effect chain…</div></div>
       <div class="ps-panel ps-panel--detached"><div class="ps-panel__header" tabindex="0">Floating Panel</div><div class="ps-panel__body">Detached content</div><div class="ps-panel__resize" aria-hidden="true"></div></div>
     </div>`,
   );

@@ -18,10 +18,15 @@ export type NavItem = {
 export const NAV_GROUPS = [
   'Overview',
   'Foundations',
-  'Bootstrap',
-  'Navigation',
+  'Styles',
+  'Components · Actions',
+  'Components · Inputs',
+  'Components · Instrument',
+  'Components · Navigation',
+  'Components · Containment',
+  'Components · Feedback',
   'Application Shell',
-  'Reference',
+  'Develop',
 ] as const;
 
 export const SHELL_CATEGORIES = [
@@ -73,27 +78,61 @@ export const BOOTSTRAP_CATEGORIES = [
 
 export const NAV: NavItem[] = [
   { id: 'overview', label: 'Overview', group: 'Overview', keywords: ['home', 'version', 'stats', 'search'] },
-  { id: 'tokens', label: 'Design Tokens', group: 'Foundations', keywords: ['catalog', 'variables', 'css'] },
-  { id: 'colors', label: 'Colors', group: 'Foundations', keywords: ['palette', 'swatch', 'hex', 'green'] },
-  { id: 'typography', label: 'Typography', group: 'Foundations', keywords: ['font', 'heading', 'mono'] },
-  { id: 'spacing', label: 'Spacing', group: 'Foundations', keywords: ['space', 'grid', 'ruler'] },
-  { id: 'radius', label: 'Radius', group: 'Foundations', keywords: ['border-radius', 'corners'] },
-  { id: 'shadows', label: 'Shadows', group: 'Foundations', keywords: ['elevation', 'glow'] },
-  { id: 'motion', label: 'Motion', group: 'Foundations', keywords: ['transition', 'easing', 'duration'] },
-  { id: 'bootstrap', label: 'Bootstrap Overview', group: 'Bootstrap', keywords: ['milestone', 'coverage', '5.0.2'] },
-  ...BOOTSTRAP_CATEGORIES.map((c) => ({
-    id: c.id,
-    label: c.label,
-    group: 'Bootstrap' as const,
-    keywords: [c.label.toLowerCase(), 'bootstrap'],
-  })),
-  { id: 'nav-overview', label: 'Navigation Overview', group: 'Navigation', keywords: ['shell', 'framework', 'workspace', 'milestone 3.5'] },
-  ...NAVIGATION_CATEGORIES.filter((c) => c.id !== 'nav-overview').map((c) => ({
-    id: c.id,
-    label: c.label,
-    group: 'Navigation' as const,
-    keywords: [c.label.toLowerCase(), 'navigation', 'shell', 'command palette'],
-  })),
+
+  // Foundations — how to think and behave
+  { id: 'principles', label: 'Principles', group: 'Foundations', keywords: ['design principles', 'philosophy', 'token-driven', 'calm'] },
+  { id: 'accessibility', label: 'Accessibility', group: 'Foundations', keywords: ['contrast', 'focus', 'a11y', 'aria', 'reference'] },
+  { id: 'interaction', label: 'Interaction', group: 'Foundations', keywords: ['keyboard', 'shortcuts', 'touch target', 'focus', 'nav-keyboard'] },
+  { id: 'content', label: 'Content', group: 'Foundations', keywords: ['microcopy', 'writing', 'labels', 'error messages', 'empty states'] },
+
+  // Styles — the visual language
+  { id: 'tokens', label: 'Design Tokens', group: 'Styles', keywords: ['catalog', 'variables', 'css', 'foundations'] },
+  { id: 'colors', label: 'Colors', group: 'Styles', keywords: ['palette', 'swatch', 'hex', 'green'] },
+  { id: 'typography', label: 'Typography', group: 'Styles', keywords: ['font', 'heading', 'mono'] },
+  { id: 'spacing', label: 'Spacing', group: 'Styles', keywords: ['space', 'grid', 'ruler'] },
+  { id: 'radius', label: 'Radius', group: 'Styles', keywords: ['border-radius', 'corners'] },
+  { id: 'shadows', label: 'Shadows', group: 'Styles', keywords: ['elevation', 'glow'] },
+  { id: 'motion', label: 'Motion', group: 'Styles', keywords: ['transition', 'easing', 'duration', 'nav-motion', 'reduced motion'] },
+  { id: 'icons', label: 'Icons', group: 'Styles', keywords: ['phosphor', 'svg', 'glyph', 'ps-icon'] },
+  { id: 'layout', label: 'Layout & Breakpoints', group: 'Styles', keywords: ['breakpoint', 'responsive', 'grid', 'nav-responsive', 'viewport'] },
+
+  // Components — role-grouped
+  { id: 'bs-buttons', label: 'Buttons', group: 'Components · Actions', keywords: ['button', 'bootstrap', 'primary', 'ghost'] },
+  { id: 'ps-transport', label: 'Transport', group: 'Components · Actions', keywords: ['play', 'pause', 'stop', 'record', 'transport bar', 'plantasonic'] },
+
+  { id: 'bs-forms', label: 'Forms', group: 'Components · Inputs', keywords: ['forms', 'input', 'bootstrap', 'validation'] },
+  { id: 'bs-selection', label: 'Selection Controls', group: 'Components · Inputs', keywords: ['selection controls', 'checkbox', 'radio', 'switch', 'bootstrap'] },
+  { id: 'ps-knob', label: 'Knob', group: 'Components · Inputs', keywords: ['knob', 'rotary', 'parameter', 'plantasonic', 'controls'] },
+  { id: 'ps-slider', label: 'Slider', group: 'Components · Inputs', keywords: ['slider', 'fader', 'range', 'plantasonic', 'controls'] },
+  { id: 'ps-controls', label: 'Controls', group: 'Components · Inputs', keywords: ['toggle', 'segmented', 'stepper', 'numeric', 'param chip', 'plantasonic', 'controls'] },
+
+  { id: 'ps-instrument', label: 'Displays & Meters', group: 'Components · Instrument', keywords: ['tempo', 'time', 'meter', 'level', 'cpu', 'value display', 'plantasonic', 'instrument'] },
+  { id: 'ps-musical', label: 'Musical', group: 'Components · Instrument', keywords: ['piano', 'keyboard', 'note', 'scale', 'chord', 'plantasonic'] },
+  { id: 'ps-midi', label: 'MIDI', group: 'Components · Instrument', keywords: ['midi', 'device', 'learn', 'activity', 'velocity', 'plantasonic'] },
+  { id: 'ps-presets', label: 'Presets & Stage', group: 'Components · Instrument', keywords: ['preset browser', 'preset card', 'visualizer', 'stage', 'plantasonic'] },
+
+  { id: 'nav-sidebar', label: 'Sidebar', group: 'Components · Navigation', keywords: ['sidebar', 'navigation', 'shell'] },
+  { id: 'nav-rail', label: 'Navigation Rail', group: 'Components · Navigation', keywords: ['navigation rail', 'icon nav', 'shell'] },
+  { id: 'nav-topbar', label: 'Top Bar', group: 'Components · Navigation', keywords: ['top bar', 'header', 'navigation', 'shell'] },
+  { id: 'nav-dock', label: 'Bottom Dock', group: 'Components · Navigation', keywords: ['bottom dock', 'transport', 'navigation', 'shell'] },
+  { id: 'nav-breadcrumbs', label: 'Breadcrumbs', group: 'Components · Navigation', keywords: ['breadcrumbs', 'navigation', 'hierarchy'] },
+  { id: 'nav-command-palette', label: 'Command Palette', group: 'Components · Navigation', keywords: ['command palette', 'cmd-k', 'navigation', 'shell'] },
+  { id: 'nav-search', label: 'Search', group: 'Components · Navigation', keywords: ['search', 'fuzzy', 'navigation', 'shell'] },
+  { id: 'bs-navigation', label: 'Tabs & Pagination', group: 'Components · Navigation', keywords: ['navigation', 'tabs', 'pills', 'pagination', 'navbar', 'bootstrap'] },
+
+  { id: 'bs-cards', label: 'Cards', group: 'Components · Containment', keywords: ['cards', 'bootstrap', 'surface'] },
+  { id: 'bs-lists', label: 'Lists', group: 'Components · Containment', keywords: ['lists', 'list group', 'bootstrap'] },
+  { id: 'bs-tables', label: 'Tables', group: 'Components · Containment', keywords: ['tables', 'bootstrap', 'data'] },
+  { id: 'nav-panels', label: 'Panels', group: 'Components · Containment', keywords: ['panels', 'collapsible', 'shell', 'navigation'] },
+  { id: 'nav-inspector', label: 'Inspector', group: 'Components · Containment', keywords: ['inspector', 'panel', 'shell', 'navigation'] },
+  { id: 'bs-dialogs', label: 'Dialogs', group: 'Components · Containment', keywords: ['dialogs', 'modal', 'confirm', 'bootstrap'] },
+  { id: 'bs-disclosure', label: 'Disclosure', group: 'Components · Containment', keywords: ['disclosure', 'accordion', 'collapse', 'offcanvas', 'bootstrap'] },
+  { id: 'bs-floating', label: 'Floating UI', group: 'Components · Containment', keywords: ['floating ui', 'tooltip', 'popover', 'dropdown', 'bootstrap'] },
+
+  { id: 'bs-feedback', label: 'Alerts & Toasts', group: 'Components · Feedback', keywords: ['feedback', 'alerts', 'toasts', 'badges', 'progress', 'spinners', 'bootstrap'] },
+  { id: 'ps-feedback', label: 'Status & Notifications', group: 'Components · Feedback', keywords: ['notification', 'status dot', 'skeleton', 'empty state', 'banner', 'plantasonic'] },
+
+  // Application Shell — the TS shell modules plus the navigation framework docs
   { id: 'shell-overview', label: 'Shell Overview', group: 'Application Shell', keywords: ['application shell', 'framework', 'milestone 4', 'operating system'] },
   ...SHELL_CATEGORIES.filter((c) => c.id !== 'shell-overview').map((c) => ({
     id: c.id,
@@ -101,10 +140,16 @@ export const NAV: NavItem[] = [
     group: 'Application Shell' as const,
     keywords: [c.label.toLowerCase(), 'shell', 'workspace', 'overlay', 'notification'],
   })),
-  { id: 'accessibility', label: 'Accessibility', group: 'Reference', keywords: ['contrast', 'focus', 'a11y', 'aria'] },
-  { id: 'themes', label: 'Themes', group: 'Reference', keywords: ['dark', 'light', 'switcher'] },
-  { id: 'developer', label: 'Developer', group: 'Reference', keywords: ['debug', 'inspector', 'build'] },
-  { id: 'changelog', label: 'Changelog', group: 'Reference', keywords: ['release', 'history'] },
+  { id: 'nav-overview', label: 'Navigation Framework', group: 'Application Shell', keywords: ['shell', 'framework', 'workspace', 'navigation overview'] },
+  { id: 'nav-app-shell', label: 'Layout Modes', group: 'Application Shell', keywords: ['app shell', 'layout modes', 'fullscreen', 'navigation'] },
+  { id: 'nav-workspace', label: 'Workspace Layouts', group: 'Application Shell', keywords: ['workspace', 'split', 'layouts', 'navigation'] },
+
+  // Develop
+  { id: 'developer', label: 'Developer', group: 'Develop', keywords: ['debug', 'inspector', 'build', 'reference'] },
+  { id: 'themes', label: 'Themes', group: 'Develop', keywords: ['dark', 'light', 'switcher', 'reference'] },
+  { id: 'bootstrap', label: 'Bootstrap Coverage', group: 'Develop', keywords: ['milestone', 'coverage', '5.0.2', 'bootstrap overview'] },
+  { id: 'bs-utilities', label: 'Bootstrap Utilities', group: 'Develop', keywords: ['utilities', 'spacing', 'flex', 'bootstrap'] },
+  { id: 'changelog', label: 'Changelog', group: 'Develop', keywords: ['release', 'history', 'reference'] },
 ];
 
 /** Token path → CSS custom property (mirrors scripts/lib/tokens.mjs) */
@@ -177,13 +222,13 @@ export const CSS_VAR_MAP: Record<string, string> = {
   'font.letter-spacing.overline': '--ds-letter-spacing-overline',
   'font.letter-spacing.caption': '--ds-letter-spacing-caption',
   'space.0': '--ds-space-0',
-  'space.1': '--ds-space-1',
-  'space.2': '--ds-space-2',
-  'space.3': '--ds-space-3',
   'space.4': '--ds-space-4',
-  'space.5': '--ds-space-5',
-  'space.6': '--ds-space-6',
   'space.8': '--ds-space-8',
+  'space.16': '--ds-space-16',
+  'space.24': '--ds-space-24',
+  'space.32': '--ds-space-32',
+  'space.48': '--ds-space-48',
+  'space.64': '--ds-space-64',
   'radius.xs': '--ds-radius-xs',
   'radius.sm': '--ds-radius-sm',
   'radius.default': '--ds-radius-default',
@@ -210,9 +255,11 @@ export const CSS_VAR_MAP: Record<string, string> = {
 
 export const COLOR_GROUPS: Record<string, string[]> = {
   Green: [
-    'color.green.500',
-    'color.green.700',
-    'color.green.900',
+    'color.green.bright',
+    'color.green.soft',
+    'color.green.deep',
+    'color.green.canopy',
+    'color.green.ink',
     'color.primary.default',
     'color.primary.hover',
     'color.primary.pressed',

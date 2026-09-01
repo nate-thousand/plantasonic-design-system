@@ -1,4 +1,4 @@
-import { docBlock, demoCard, sectionHeader, type DocMeta } from './ui';
+import { codeBlock, docBlock, keyboardTable, sectionHeader, tokensTable, type DocMeta, type KeyboardRow } from './ui';
 
 export type PsComponentMeta = {
   name: string;
@@ -10,37 +10,23 @@ export type PsComponentMeta = {
   tokens: string[];
   bootstrap?: string[];
   a11y: string[];
-  dos?: string[];
-  donts?: string[];
+  /** Required — placeholder prose is impossible by design. */
+  dos: string[];
+  /** Required — placeholder prose is impossible by design. */
+  donts: string[];
   notes?: string[];
+  /** Inline SVG anatomy diagram HTML with numbered labels. */
+  anatomy?: string;
+  /** Keyboard interaction rows rendered as a table. */
+  keyboard?: KeyboardRow[];
+  /** Side-by-side rendered states row (each state labeled in mono). */
+  statesDemo?: string;
+  /** Copy-paste markup rendered via codeBlock with correct ARIA. */
+  code?: string;
 };
 
-export const PS_M3_DOC: DocMeta = {
-  purpose: 'Canonical Plantasonic component library — instrument UI building blocks for every application.',
-  usage: 'Import markup patterns and ps-* classes from this showcase. Consume tokens and Bootstrap theme only.',
-  bestPractices: [
-    'Use data-ds-tokens on components for inspector debugging',
-    'Support keyboard and touch via native roles and min touch targets',
-    'Respect data-ds-reduced-motion for animations',
-  ],
-  dos: [
-    'Reuse ps-* components from the design system',
-    'Compose with Bootstrap layout utilities',
-    'Wire application logic in apps — not in these reference implementations',
-  ],
-  donts: [
-    'Import from Plantasonic application repos',
-    'Hardcode colors, spacing, or radius',
-    'Implement audio, MIDI, or rendering engine logic here',
-  ],
-  implementationNotes: [
-    'Styles: scss/plantasonic-components.scss',
-    'All components use CSS custom properties for theme switching',
-  ],
-};
-
-export function psSection(title: string, subtitle: string, body: string): string {
-  return `${sectionHeader(title, subtitle)}${docBlock(PS_M3_DOC)}${body}`;
+export function psSection(title: string, subtitle: string, body: string, overline = 'Components'): string {
+  return `${sectionHeader(title, subtitle, overline)}${body}`;
 }
 
 export function stateLabels(): string {
@@ -53,12 +39,23 @@ export function variantRow(variants: string[]): string {
   return `<div class="d-flex flex-wrap gap-1 mb-3">${variants.map((v) => `<span class="badge bg-secondary">${v}</span>`).join('')}</div>`;
 }
 
+/** Labeled state cell for statesDemo rows. */
+export function stateCell(label: string, html: string): string {
+  return `<div class="ds-state-cell"><div class="ds-state-cell__demo">${html}</div><div class="ds-state-cell__label ds-type-overline">${label}</div></div>`;
+}
+
 export function psComponent(meta: PsComponentMeta, html: string): string {
+  if (!meta.dos?.length || !meta.donts?.length) {
+    throw new Error(
+      `psComponent("${meta.name}"): dos and donts are required and must be non-empty — write component-specific guidance, not boilerplate.`,
+    );
+  }
+
   const doc: DocMeta = {
     purpose: meta.purpose,
     usage: meta.usage,
-    dos: meta.dos ?? PS_M3_DOC.dos,
-    donts: meta.donts ?? PS_M3_DOC.donts,
+    dos: meta.dos,
+    donts: meta.donts,
     implementationNotes: [
       meta.description,
       ...(meta.variants?.length ? [`Variants: ${meta.variants.join(', ')}`] : []),
@@ -68,6 +65,15 @@ export function psComponent(meta: PsComponentMeta, html: string): string {
       ...(meta.notes ?? []),
     ],
   };
+
+  const anatomy = meta.anatomy
+    ? `<h3 class="ds-type-overline mt-4 mb-2">Anatomy</h3><div class="ds-anatomy mb-4">${meta.anatomy}</div>`
+    : '';
+  const states = meta.statesDemo
+    ? `<h3 class="ds-type-overline mt-4 mb-2">States</h3><div class="ds-states-row mb-4">${meta.statesDemo}</div>`
+    : '';
+  const keyboard = meta.keyboard?.length ? keyboardTable(meta.keyboard) : '';
+  const code = meta.code ? codeBlock(meta.code) : '';
 
   return `
     <article class="ps-component-doc mb-4" id="ps-${meta.name.toLowerCase().replace(/\s+/g, '-')}">
@@ -81,10 +87,16 @@ export function psComponent(meta: PsComponentMeta, html: string): string {
           ${meta.variants?.length ? variantRow(meta.variants) : ''}
           ${stateLabels()}
           <div class="ps-component-demo" data-ds-inspect>${html}</div>
+          ${anatomy}
+          ${states}
+          ${keyboard}
+          ${code}
         </div>
       </div>
     </article>`;
 }
+
+export { tokensTable };
 
 export function psDemoGrid(items: string): string {
   return `<div class="row g-3">${items}</div>`;

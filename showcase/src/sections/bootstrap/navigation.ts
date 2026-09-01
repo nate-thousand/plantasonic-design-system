@@ -3,8 +3,22 @@ import { demoCard } from '../../lib/ui';
 
 export function renderBsNavigation(): string {
   return bsSection(
-    'Navigation',
+    'Tabs & Pagination',
     'Navbar, tabs, pills, breadcrumbs, and pagination with active and disabled states.',
+    {
+      purpose: 'In-page navigation between sibling views — tabs, pills, and paging through result sets.',
+      usage: 'Bootstrap nav-tabs / nav-pills / pagination markup (getbootstrap.com/docs/5.0/components/navs-tabs). For the application frame itself, use the shell components (Sidebar, Top Bar, Rail) — not a Bootstrap navbar.',
+      dos: [
+        'Use tabs to switch content panels in place; the active tab underline uses the border tokens, not green',
+        'Mark the current page with aria-current="page" — the theme styles it from the same token as :hover',
+        'Check the pills active state in light theme — it swaps from raised surface to primary, both from tokens',
+      ],
+      donts: [
+        'Build app-level navigation from navbar — the Application Shell owns the frame',
+        'Use pills and tabs together in one view — pick one selection idiom per level',
+        'Disable pagination links without aria-disabled — visual dimming alone is not communicated',
+      ],
+    },
     `${renderNavbar()}${renderTabsPills()}${renderBreadcrumbPagination()}`,
   );
 }

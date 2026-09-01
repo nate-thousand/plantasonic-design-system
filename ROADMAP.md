@@ -2,7 +2,9 @@
 
 Milestone plan for the Plantasonic Design System.
 
-Success is defined in [docs/VISION_AND_SCOPE.md](./docs/VISION_AND_SCOPE.md#success-criteria): every Plantasonic application feels related, Figma/tokens/CSS/components stay synchronized, and the design language scales coherently.
+> **Aspirational direction:** nothing in this file is implemented unless it also appears in [README.md](./README.md) or [CHANGELOG.md](./CHANGELOG.md). Phases marked ✅ are done; everything else is intent, not inventory.
+
+Success is defined in [docs/VISION_AND_SCOPE.md](./docs/VISION_AND_SCOPE.md#success-criteria): every Plantasonic application feels related, tokens/CSS/components (and the Figma mirror) stay synchronized, and the design language scales coherently.
 
 ---
 
@@ -146,11 +148,11 @@ Success is defined in [docs/VISION_AND_SCOPE.md](./docs/VISION_AND_SCOPE.md#succ
 
 ## Phase 7 — Figma Sync
 
-**Status:** Planned
+**Status:** Direction reversed — code is canonical
 
-- Port Figma import scripts from Plantasonic app
-- `npm run tokens:import-json` for native Figma `.tokens.json` exports
-- Figma MCP pull workflow documentation
+- `tokens/*.tokens.json` is the canonical source of truth; Figma variables are a mirror synced **from** code
+- `npm run tokens:import-figma` (`scripts/import-figma-tokens.mjs`) exists as a legacy mirror-sync reading `tokens/figma-source/` exports — it must not overwrite code-canonical values
+- Remaining: document/automate the code → Figma push so the mirror stays current
 
 ---
 
@@ -194,6 +196,44 @@ Phase 5 — CI/CD pipeline, npm publish, Figma library (Phase 9)
 - Publish Figma component library aligned to this package
 - Code Connect mappings to Bootstrap classes
 - Variable collections synced to `tokens/` files
+
+---
+
+## Aspirational Platform Direction (Not Implemented)
+
+The following was previously described in README.md and drafted as `[1.3.0]`/`[1.4.0]`/`1.0.0-rc.1` changelog entries, but **none of it exists in this repository** — no source, exports, SCSS, tests, or docs beyond some committed JSON context snapshots under `generated/`. It is preserved here strictly as possible future direction.
+
+### npm Registry Publish
+
+- Publish `plantasonic-design-system` to the npm registry — deferred until a real external consumer exists (planned once the Plantasonic app consumes the package as a versioned dependency). Today the supported paths are git clone and `file:` dependencies.
+
+### Platform Layers (primitives / components / motion)
+
+- Framework-agnostic `plantasonic-design-system/primitives`, `/components`, and `/motion` exports rendering token-driven HTML, with matching `scss/primitives.scss`, `scss/components.scss`, `scss/motion.scss` (the motion *tokens* — `--ds-motion-*`, `--ds-ease-*` — do exist and are emitted today).
+
+### Creative Application Framework
+
+- An `instrument` shell variant (edge-to-edge, canvas-first, HUD/status overlays, display modes), standardized regions, transport, canvas mount adapters, inspector/status registries, floating panels, unified input layer, and a `createApplication()` SDK (`/app`, `/instrument` exports, `scss/instrument.scss`). The instrument *tokens* (`--ps-touch-target-large`, `--ps-instrument-gutter`, `--ps-floating-panel-min`, `--ps-hud-opacity`) already exist.
+
+### AI-Native Platform
+
+- Machine-readable metadata registries for components/layouts/patterns/tokens/themes, knowledge graph + impact analysis, validation/compliance engine, code generators, plugin architecture, and a `/ai` SDK export. (Stale `generated/ai/*.json` snapshots were deleted in the v2 cleanup; no generator scripts or SDK source ever existed.)
+
+### AI Prototype Platform
+
+- CLI prototype scaffolding by type (`plantasonic create <type>`, `plantasonic spec "<brief>"`), a prototype SDK, and brief-to-spec workflow. The CLI today supports only `create <name> [--template]` and `list`.
+
+### Unified Creative Ecosystem
+
+- Shared engines catalog, asset registry, preset framework, workflows, platform services, project registry, deployment and quality frameworks under a `/platform` export. (Stale `generated/ecosystem/*.json` snapshots were deleted in the v2 cleanup; no source ever existed.)
+
+### Autonomous Creative Studio
+
+- Concept-to-iteration orchestration (`createProjectFromConcept()`, workspace/portfolio/knowledge management, automations) under a `/studio` export, with `project.json` as an authoritative spec. (Stale `generated/studio/*.json` snapshots were deleted in the v2 cleanup; no source ever existed.)
+
+### Platform Documentation Set
+
+- The phantom guides once linked from README (API Reference, Governance, Release Guide, Application Development Guide, Platform Audit Report, AI Architecture, Metadata Specification, per-layer guides, `examples/`) would be written as their layers are actually built.
 
 ---
 

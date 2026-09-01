@@ -91,7 +91,21 @@ The visual language draws inspiration from:
 - gallery installations
 - architectural wayfinding
 
-The goal is quiet confidence rather than visual spectacle.
+The goal is quiet structural confidence rather than visual spectacle — restraint in layout, ornament, and motion. The palette, however, is not calm or muted: it carries one deliberately intense signal.
+
+---
+
+## Color Direction
+
+The Plantasonic palette is a synthesis of organic restraint and a single electric accent:
+
+- **Dark theme is primary.** The ground is near-black green ink (`color.green.ink`, `#070f0a`) — not neutral gray.
+- **Phosphor green (`color.green.bright`, `#00ff57`, and its family) is the single intense accent** — the instrument's "alive" signal. It is allowed to be loud precisely because everything around it is restrained.
+- Everything else stays quiet: neutral text ramps, hairline borders, no gradients as surface decoration, no ornamental color.
+- Green is spent on interaction and life — primary actions, focus, links, active states — never on body text or large passive fills.
+- Deeper steps of the same family (`color.green.deep` `#00cc46`, `color.green.canopy` `#045f28`) carry pressed states and accessible contrast on green surfaces.
+
+Restraint applies to structure, ornament, and motion — not to the intensity of the one accent.
 
 ---
 
@@ -216,6 +230,8 @@ Every component should support:
 - scalable typography
 - semantic markup
 
+**WCAG 2.1 AA is the explicit, machine-enforced minimum.** Contrast for both themes is verified by `tests/accessibility.test.mjs`, which runs in CI (`.github/workflows/ci.yml`) on every push and pull request — a change that breaks AA contrast does not merge.
+
 Accessibility should never be treated as an afterthought.
 
 ---
@@ -267,6 +283,8 @@ The design system should serve as both implementation guide and design reference
 
 The **showcase** (`showcase/`) is a documentation and validation tool — a living reference for tokens, Bootstrap mapping, and Plantasonic patterns. It is not the design system itself and must not be treated as a product application or theme gallery.
 
+The **demo** (`demo/`) is an implementer copy-paste surface for foundations, platform components, and Bootstrap markup. The showcase remains the canonical visual reference; the demo is a curated subset and must not become a second showcase.
+
 ---
 
 ## Governance
@@ -282,6 +300,8 @@ The Plantasonic Design System is the only place where:
 Applications consume the design system.
 
 They do not redefine it.
+
+**Token source of truth is code.** `tokens/*.tokens.json` in this repository is canonical; Figma variables (and any other design-tool representation) are mirrors synced *from* code. The Figma import script (`scripts/import-figma-tokens.mjs`, `npm run tokens:import-figma`) is a legacy mirror-sync and must not be used to overwrite code-canonical values.
 
 ---
 

@@ -14,6 +14,7 @@ import {
   renderBsDialogs,
   renderBsDisclosure,
   renderBsFeedback,
+  renderBsFloating,
   renderBsForms,
   renderBsLists,
   renderBsNavigation,
@@ -41,6 +42,7 @@ export const SECTIONS = {
   'bs-tables': renderBsTables,
   'bs-feedback': renderBsFeedback,
   'bs-disclosure': renderBsDisclosure,
+  'bs-floating': renderBsFloating,
   'bs-dialogs': renderBsDialogs,
   'bs-utilities': renderBsUtilities,
 };

@@ -1,4 +1,4 @@
-import { docBlock, demoCard, sectionHeader, type DocMeta } from './ui';
+import { codeBlock, docBlock, demoCard, sectionHeader, type DocMeta } from './ui';
 import {
   EXAMPLE_SHELL,
   renderApplicationShell,
@@ -45,14 +45,15 @@ export function navComponent(meta: NavFrameworkMeta, demoHtml: string, code?: st
       ...(meta.variants ? [`Variants: ${meta.variants.join(', ')}`] : []),
       ...(meta.responsive ? [`Responsive: ${meta.responsive.join('; ')}`] : []),
       ...(meta.motion ? [`Motion: ${meta.motion.join('; ')}`] : []),
-      ...meta.a11y.map((a) => `A11y: ${a}`),
+      ...(meta.a11y ?? []).map((a) => `A11y: ${a}`),
     ],
   };
 
   return `
-    ${sectionHeader(meta.name, meta.description)}
+    ${sectionHeader(meta.name, meta.description, 'Navigation Framework')}
     ${docBlock(doc)}
-    ${demoCard(demoHtml, code)}
+    ${demoCard('Demo', demoHtml)}
+    ${code ? codeBlock(code, 'Usage') : ''}
   `;
 }
 

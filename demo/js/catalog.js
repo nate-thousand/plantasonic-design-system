@@ -19,6 +19,7 @@ export const NAV = [
   { id: 'bs-tables', label: 'Tables', group: 'Bootstrap' },
   { id: 'bs-feedback', label: 'Feedback', group: 'Bootstrap' },
   { id: 'bs-disclosure', label: 'Disclosure', group: 'Bootstrap' },
+  { id: 'bs-floating', label: 'Floating UI', group: 'Bootstrap' },
   { id: 'bs-dialogs', label: 'Dialogs', group: 'Bootstrap' },
   { id: 'bs-utilities', label: 'Utilities', group: 'Bootstrap' },
 ];

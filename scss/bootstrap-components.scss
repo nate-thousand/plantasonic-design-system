@@ -102,8 +102,11 @@ a {
 }
 
 .btn-outline-primary {
-  color: $ds-color-primary-default;
-  border-color: $ds-color-primary-default;
+  // Semantic interactive tokens instead of the raw primary green: the raw green
+  // fails contrast (~1.6:1) against the light theme's green surfaces. These
+  // resolve to AA-compliant values in both themes.
+  color: $ds-color-text-accent;
+  border-color: $ds-color-border-interactive;
   background-color: transparent;
 
   &:hover,

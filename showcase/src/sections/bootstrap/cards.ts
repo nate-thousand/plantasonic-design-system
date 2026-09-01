@@ -5,6 +5,20 @@ export function renderBsCards(): string {
   return bsSection(
     'Cards',
     'Default, interactive, selected, and disabled card patterns with elevation and borders.',
+    {
+      purpose: 'The default container for grouped content — settings clusters, summaries, and anything that needs a bounded surface.',
+      usage: 'Bootstrap card markup (getbootstrap.com/docs/5.0/components/card) on --ds-color-surface-card with --ds-radius-lg corners and subtle borders.',
+      dos: [
+        'Use surface-card for resting cards; hover interactivity lifts to surface-raised-hover plus shadow-sm',
+        'Mark selection with the focus border and --ds-shadow-glow-accent — the same treatment as preset cards',
+        'Keep card headers transparent — the border, not a fill, separates header from body',
+      ],
+      donts: [
+        'Nest cards more than one level — flatten or use list groups inside',
+        'Add elevation to every card — resting cards are flat; shadows communicate lift or overlay',
+        'Use bg-light/bg-dark utilities on cards — they bypass the theme surfaces and break light mode',
+      ],
+    },
     `${renderDefault()}${renderInteractive()}${renderElevation()}`,
   );
 }

@@ -9,6 +9,7 @@ This repo is the **Plantasonic Design System** — tokens, Bootstrap theme, show
 ## Do
 
 - Implement design system features, tokens, showcase sections, CLI, templates, docs, and build scripts here
+- Treat `tokens/*.tokens.json` as the **canonical source of truth** for design tokens — Figma is a mirror synced from code, and `npm run tokens:import-figma` is a legacy mirror-sync that must not overwrite code-canonical values
 - Run `npm run tokens:validate` and `npm run test` after token or theme changes
 - Implement new UI in the **showcase** before suggesting product app changes
 - Follow [Vision and Scope](./docs/VISION_AND_SCOPE.md) as the decision filter
@@ -16,7 +17,7 @@ This repo is the **Plantasonic Design System** — tokens, Bootstrap theme, show
 
 ## Version
 
-**1.0.0 — stable.** No new architectural layers in 1.x. Public API: `generated/api-surface.json`.
+**1.2.2** (`package.json`). A breaking **v2.0.0** token rename (color/spacing/type scale) is staged in the working tree — see `CHANGELOG.md` → `[Unreleased]`.
 
 ## Do not
 
@@ -29,20 +30,21 @@ This repo is the **Plantasonic Design System** — tokens, Bootstrap theme, show
 ## Key commands
 
 ```bash
-npm run build              # tokens build + validate
+npm run build              # tokens:build-css + generate + tokens:validate
 npm run generate           # types, scss, token/component docs
 npm run docs               # documentation index
 npm run quality            # validation gate
 npm run test               # node:test suite
-npm run validate:prototypes # all 12 prototype scaffolds
-npm run generate:ecosystem-context # ecosystem AI context export
-npm run validate:examples  # 7 reference example specs
-npm run audit:platform     # API surface + platform audit
+npm run audit:bootstrap    # CSS var resolution + hardcoded value scan
+npm run validate:templates # starter template builds
 npm run showcase:dev       # visual reference at :5173
-npm run tokens:import-figma # sync tokens from tokens/figma-source/
-node cli/index.mjs create generative-art my-study --no-install
-node cli/index.mjs spec "Generative art study" --name "Study"
+npm run demo:dev           # vanilla HTML copy-paste demo
+npm run tokens:import-figma # LEGACY mirror-sync from tokens/figma-source/ — code is canonical; do not use it to overwrite tokens/*.tokens.json
+node cli/index.mjs create my-app --template react-vite --no-install
+node cli/index.mjs list
 ```
+
+The CLI supports only `create` and `list` (see `cli/index.mjs`).
 
 ## Architecture
 
@@ -55,16 +57,17 @@ tokens → scripts/lib/tokens.mjs → css/variables.css + scss/
 
 | Area | Path |
 | --- | --- |
-| Token source | `tokens/*.tokens.json` |
+| Token source (canonical) | `tokens/*.tokens.json` |
 | Build logic | `scripts/` |
 | CLI | `cli/` |
 | Starters | `templates/` |
+| Application Shell | `src/shell/` |
 | Visual reference | `showcase/` |
-| AI layer | `src/ai/`, `generated/ai/` |
-| Prototype layer | `src/prototype/` |
-| Platform layer | `src/platform/`, `generated/ecosystem/` |
-| Creative Studio | `src/studio/`, `generated/studio/` |
+| Copy-paste demo | `demo/` |
+| Generated artifacts | `generated/css-vars.d.ts` (CSS variable name types) |
 | Platform docs | `docs/platform/` |
+
+There is no `src/prototype/`, `src/platform/`, or `src/studio/` — platform layers beyond the shell are aspirational (see `ROADMAP.md`).
 
 ## Commit style
 

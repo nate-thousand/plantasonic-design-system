@@ -5,6 +5,20 @@ export function renderBsForms(): string {
   return bsSection(
     'Forms',
     'Text inputs with placeholder, focus, validation, disabled, and readonly states.',
+    {
+      purpose: 'Text entry for preset names, values, and settings — the quiet workhorses of settings panels.',
+      usage: 'Bootstrap form-control / form-label markup and validation classes (getbootstrap.com/docs/5.0/forms/overview). Fields sit on --ds-color-surface-input, which is one step darker than raised surfaces in dark theme and one step lighter in light theme.',
+      dos: [
+        'Always pair a visible <label> with the field — placeholders vanish on input',
+        'Use is-valid/is-invalid with feedback text following the error formula (what happened + next action)',
+        'Check disabled and readonly fields in light theme — they differ only by surface token, so verify both resolve',
+      ],
+      donts: [
+        'Style focus by overriding border color directly — the focus ring comes from --ds-shadow-focus',
+        'Use validation red (--ds-color-error) for hints or emphasis — error styling means invalid input only',
+        'Mix input sizes in one form section — pick form-control or form-control-sm per surface',
+      ],
+    },
     `${renderInputs()}${renderTextarea()}${renderValidation()}`,
   );
 }

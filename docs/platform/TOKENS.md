@@ -16,7 +16,7 @@ All exported tokens map to `--ds-*` custom properties in `css/variables.css`.
 .my-panel {
   background: var(--ds-color-surface-card);
   color: var(--ds-color-text-primary);
-  padding: var(--ds-space-4);
+  padding: var(--ds-space-24);
   border-radius: var(--ds-radius-default);
 }
 ```

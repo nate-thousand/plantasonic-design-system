@@ -3,8 +3,22 @@ import { demoCard } from '../../lib/ui';
 
 export function renderBsFeedback(): string {
   return bsSection(
-    'Feedback',
+    'Alerts & Toasts',
     'Alerts, badges, progress bars, toasts, and spinners — all Bootstrap contextual states.',
+    {
+      purpose: 'System-to-user feedback in Bootstrap form — alerts for persistent messages, toasts for events, progress and spinners for waiting.',
+      usage: 'Bootstrap alert/badge/progress/toast/spinner markup (getbootstrap.com/docs/5.0/components/alerts). Contextual colors map to the four status tokens; the Plantasonic notification component covers instrument surfaces.',
+      dos: [
+        'Match severity to token meaning: success = completed, warning = degraded, danger = failed, info = neutral fact',
+        'Write alert copy with the error formula — what happened plus the next action',
+        'Verify alert text contrast in light theme — status surfaces lighten while text tokens stay semantic',
+      ],
+      donts: [
+        'Use alert colors decoratively or as section headers',
+        'Show a spinner without a text label for waits over a second',
+        'Run toasts and ps-notification in the same app region — pick one event surface',
+      ],
+    },
     `${renderAlerts()}${renderBadges()}${renderProgress()}${renderToasts()}${renderSpinners()}`,
   );
 }

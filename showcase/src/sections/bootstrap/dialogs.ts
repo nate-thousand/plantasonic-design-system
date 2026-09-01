@@ -5,6 +5,20 @@ export function renderBsDialogs(): string {
   return bsSection(
     'Dialogs',
     'Modal, confirmation, and loading dialog patterns — no application logic.',
+    {
+      purpose: 'Interruptions that demand a decision — confirmation, blocking work, and focused edit tasks.',
+      usage: 'Bootstrap modal markup and JS (getbootstrap.com/docs/5.0/components/modal). The dialog sits on --ds-color-surface-raised over the --ds-color-overlay-backdrop scrim; focus is trapped inside.',
+      dos: [
+        'Name the confirming button after the action ("Delete", not "OK") — see the Content page',
+        'Use btn-danger for destructive confirms and state irreversibility in the body',
+        'Use static backdrop only for genuinely uninterruptible work, like the loading dialog',
+      ],
+      donts: [
+        'Open a modal from a modal — restructure the flow instead',
+        'Use dialogs for passive information — that is a notification or banner',
+        'Interrupt a performance surface with a modal unless data loss is at stake',
+      ],
+    },
     `${renderModal()}${renderConfirm()}${renderLoading()}`,
   );
 }

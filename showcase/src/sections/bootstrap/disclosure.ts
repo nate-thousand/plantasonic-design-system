@@ -5,6 +5,20 @@ export function renderBsDisclosure(): string {
   return bsSection(
     'Disclosure',
     'Accordion, collapse, and offcanvas patterns.',
+    {
+      purpose: 'Progressive disclosure — show detail on demand without leaving the page.',
+      usage: 'Bootstrap accordion, collapse, and offcanvas (getbootstrap.com/docs/5.0/components/accordion). The offcanvas is the mobile home of the sidebar; its backdrop uses --ds-color-overlay-backdrop.',
+      dos: [
+        'Animate expansion per the motion matrix panel row — slow duration, emphasized easing',
+        'Keep accordion headers as real buttons so Enter/Space work for free',
+        'Use offcanvas for the sidebar below the md breakpoint, as the shell does',
+      ],
+      donts: [
+        'Hide critical controls behind disclosure on performance surfaces — a collapsed transport is a failure',
+        'Auto-collapse siblings unless the content is mutually exclusive — losing scroll position mid-read hurts',
+        'Style the expanded header with the primary green — expansion is structure, not action',
+      ],
+    },
     `${renderAccordion()}${renderCollapse()}${renderOffcanvas()}`,
   );
 }

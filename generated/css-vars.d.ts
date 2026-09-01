@@ -73,25 +73,33 @@ export type DsCssVar =
   | '--ds-letter-spacing-overline'
   | '--ds-letter-spacing-caption'
   | '--ds-space-0'
-  | '--ds-space-1'
-  | '--ds-space-2'
-  | '--ds-space-12'
-  | '--ds-space-3'
-  | '--ds-space-20'
   | '--ds-space-4'
-  | '--ds-space-5'
+  | '--ds-space-8'
+  | '--ds-space-12'
+  | '--ds-space-16'
+  | '--ds-space-20'
+  | '--ds-space-24'
   | '--ds-space-28'
-  | '--ds-space-6'
+  | '--ds-space-32'
   | '--ds-space-36'
   | '--ds-space-40'
   | '--ds-space-44'
-  | '--ds-space-8'
+  | '--ds-space-48'
   | '--ds-space-52'
   | '--ds-space-56'
   | '--ds-space-60'
+  | '--ds-space-64'
   | '--ds-space-68'
   | '--ds-space-72'
-  | '--ds-space-999'
+  | '--ds-breakpoint-sm'
+  | '--ds-breakpoint-md'
+  | '--ds-breakpoint-lg'
+  | '--ds-breakpoint-xl'
+  | '--ds-breakpoint-xxl'
+  | '--ds-icon-size-sm'
+  | '--ds-icon-size-md'
+  | '--ds-icon-size-lg'
+  | '--ds-icon-stroke'
   | '--ds-radius-xs'
   | '--ds-radius-sm'
   | '--ds-radius-default'
@@ -105,16 +113,35 @@ export type DsCssVar =
   | '--ds-shadow-focus'
   | '--ds-shadow-glow-accent'
   | '--ds-shadow-stage-inset'
+  | '--ds-transition-instant'
   | '--ds-transition-fast'
   | '--ds-transition-base'
   | '--ds-transition-slow'
+  | '--ds-transition-slower'
   | '--ds-ease-out'
   | '--ds-ease-in'
   | '--ds-ease-in-out'
+  | '--ds-ease-standard'
+  | '--ds-ease-emphasized'
+  | '--ds-ease-spring'
+  | '--ds-motion-duration-micro'
+  | '--ds-motion-duration-fast'
+  | '--ds-motion-duration-base'
+  | '--ds-motion-duration-slow'
+  | '--ds-motion-duration-slower'
+  | '--ds-motion-easing-standard'
+  | '--ds-motion-easing-emphasized'
+  | '--ds-motion-easing-entrance'
+  | '--ds-motion-easing-exit'
+  | '--ds-motion-easing-spring'
   | '--ps-nav-height'
   | '--ps-dock-height'
   | '--ps-sidebar-width'
   | '--ps-touch-target'
+  | '--ps-touch-target-large'
+  | '--ps-instrument-gutter'
+  | '--ps-floating-panel-min'
+  | '--ps-hud-opacity'
   | '--ps-overlay-radius'
   | '--ps-preset-card-radius'
   | '--ps-preset-card-border'
@@ -197,25 +224,33 @@ export const dsCssVars = {
   'font.letter-spacing.overline': '--ds-letter-spacing-overline',
   'font.letter-spacing.caption': '--ds-letter-spacing-caption',
   'space.0': '--ds-space-0',
-  'space.1': '--ds-space-1',
-  'space.2': '--ds-space-2',
-  'space.12': '--ds-space-12',
-  'space.3': '--ds-space-3',
-  'space.20': '--ds-space-20',
   'space.4': '--ds-space-4',
-  'space.5': '--ds-space-5',
+  'space.8': '--ds-space-8',
+  'space.12': '--ds-space-12',
+  'space.16': '--ds-space-16',
+  'space.20': '--ds-space-20',
+  'space.24': '--ds-space-24',
   'space.28': '--ds-space-28',
-  'space.6': '--ds-space-6',
+  'space.32': '--ds-space-32',
   'space.36': '--ds-space-36',
   'space.40': '--ds-space-40',
   'space.44': '--ds-space-44',
-  'space.8': '--ds-space-8',
+  'space.48': '--ds-space-48',
   'space.52': '--ds-space-52',
   'space.56': '--ds-space-56',
   'space.60': '--ds-space-60',
+  'space.64': '--ds-space-64',
   'space.68': '--ds-space-68',
   'space.72': '--ds-space-72',
-  'space.999': '--ds-space-999',
+  'breakpoint.sm': '--ds-breakpoint-sm',
+  'breakpoint.md': '--ds-breakpoint-md',
+  'breakpoint.lg': '--ds-breakpoint-lg',
+  'breakpoint.xl': '--ds-breakpoint-xl',
+  'breakpoint.xxl': '--ds-breakpoint-xxl',
+  'icon.size.sm': '--ds-icon-size-sm',
+  'icon.size.md': '--ds-icon-size-md',
+  'icon.size.lg': '--ds-icon-size-lg',
+  'icon.stroke': '--ds-icon-stroke',
   'radius.xs': '--ds-radius-xs',
   'radius.sm': '--ds-radius-sm',
   'radius.default': '--ds-radius-default',
@@ -229,16 +264,35 @@ export const dsCssVars = {
   'shadow.focus': '--ds-shadow-focus',
   'shadow.glow-accent': '--ds-shadow-glow-accent',
   'shadow.stage-inset': '--ds-shadow-stage-inset',
+  'transition.instant': '--ds-transition-instant',
   'transition.fast': '--ds-transition-fast',
   'transition.base': '--ds-transition-base',
   'transition.slow': '--ds-transition-slow',
+  'transition.slower': '--ds-transition-slower',
   'ease.out': '--ds-ease-out',
   'ease.in': '--ds-ease-in',
   'ease.in-out': '--ds-ease-in-out',
+  'ease.standard': '--ds-ease-standard',
+  'ease.emphasized': '--ds-ease-emphasized',
+  'ease.spring': '--ds-ease-spring',
+  'motion.duration.micro': '--ds-motion-duration-micro',
+  'motion.duration.fast': '--ds-motion-duration-fast',
+  'motion.duration.base': '--ds-motion-duration-base',
+  'motion.duration.slow': '--ds-motion-duration-slow',
+  'motion.duration.slower': '--ds-motion-duration-slower',
+  'motion.easing.standard': '--ds-motion-easing-standard',
+  'motion.easing.emphasized': '--ds-motion-easing-emphasized',
+  'motion.easing.entrance': '--ds-motion-easing-entrance',
+  'motion.easing.exit': '--ds-motion-easing-exit',
+  'motion.easing.spring': '--ds-motion-easing-spring',
   'product.nav-height': '--ps-nav-height',
   'product.dock-height': '--ps-dock-height',
   'product.sidebar-width': '--ps-sidebar-width',
   'product.touch-target': '--ps-touch-target',
+  'product.touch-target-large': '--ps-touch-target-large',
+  'product.instrument-gutter': '--ps-instrument-gutter',
+  'product.floating-panel-min': '--ps-floating-panel-min',
+  'product.hud-opacity': '--ps-hud-opacity',
   'product.overlay-radius': '--ps-overlay-radius',
   'product.preset-card-radius': '--ps-preset-card-radius',
   'product.preset-card-border': '--ps-preset-card-border',

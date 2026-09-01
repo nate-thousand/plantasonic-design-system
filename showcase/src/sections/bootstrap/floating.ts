@@ -5,6 +5,20 @@ export function renderBsFloating(): string {
   return bsSection(
     'Floating UI',
     'Tooltips, popovers, and dropdowns — positioning and accessibility.',
+    {
+      purpose: 'Small anchored surfaces — menus, hints, and rich hover detail that float above the page.',
+      usage: 'Bootstrap dropdown, tooltip, and popover with Popper positioning (getbootstrap.com/docs/5.0/components/dropdowns). Floating surfaces sit on --ds-color-surface-raised / overlay with --ds-shadow-md.',
+      dos: [
+        'Reserve tooltips for supplemental hints — controls must be usable without ever seeing one',
+        'Keep dropdown items on the raised surface with token hover states; destructive items use the error text token',
+        'Check floating surfaces in light theme — the overlay surface flips from lighten to darken',
+      ],
+      donts: [
+        'Put interactive controls inside tooltips — they cannot receive focus; use a popover',
+        'Open floating UI on hover alone — every trigger must also work on focus and touch',
+        'Stack a popover over a modal — one floating layer above one overlay, maximum',
+      ],
+    },
     `${renderDropdowns()}${renderTooltipsPopovers()}`,
   );
 }

@@ -221,6 +221,39 @@ export function renderBsDisclosure() {
     )}`;
 }
 
+export function renderBsFloating() {
+  return `
+    ${sectionHeader(
+      'Floating UI',
+      'Dropdowns, tooltips, and popovers — static markup for copy. Live positioning uses Bootstrap JS in apps.',
+    )}
+    ${demoCard(
+      'Dropdowns',
+      `<div class="ds-demo-floating-static">
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Export</a></li>
+            <li><a class="dropdown-item active" href="#" aria-current="true">Active item</a></li>
+            <li><a class="dropdown-item disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="small text-muted mt-3 mb-0">Menu is forced open in the demo for inspection; copied markup omits demo-only layout classes.</p>`,
+      ['--ds-color-surface-raised'],
+    )}
+    ${demoCard(
+      'Tooltips · Popovers',
+      `<button type="button" class="btn btn-sm btn-outline-secondary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Sync tempo">Tooltip</button>
+       <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="popover" data-bs-placement="right"
+         data-bs-title="Performance" data-bs-content="Controls stage energy mapping.">Popover</button>
+       <p class="small text-muted mt-3 mb-0">Triggers carry <code>data-bs-*</code> attributes; initialize Tooltip/Popover in the host app.</p>`,
+      ['--ds-color-surface-overlay'],
+    )}`;
+}
+
 export function renderBsDialogs() {
   return `
     ${sectionHeader('Dialogs', 'Modal and confirmation patterns.')}
@@ -252,7 +285,7 @@ export function renderBsUtilities() {
         <div class="p-2 border rounded"><code>p-2</code></div>
         <div class="p-3 border rounded"><code>p-3</code></div>
       </div>
-      <p class="small text-muted mb-0">Bootstrap spacer = <code>--ds-space-3</code> (${cssVarValue('--ds-space-3')})</p>`,
+      <p class="small text-muted mb-0">Bootstrap spacer = <code>--ds-space-16</code> (${cssVarValue('--ds-space-16')})</p>`,
     )}
     ${demoCard(
       'Flex · Grid',

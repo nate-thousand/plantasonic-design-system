@@ -3,9 +3,11 @@ import { getComputedVar, getTokenValue, pathToCssVar, resolvedTokens } from '../
 import { demoCard, docBlock, sectionHeader } from '../lib/ui';
 
 const COLOR_USAGE: Record<string, string> = {
-  'color.green.500': 'Primary actions, play, CTA',
-  'color.green.700': 'Accent emphasis, active borders',
-  'color.green.900': 'App background anchor',
+  'color.green.bright': 'Primary actions, play, CTA',
+  'color.green.soft': 'Accent emphasis, active borders',
+  'color.green.deep': 'Pressed states',
+  'color.green.canopy': 'AA-contrast accent on light surfaces',
+  'color.green.ink': 'App background anchor',
   'color.text.primary': 'Body text — neutral, not green',
   'color.text.accent': 'Emphasis labels and highlights',
   'color.surface.stage': 'Visualizer canvas — darkest',
@@ -43,7 +45,7 @@ export function renderColors(): string {
     .join('');
 
   return `
-    ${sectionHeader('Colors', 'Foundation, semantic, status, accent, and overlay tokens.')}
+    ${sectionHeader('Colors', 'Foundation, semantic, status, accent, and overlay tokens.', 'Styles')}
     ${docBlock({
       purpose: 'Define the Plantasonic green instrument palette.',
       usage: 'Use semantic tokens (--ds-color-surface-*, --ds-color-text-*) in UI.',
@@ -70,7 +72,7 @@ export function renderTypography(): string {
   ];
 
   return `
-    ${sectionHeader('Typography', 'Helvetica for UI chrome, DM Mono for technical values.')}
+    ${sectionHeader('Typography', 'Helvetica for UI chrome, DM Mono for technical values.', 'Styles')}
     ${docBlock({
       purpose: 'Readable instrument UI with technical monospace accents.',
       usage: 'Apply type scale via CSS variables. Headings use weight 600.',
@@ -90,13 +92,13 @@ export function renderTypography(): string {
 }
 
 export function renderSpacing(): string {
-  const spaces = ['0', '1', '2', '3', '4', '5', '6', '8'];
+  const spaces = ['0', '4', '8', '12', '16', '24', '32', '48', '64', '72'];
   return `
-    ${sectionHeader('Spacing', '4px-based spacing scale.')}
+    ${sectionHeader('Spacing', '4px-grid spacing scale — --ds-space-4 through --ds-space-72.', 'Styles')}
     ${docBlock({
       purpose: 'Consistent layout rhythm.',
       usage: 'Use --ds-space-* for padding, margin, and gaps.',
-      dos: ['Align to the spacing scale', 'Use --ds-space-3 (1rem) as default gutter'],
+      dos: ['Align to the spacing scale', 'Use --ds-space-16 (1rem) as default gutter'],
       donts: ['Insert arbitrary pixel gaps'],
     })}
     <div class="ds-spacing-ruler">
@@ -106,7 +108,7 @@ export function renderSpacing(): string {
           return `<div class="ds-spacing-row mb-3" data-ds-tokens="${v}">
             <div class="d-flex align-items-center gap-3">
               <code class="small" style="min-width:7rem">${v}</code>
-              <div class="ds-spacing-bar" style="width:var(${v});height:var(--ds-space-3);background:var(--ds-color-primary)"></div>
+              <div class="ds-spacing-bar" style="width:var(${v});height:var(--ds-space-16);background:var(--ds-color-primary)"></div>
               <span class="small text-muted">${getComputedVar(v)}</span>
             </div>
           </div>`;
@@ -115,7 +117,7 @@ export function renderSpacing(): string {
     </div>
     <h2 class="h6 mt-4">Padding examples</h2>
     <div class="row g-3">
-      ${['2', '3', '4']
+      ${['8', '16', '24']
         .map((s) => {
           const v = `--ds-space-${s}`;
           return `<div class="col-md-4"><div class="rounded border" style="padding:var(${v})" data-ds-tokens="${v}">
@@ -145,7 +147,7 @@ export function renderRadius(): string {
     .join('');
 
   return `
-    ${sectionHeader('Radius', 'Border radius tokens on cards, buttons, inputs, and chips.')}
+    ${sectionHeader('Radius', 'Border radius tokens on cards, buttons, inputs, and chips.', 'Styles')}
     ${docBlock({
       purpose: 'Soft organic corners for instrument UI.',
       usage: 'Cards and overlays use lg/xl. Controls use default/sm.',
@@ -160,7 +162,7 @@ export function renderRadius(): string {
 export function renderShadows(): string {
   const shadows = ['sm', 'md', 'lg', 'focus', 'glow-accent', 'stage-inset'];
   return `
-    ${sectionHeader('Shadows', 'Elevation and focus shadows.')}
+    ${sectionHeader('Shadows', 'Elevation and focus shadows.', 'Styles')}
     ${docBlock({
       purpose: 'Depth hierarchy and focus visibility.',
       usage: 'Overlays use lg. Focus rings use --ds-shadow-focus.',
@@ -182,42 +184,120 @@ export function renderShadows(): string {
     </div>`;
 }
 
+type MotionRow = {
+  role: string;
+  duration: string;
+  easing: string;
+  demo: string;
+  example: string;
+};
+
+const MOTION_MATRIX: MotionRow[] = [
+  {
+    role: 'Enter / appear',
+    duration: '--ds-motion-duration-base',
+    easing: '--ds-motion-easing-entrance',
+    demo: 'enter',
+    example: 'Notification slides in, palette opens, card appears',
+  },
+  {
+    role: 'Exit / dismiss',
+    duration: '--ds-motion-duration-fast',
+    easing: '--ds-motion-easing-exit',
+    demo: 'exit',
+    example: 'Toast dismisses, overlay closes — leaving is quicker than arriving',
+  },
+  {
+    role: 'Hover / press feedback',
+    duration: '--ds-motion-duration-micro → --ds-motion-duration-fast',
+    easing: '--ds-motion-easing-standard',
+    demo: 'feedback',
+    example: 'Button press scale, hover surface lift — feels instantaneous',
+  },
+  {
+    role: 'Panel expand / layout change',
+    duration: '--ds-motion-duration-slow',
+    easing: '--ds-motion-easing-emphasized',
+    demo: 'panel',
+    example: 'Sidebar collapse, panel expand, inspector slide',
+  },
+  {
+    role: 'Celebratory / physical',
+    duration: '--ds-motion-duration-base',
+    easing: '--ds-motion-easing-spring',
+    demo: 'spring',
+    example: 'Meter bounce, spring return on release — use sparingly',
+  },
+];
+
 export function renderMotion(): string {
+  const matrixRows = MOTION_MATRIX.map(
+    (r) => `
+    <tr>
+      <td class="small fw-semibold">${r.role}</td>
+      <td><code class="small">${r.duration}</code></td>
+      <td><code class="small">${r.easing}</code></td>
+      <td class="small text-muted">${r.example}</td>
+      <td>
+        <div class="ds-mm-wrap" data-ds-tokens="${r.duration.split(' ')[0]},${r.easing}">
+          <div class="ds-mm ds-mm--${r.demo}" aria-hidden="true"></div>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-motion-run="${r.demo}">Run</button>
+        </div>
+      </td>
+    </tr>`,
+  ).join('');
+
   return `
-    ${sectionHeader('Motion', 'Durations, easing, and interaction feedback.')}
+    ${sectionHeader('Motion', 'The normative pairing matrix — every animation role maps to one duration token and one easing token.', 'Styles')}
     ${docBlock({
-      purpose: 'Motion communicates state — never decoration alone.',
-      usage: 'Use --ds-transition-base for most interactions. Respect prefers-reduced-motion.',
-      bestPractices: ['Test with reduced motion toggle in header'],
-      dos: ['Use token durations and easing curves'],
-      donts: ['Animate the visualizer stage from UI layer', 'Use bounce or flashy transitions'],
-      implementationNotes: ['Header toggle sets data-ds-reduced-motion on document root'],
+      purpose: 'Motion communicates state — never decoration alone. The matrix below is normative: pick the row for the role, use its tokens verbatim.',
+      usage: 'Reference --ds-motion-duration-* and --ds-motion-easing-* in transitions and animations. The legacy aliases --ds-transition-* and --ds-ease-* resolve to the same values.',
+      bestPractices: ['Test with the reduced-motion toggle in the header before shipping'],
+      dos: ['Pair duration and easing from the same matrix row', 'Let exits run faster than entries', 'Use the spring easing only for physical gestures like meter bounce'],
+      donts: ['Animate the visualizer stage from the UI layer', 'Invent durations between the token steps', 'Use spring or emphasized easing on hover feedback'],
+      implementationNotes: [
+        'Header toggle sets data-ds-reduced-motion on the document root',
+        'Navigation motion (sidebar slide, palette fade + translateY, panel collapse) follows the panel and enter rows',
+      ],
     })}
-    <h2 class="h6 mt-2">Press · hover</h2>
-    <div class="row g-3 mb-4">
-      ${['fast', 'base', 'slow']
+    ${demoCard(
+      'Pairing matrix',
+      `<div class="table-responsive"><table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Role</th><th>Duration</th><th>Easing</th><th>Examples</th><th style="width:12rem">Demo</th></tr></thead>
+        <tbody>
+          ${matrixRows}
+          <tr class="ds-mm-reduced">
+            <td class="small fw-semibold">Reduced motion</td>
+            <td colspan="2"><code class="small">prefers-reduced-motion / data-ds-reduced-motion → everything 0ms</code></td>
+            <td class="small text-muted" colspan="2">All rows collapse to instant state changes. Non-negotiable.</td>
+          </tr>
+        </tbody>
+      </table></div>`,
+      ['--ds-motion-duration-base', '--ds-motion-easing-entrance', '--ds-motion-easing-spring'],
+    )}
+    ${demoCard(
+      'Duration scale',
+      `<div class="row g-3">
+      ${['micro', 'fast', 'base', 'slow', 'slower']
         .map(
-          (d) => `<div class="col-md-4">
-            <button type="button" class="btn btn-primary w-100 ds-motion-demo ds-motion-press" data-ds-tokens="--ds-transition-${d},--ds-ease-out">
-              ${d} (${getComputedVar(`--ds-transition-${d}`)})
+          (d) => `<div class="col-md">
+            <button type="button" class="btn btn-primary w-100 ds-motion-demo ds-motion-press" style="transition-duration:var(--ds-motion-duration-${d})" data-ds-tokens="--ds-motion-duration-${d},--ds-motion-easing-standard">
+              ${d}<br /><span class="small">${getComputedVar(`--ds-motion-duration-${d}`)}</span>
             </button>
           </div>`,
         )
         .join('')}
-    </div>
-    <h2 class="h6">Fade · expand · collapse</h2>
-    <div class="row g-3 mb-4">
-      <div class="col-md-4"><button type="button" class="btn btn-outline-secondary w-100 ds-motion-fade" data-ds-tokens="--ds-transition-base">Fade toggle</button></div>
-      <div class="col-md-4"><button type="button" class="btn btn-outline-secondary w-100 ds-motion-expand" data-ds-tokens="--ds-transition-base">Expand</button></div>
-      <div class="col-md-4"><button type="button" class="btn btn-outline-secondary w-100" data-bs-toggle="collapse" data-bs-target="#motion-collapse">Collapse</button></div>
-    </div>
-    <div class="collapse mb-4" id="motion-collapse"><div class="card card-body small">Collapsible panel using Bootstrap + token transitions.</div></div>
+      </div>
+      <p class="small text-muted mt-2 mb-0">Press and hover — each button transitions with the duration it names.</p>`,
+      ['--ds-motion-duration-micro', '--ds-motion-duration-slower'],
+    )}
     ${demoCard(
       'Easing curves',
-      `<div class="row g-2">
-        ${['out', 'in', 'in-out'].map((e) => `<div class="col-md-4"><div class="ds-ease-bar" style="transition:width 1s var(--ds-ease-${e})" data-ds-tokens="--ds-ease-${e}"><span>--ds-ease-${e}</span></div></div>`).join('')}
+      `<p class="small text-muted mb-2">Hover a bar — width animates with the named easing over <code>--ds-motion-duration-slower</code> (${getComputedVar('--ds-motion-duration-slower')}).</p>
+      <div class="row g-2">
+        ${['standard', 'emphasized', 'entrance', 'exit', 'spring'].map((e) => `<div class="col-md-4"><div class="ds-ease-bar" style="transition:width var(--ds-motion-duration-slower) var(--ds-motion-easing-${e})" data-ds-tokens="--ds-motion-easing-${e},--ds-motion-duration-slower"><span>--ds-motion-easing-${e}</span></div></div>`).join('')}
       </div>`,
-      ['--ds-ease-out', '--ds-ease-in', '--ds-ease-in-out'],
+      ['--ds-motion-easing-standard', '--ds-motion-easing-emphasized', '--ds-motion-easing-spring'],
     )}`;
 }
 

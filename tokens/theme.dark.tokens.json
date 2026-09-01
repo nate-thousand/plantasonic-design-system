@@ -1,41 +1,41 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "$description": "Plantasonic dark theme — Figma semantic Theme 1. Regenerate: npm run tokens:import-figma",
+  "$description": "Plantasonic dark theme — primary product theme. Canonical source of truth (code-first); WCAG AA verified by tests/accessibility.test.mjs.",
   "color": {
     "primary": {
       "default": {
         "$type": "color",
-        "$value": "{color.green.500}"
+        "$value": "{color.green.bright}"
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.green.700}"
+        "$value": "{color.green.soft}"
       },
       "pressed": {
         "$type": "color",
-        "$value": "#00cc46"
+        "$value": "{color.green.deep}"
       },
       "disabled": {
         "$type": "color",
-        "$value": "{color.neutral.800}"
+        "$value": "{color.neutral.700}"
       }
     },
     "secondary": {
       "$type": "color",
-      "$value": "#4dff89"
+      "$value": "{color.green.soft}"
     },
     "accent": {
       "$type": "color",
-      "$value": "#4dff89"
+      "$value": "{color.green.soft}"
     },
     "surface": {
       "default": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "app": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "stage": {
         "$type": "color",
@@ -43,11 +43,11 @@
       },
       "nav": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "dock": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "input": {
         "$type": "color",
@@ -55,7 +55,7 @@
       },
       "card": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "raised": {
         "$type": "color",
@@ -77,7 +77,7 @@
     "text": {
       "primary": {
         "$type": "color",
-        "$value": "#e5e5e5"
+        "$value": "{color.neutral.100}"
       },
       "secondary": {
         "$type": "color",
@@ -89,27 +89,27 @@
       },
       "accent": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "link": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "inverse": {
         "$type": "color",
-        "$value": "#e5e5e5"
+        "$value": "{color.neutral.100}"
       },
       "on-primary": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "on-secondary": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "on-accent": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       }
     },
     "border": {
@@ -123,15 +123,15 @@
       },
       "strong": {
         "$type": "color",
-        "$value": "#ffffff"
+        "$value": "{color.neutral.white}"
       },
       "interactive": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "focus": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       }
     },
     "overlay": {
@@ -224,7 +224,7 @@
     },
     "instrument-gutter": {
       "$type": "dimension",
-      "$value": "{space.3}"
+      "$value": "{space.16}"
     },
     "floating-panel-min": {
       "$type": "dimension",

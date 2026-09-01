@@ -22,7 +22,7 @@ scss/bootstrap-theme.scss    Bootstrap 5 SCSS variable overrides
 
 | File | Scope | Examples |
 | ---- | ----- | -------- |
-| `foundation.tokens.json` | Theme-agnostic primitives | `color.green.500`, `space.3`, `radius.default` |
+| `foundation.tokens.json` | Theme-agnostic primitives | `color.green.bright`, `space.16`, `radius.default` |
 | `theme.dark.tokens.json` | Dark semantic + product tokens | `color.surface.app`, `shadow.md`, `product.nav-height` |
 | `theme.light.tokens.json` | Light semantic overrides | Inverted surfaces, adjusted borders/shadows |
 
@@ -39,8 +39,11 @@ Foundation tokens use W3C Design Tokens format (`$type`, `$value`). Theme files 
 --ds-font-{property}        /* typography */
 --ds-space-{scale}          /* spacing */
 --ds-radius-{size}          /* border radius */
---ds-shadow-{elevation}     /* elevation */
---ds-transition-{speed}     /* motion duration */
+--ds-shadow-{elevation}     /* elevation (includes --ds-shadow-none) */
+--ds-transition-{speed}     /* motion duration (instant/fast/base/slow/slower) */
+--ds-ease-{curve}           /* easing curves (out/in/in-out/standard/emphasized/spring) */
+--ds-motion-duration-{role} /* semantic motion durations (micro/fast/base/slow/slower) */
+--ds-motion-easing-{role}   /* semantic motion easings (standard/emphasized/entrance/exit/spring) */
 --ps-{product-token}        /* product-specific layout */
 ```
 
@@ -73,6 +76,10 @@ The `product` group holds layout dimensions specific to the Plantasonic instrume
 | `product.dock-height` | 4.5rem | Control dock |
 | `product.sidebar-width` | 18rem | Collapsible menu |
 | `product.touch-target` | 2.75rem | Minimum interactive size |
+| `product.touch-target-large` | 3.25rem | Primary touch controls |
+| `product.instrument-gutter` | `{space.16}` | Instrument shell gutter |
+| `product.floating-panel-min` | 12rem | Floating panel minimum width |
+| `product.hud-opacity` | 0.86 | HUD overlay opacity |
 
 ---
 
@@ -96,7 +103,7 @@ Regenerate CSS after editing token JSON:
 ```bash
 npm run tokens:validate   # check aliases
 npm run tokens:build-css  # write css/variables.css
-npm run build             # alias for tokens:build-css
+npm run build             # tokens:build-css + generate + tokens:validate
 ```
 
 Source: `scripts/lib/tokens.mjs` merges foundation + theme files, resolves `{aliases}`, maps to `--ds-*` / `--ps-*` custom properties.
@@ -113,28 +120,25 @@ Source: `scripts/lib/tokens.mjs` merges foundation + theme files, resolves `{ali
 | `color.surface.default` | `$body-bg` |
 | `color.text.primary` | `$body-color` |
 | `color.border.default` | `$border-color` |
-| `space.3` | `$spacer` |
+| `space.16` | `$spacer` |
 | `radius.default` | `$border-radius` |
 
 See [COMPONENT_MAPPING.md](./COMPONENT_MAPPING.md) for component-level mapping.
 
 ---
 
-## Figma Sync
+## Figma Mirror Sync
 
-Tokens originate from Figma Variables (foundation/Mode 1, semantic Theme 1 = dark, Theme 2 = light).
+**Code is canonical.** `tokens/*.tokens.json` in this repository is the single source of truth; Figma Variables (foundation/Mode 1, semantic Theme 1 = dark, Theme 2 = light) are a mirror that must be updated *from* code.
 
-1. Export variable collections from Figma as W3C `.tokens.json` zip files
-2. Place exports in `tokens/figma-source/`:
-   - `foundation/Mode 1.tokens.json`
-   - `Theme 1.tokens.json`
-   - `Theme 2.tokens.json`
-3. Run `npm run tokens:import-figma`
-4. Run `npm run build`
-5. Verify showcase in both themes
-6. Update CHANGELOG.md
+`scripts/import-figma-tokens.mjs` (`npm run tokens:import-figma`) is a **legacy import** that reads W3C `.tokens.json` exports placed in `tokens/figma-source/` and regenerates the token files. Do not use it to overwrite code-canonical values — it exists only for reconciling the mirror, and any run must be diffed against the canonical files before committing.
 
-Manual edits to `tokens/*.tokens.json` are overwritten by import — edit Figma or adjust `scripts/import-figma-tokens.mjs` mapping.
+When token values change in code:
+
+1. Edit `tokens/*.tokens.json`
+2. Run `npm run build` and verify the showcase in both themes
+3. Update `CHANGELOG.md`
+4. Push the change to the Figma variable collections so the mirror matches code
 
 ---
 

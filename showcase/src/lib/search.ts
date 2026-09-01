@@ -31,8 +31,25 @@ function buildIndex(): SearchResult[] {
     items.push({ id: name.id, label: name.label, type: 'bootstrap', href: `#${name.id}` });
   }
 
+  const PS_COMPONENT_ROUTES: Record<string, string> = {
+    Knob: '#ps-knob',
+    Slider: '#ps-slider',
+    'Transport Bar': '#ps-transport',
+    Dock: '#nav-dock',
+    'Preset Card': '#ps-presets',
+    'Preset Browser': '#ps-presets',
+    'Parameter Group': '#ps-controls',
+    'MIDI Status': '#ps-midi',
+    'Piano Keyboard': '#ps-musical',
+    'Visualizer Frame': '#ps-presets',
+    Notification: '#ps-feedback',
+    Overlay: '#ps-feedback',
+    'Empty State': '#ps-feedback',
+    'Error State': '#ps-feedback',
+    'Loading State': '#ps-feedback',
+  };
   for (const name of PLANTASONIC_M3_COMPONENTS) {
-    items.push({ id: `ps-${name}`, label: name, type: 'component', href: '#overview' });
+    items.push({ id: `ps-${name}`, label: name, type: 'component', href: PS_COMPONENT_ROUTES[name] ?? '#ps-controls' });
   }
 
   for (const name of NAV_FRAMEWORK_PRIMITIVES) {

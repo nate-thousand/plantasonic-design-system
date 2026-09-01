@@ -1,6 +1,6 @@
 import { BOOTSTRAP_CATEGORIES, BOOTSTRAP_VERSION } from '../../data/catalog';
+import { icon } from '../../lib/icons';
 import { docBlock, sectionHeader } from '../../lib/ui';
-import { BS_M2_DOC } from '../../lib/bootstrap-ui';
 import { renderBsButtons } from './buttons';
 import { renderBsCards } from './cards';
 import { renderBsDialogs } from './dialogs';
@@ -19,14 +19,27 @@ export function renderBootstrap(): string {
   const total = BOOTSTRAP_CATEGORIES.length;
 
   return `
-    ${sectionHeader('Bootstrap Reference', `Milestone 2B — complete Bootstrap ${BOOTSTRAP_VERSION} styling layer for Plantasonic.`)}
+    ${sectionHeader('Bootstrap Coverage', `Milestone 2B — complete Bootstrap ${BOOTSTRAP_VERSION} styling layer for Plantasonic.`, 'Develop')}
     ${docBlock({
-      ...BS_M2_DOC,
       purpose: 'Canonical Bootstrap reference — every component fully restyled with Plantasonic tokens. No default Bootstrap appearance.',
+      usage: 'Reference before building any product UI. Category pages now live under the role-based Components groups in the sidebar.',
+      bestPractices: [
+        'Switch dark and light themes to verify token resolution',
+        'Use the token inspector on any component during development',
+        'Tab through interactive demos to verify focus visibility',
+      ],
+      dos: [
+        'Use Bootstrap classes with Plantasonic theme imports',
+        'Override appearance via tokens and css-theme-bridge only',
+      ],
+      donts: [
+        'Hardcode colors, spacing, or radius in component code',
+        'Edit Bootstrap source in node_modules',
+        'Import styles from the Plantasonic application',
+      ],
       implementationNotes: [
         'Coverage: ' + `${complete}/${total} categories complete`,
         'SCSS layer: bootstrap-theme → bootstrap → bootstrap-components → bootstrap-utilities',
-        'Plantasonic-specific components are Milestone 3 — not included here',
         'Theme switch (header) validates dark and light without reload',
       ],
     })}
@@ -35,7 +48,7 @@ export function renderBootstrap(): string {
       <div class="row g-2">${BOOTSTRAP_CATEGORIES.map((c) => `
         <div class="col-md-6 col-lg-4">
           <a href="#${c.id}" class="btn btn-outline-secondary btn-sm w-100 text-start ds-nav-link" data-route="${c.id}">
-            ${c.complete ? '✓' : '○'} ${c.label}
+            <span class="d-inline-flex align-items-center gap-2">${icon(c.complete ? 'check-circle' : 'info', 'sm')}${c.label}</span>
           </a>
         </div>`).join('')}
       </div>

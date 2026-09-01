@@ -6,6 +6,20 @@ export function renderBsUtilities(): string {
   return bsSection(
     'Bootstrap Utilities',
     'Spacing, flex, grid, visibility, display, and alignment — backed by Plantasonic tokens.',
+    {
+      purpose: 'Layout plumbing — the flex, grid, spacing, and display helpers used to compose every demo in this showcase.',
+      usage: 'Bootstrap utility classes (getbootstrap.com/docs/5.0/utilities/spacing) with $spacer mapped to --ds-space-16, so p-3 lands on the 4px grid.',
+      dos: [
+        'Use utilities for layout (d-flex, gap-*, col-*) and tokens for appearance',
+        'Prefer gap-* over per-child margins — one declaration, no last-child exceptions',
+        'Remember the spacer mapping: p-1 = 4px, p-2 = 8px, p-3 = 16px, p-4 = 24px',
+      ],
+      donts: [
+        'Use color utilities (text-white, bg-dark) for appearance — they bypass theme tokens and break light mode',
+        'Chain five spacing utilities to fake a layout — write a small token-based class instead',
+        'Use visually-hidden to hide interactive elements that should be removed from the tab order',
+      ],
+    },
     `${renderSpacing()}${renderFlexGrid()}${renderDisplay()}`,
   );
 }
@@ -19,8 +33,8 @@ function renderSpacing(): string {
       <div class="p-3 border rounded"><code>p-3</code></div>
       <div class="p-4 border rounded"><code>p-4</code></div>
     </div>
-    <p class="small text-muted mb-0">Bootstrap spacer = <code>--ds-space-3</code> (${getComputedVar('--ds-space-3')})</p>`,
-    ['--ds-space-3'],
+    <p class="small text-muted mb-0">Bootstrap spacer = <code>--ds-space-16</code> (${getComputedVar('--ds-space-16')})</p>`,
+    ['--ds-space-16'],
   );
 }
 

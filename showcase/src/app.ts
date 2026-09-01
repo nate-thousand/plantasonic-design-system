@@ -5,7 +5,8 @@ import { search } from './lib/search';
 import { countTokens } from './lib/tokens';
 import { getTheme, initTheme, setTheme } from './lib/theme';
 import { bindViewportControls } from './lib/viewport';
-import { renderSection } from './sections';
+import { ICON_COUNT } from './lib/icons';
+import { renderSection, SECTIONS } from './sections';
 
 export function mountApp(root: HTMLElement): void {
   initTheme();
@@ -70,6 +71,7 @@ export function mountApp(root: HTMLElement): void {
         <dt>Breakpoint</dt><dd id="dev-breakpoint">—</dd>
         <dt>Token count</dt><dd>${Object.keys(CSS_VAR_MAP).length}</dd>
         <dt>CSS variables</dt><dd id="dev-css-count">${countTokens()}</dd>
+        <dt>Icons</dt><dd>${ICON_COUNT}</dd>
         <dt>Generated</dt><dd><code>css/variables.css</code></dd>
       </dl>
       <div class="p-3 border-top mt-auto">
@@ -116,10 +118,8 @@ export function mountApp(root: HTMLElement): void {
 
   themeSelect.value = getTheme();
 
-  const routeIds = NAV.map((n) => n.id);
-
   function navigate(id: string): void {
-    const route = routeIds.includes(id) ? id : 'overview';
+    const route = id in SECTIONS ? id : 'overview';
     location.hash = route;
     content.innerHTML = renderSection(route);
     navLinks.forEach((link) => {
@@ -128,6 +128,7 @@ export function mountApp(root: HTMLElement): void {
     themePreview();
     initBootstrapWidgets(content);
     bindMotionDemos(content);
+    bindCodeCopy(content);
     bindShellDemos(content);
     syncDevPageStats(viewport);
   }
@@ -196,9 +197,40 @@ async function initBootstrapWidgets(container: HTMLElement): Promise<void> {
   container.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => new Popover(el));
 }
 
+function bindCodeCopy(container: HTMLElement): void {
+  container.querySelectorAll<HTMLButtonElement>('[data-ds-copy]').forEach((btn) => {
+    btn.onclick = async () => {
+      const code = btn.closest('[data-ds-code]')?.querySelector('code');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('is-copied');
+        window.setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('is-copied');
+        }, 1500);
+      } catch {
+        btn.textContent = 'Copy failed';
+      }
+    };
+  });
+}
+
 function bindMotionDemos(container: HTMLElement): void {
   container.querySelectorAll<HTMLElement>('.ds-motion-fade').forEach((btn) => {
     btn.onclick = () => btn.classList.toggle('ds-motion-fade--on');
+  });
+  container.querySelectorAll<HTMLButtonElement>('[data-motion-run]').forEach((btn) => {
+    btn.onclick = () => {
+      const chip = btn.closest('.ds-mm-wrap')?.querySelector<HTMLElement>('.ds-mm');
+      if (!chip) return;
+      chip.classList.remove('is-in');
+      void chip.offsetWidth; // reflow so the transition replays
+      chip.classList.add('is-in');
+      window.setTimeout(() => chip.classList.remove('is-in'), 1400);
+    };
   });
   container.querySelectorAll<HTMLElement>('.ds-motion-expand').forEach((btn) => {
     btn.onclick = () => {

@@ -5,6 +5,20 @@ export function renderBsSelection(): string {
   return bsSection(
     'Selection Controls',
     'Checkbox, radio, switch, range slider, select, and multi-select.',
+    {
+      purpose: 'Choose-one and choose-many controls for settings and configuration surfaces.',
+      usage: 'Bootstrap form-check, form-switch, form-range, and form-select markup (getbootstrap.com/docs/5.0/forms/checks-radios). Checked states fill with --ds-color-primary; the range input uses the product slider tokens.',
+      dos: [
+        'Use these Bootstrap controls in settings and dialogs; use ps-toggle / ps-slider on instrument surfaces',
+        'Verify the checked green against both themes — checkmark contrast comes from --ds-color-text-on-primary',
+        'Use form-switch for settings that apply immediately, checkboxes for choices submitted together',
+      ],
+      donts: [
+        'Mix ps-toggle and form-switch in the same panel — one switch idiom per surface',
+        'Use a multi-select where checkboxes fit — multi-selects hide their state',
+        'Recolor individual checks — selection state is always the primary token',
+      ],
+    },
     `${renderChecks()}${renderRange()}${renderSelects()}`,
   );
 }

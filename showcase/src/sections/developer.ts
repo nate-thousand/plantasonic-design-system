@@ -6,16 +6,18 @@ import {
   GIT_COMMIT,
   NAV,
 } from '../data/catalog';
+import { ICON_COUNT } from '../lib/icons';
 import { FILE_PATHS, TOKEN_COUNTS } from '../lib/meta';
-import { countTokens, getAllCssVars } from '../lib/tokens';
+import { countTokens, getAllCssVars, getBreakpointTokens } from '../lib/tokens';
 import { docBlock, sectionHeader } from '../lib/ui';
 
 export function renderDeveloper(): string {
   const cssVarCount = countTokens();
   const runtimeVars = getAllCssVars().length;
+  const breakpoints = getBreakpointTokens();
 
   return `
-    ${sectionHeader('Developer', 'Build metadata, file locations, and inspection tools.')}
+    ${sectionHeader('Developer', 'Build metadata, file locations, and inspection tools.', 'Develop')}
     ${docBlock({
       purpose: 'Debug and validate design system integration during development.',
       usage: 'Use the right panel Token Inspector while browsing any section. Toggle theme and viewport from the header.',
@@ -43,9 +45,11 @@ export function renderDeveloper(): string {
           <dt>Foundation tokens</dt><dd>${TOKEN_COUNTS.foundation}</dd>
           <dt>Dark theme tokens</dt><dd>${TOKEN_COUNTS.dark}</dd>
           <dt>Light theme tokens</dt><dd>${TOKEN_COUNTS.light}</dd>
-          <dt>Mapped CSS variables</dt><dd>${cssVarCount}</dd>
+          <dt>CSS variables (css/variables.css)</dt><dd>${cssVarCount}</dd>
           <dt>Runtime CSS vars</dt><dd>${runtimeVars || cssVarCount}</dd>
           <dt>Catalog paths</dt><dd>${Object.keys(CSS_VAR_MAP).length}</dd>
+          <dt>Vendored icons</dt><dd>${ICON_COUNT}</dd>
+          <dt>Breakpoints</dt><dd class="font-monospace">${breakpoints.map((b) => b.value).join(' · ')}</dd>
         </dl>
       </div></div></div>
     </div>

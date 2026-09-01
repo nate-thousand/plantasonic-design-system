@@ -1,5 +1,6 @@
 import foundation from '@ds/tokens/foundation.tokens.json';
 import themeDark from '@ds/tokens/theme.dark.tokens.json';
+import cssVariablesRaw from '@ds/css/variables.css?raw';
 import { CSS_VAR_MAP } from '../data/catalog';
 
 type TokenLeaf = { $type?: string; $value: unknown };
@@ -82,8 +83,28 @@ export function getAllCssVars(): { name: string; value: string }[] {
   });
 }
 
+/** Unique custom properties declared across the whole generated css/variables.css. */
+export const CSS_VARIABLE_NAMES: string[] = [
+  ...new Set(
+    [...cssVariablesRaw.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gim)].map((m) => m[1]!),
+  ),
+].sort();
+
+/** Count of unique CSS custom properties emitted by css/variables.css. */
 export function countTokens(): number {
-  return Object.keys(CSS_VAR_MAP).length;
+  return CSS_VARIABLE_NAMES.length;
+}
+
+/** The five --ds-breakpoint-* tokens with their declared values. */
+export function getBreakpointTokens(): Array<{ name: string; value: string }> {
+  const out: Array<{ name: string; value: string }> = [];
+  const seen = new Set<string>();
+  for (const m of cssVariablesRaw.matchAll(/^\s*(--ds-breakpoint-[a-z]+)\s*:\s*([^;]+);/gim)) {
+    if (seen.has(m[1]!)) continue;
+    seen.add(m[1]!);
+    out.push({ name: m[1]!, value: m[2]!.trim() });
+  }
+  return out;
 }
 
 export function pathToCssVar(path: string): string {

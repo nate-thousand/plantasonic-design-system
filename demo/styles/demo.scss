@@ -98,6 +98,18 @@
   border-color: var(--ds-color-border-subtle);
 }
 
+.ds-demo-copy {
+  flex-shrink: 0;
+}
+
+/* Force-open floating menus for inspection without live Popper (stripped on Copy). */
+.ds-demo-floating-static .dropdown-menu {
+  display: block;
+  position: static;
+  float: none;
+  margin-top: 0.5rem;
+}
+
 .ds-bs-card-interactive {
   transition: background var(--ds-transition-base) var(--ds-ease-out), box-shadow var(--ds-transition-base);
   cursor: pointer;

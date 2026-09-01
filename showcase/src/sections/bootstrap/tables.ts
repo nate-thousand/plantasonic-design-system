@@ -5,6 +5,20 @@ export function renderBsTables(): string {
   return bsSection(
     'Tables',
     'Standard, hover, striped, compact, and responsive table variants.',
+    {
+      purpose: 'Aligned tabular data — token catalogs, mapping tables, parameter dumps.',
+      usage: 'Bootstrap table classes (getbootstrap.com/docs/5.0/content/tables). Stripes and hover rows resolve from the overlay scrim tokens so they survive both themes.',
+      dos: [
+        'Put numeric and token values in mono (font-monospace) so columns align optically',
+        'Wrap wide tables in .table-responsive — the page body must never scroll horizontally',
+        'Use table-sm for dense reference tables; the default size for reading-first content',
+      ],
+      donts: [
+        'Combine striped and hover on long tables — the two overlays stack and mud the rows in light theme',
+        'Use tables for layout — grid utilities exist for that',
+        'Color rows to encode status — add a status dot cell with text instead',
+      ],
+    },
     `${renderStandard()}${renderVariants()}${renderResponsive()}`,
   );
 }

@@ -35,22 +35,27 @@ export function docBlock(meta: DocMeta): string {
         ${best}
         <div class="col-md-6">
           <h3 class="h6 text-uppercase ds-overline mb-2">Do</h3>
-          <ul class="small text-secondary mb-0">${meta.dos.map((d) => `<li>${d}</li>`).join('')}</ul>
+          <ul class="small text-secondary mb-0 ds-do-list">${meta.dos.map((d) => `<li>${d}</li>`).join('')}</ul>
         </div>
         <div class="col-md-6">
           <h3 class="h6 text-uppercase ds-overline mb-2">Don't</h3>
-          <ul class="small text-secondary mb-0">${meta.donts.map((d) => `<li>${d}</li>`).join('')}</ul>
+          <ul class="small text-secondary mb-0 ds-dont-list">${meta.donts.map((d) => `<li>${d}</li>`).join('')}</ul>
         </div>
         ${notes}
       </div>
     </div>`;
 }
 
-export function sectionHeader(title: string, subtitle?: string): string {
+/**
+ * Spec-page hero header. `overline` is the mono group label rendered above
+ * the title (e.g. "Components · Inputs").
+ */
+export function sectionHeader(title: string, subtitle?: string, overline?: string): string {
   return `
-    <header class="ds-section-header mb-4">
-      <h1 class="h2 mb-1">${title}</h1>
-      ${subtitle ? `<p class="text-secondary mb-0">${subtitle}</p>` : ''}
+    <header class="ds-section-header ds-section-hero mb-4">
+      ${overline ? `<div class="ds-type-overline ds-section-hero__overline">${overline}</div>` : ''}
+      <h1 class="ds-section-hero__title mb-1">${title}</h1>
+      ${subtitle ? `<p class="ds-section-hero__subtitle text-secondary mb-0">${subtitle}</p>` : ''}
     </header>`;
 }
 
@@ -78,4 +83,67 @@ export function stateDemoRow(label: string, inner: string, tokens: string[] = []
 
 export function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/**
+ * Copy-paste code specimen. Markup is HTML-escaped and rendered in a
+ * <pre><code> block with a copy-to-clipboard button (bound in app.ts).
+ */
+export function codeBlock(markup: string, label = 'Markup'): string {
+  const trimmed = markup.trim();
+  return `
+    <div class="ds-code-block" data-ds-code>
+      <div class="ds-code-block__bar">
+        <span class="ds-type-overline">${label}</span>
+        <button type="button" class="ds-code-block__copy" data-ds-copy aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre class="ds-code-block__pre mb-0"><code>${escapeHtml(trimmed)}</code></pre>
+    </div>`;
+}
+
+export type KeyboardRow = { keys: string; action: string };
+
+/** Keyboard interaction table used on component spec pages. */
+export function keyboardTable(rows: KeyboardRow[], caption = 'Keyboard interaction'): string {
+  return `
+    <div class="table-responsive mb-4">
+      <table class="table table-sm ds-keyboard-table">
+        <caption class="ds-type-overline text-start">${caption}</caption>
+        <thead><tr><th style="width:14rem">Keys</th><th>Action</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr><td>${r.keys.split(' / ').map((k) => `<kbd>${k.trim()}</kbd>`).join(' / ')}</td><td class="small">${r.action}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+}
+
+/** Tokens-consumed table for component spec pages. */
+export function tokensTable(rows: Array<{ token: string; role: string }>): string {
+  return `
+    <div class="table-responsive mb-4">
+      <table class="table table-sm ds-tokens-table">
+        <caption class="ds-type-overline text-start">Tokens consumed</caption>
+        <thead><tr><th style="width:18rem">Token</th><th>Role</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr><td><code>${r.token}</code></td><td class="small">${r.role}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+}
+
+/** Rendered do/don't specimen pair for content and component guidelines. */
+export function doDontSpecimen(doHtml: string, doNote: string, dontHtml: string, dontNote: string): string {
+  return `
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="ds-specimen ds-specimen--do">
+          <div class="ds-specimen__tag">Do</div>
+          <div class="ds-specimen__body">${doHtml}</div>
+          <p class="small text-secondary mb-0 mt-2">${doNote}</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="ds-specimen ds-specimen--dont">
+          <div class="ds-specimen__tag">Don't</div>
+          <div class="ds-specimen__body">${dontHtml}</div>
+          <p class="small text-secondary mb-0 mt-2">${dontNote}</p>
+        </div>
+      </div>
+    </div>`;
 }

@@ -58,7 +58,7 @@ export const BOOTSTRAP_COMPILE_MAP = {
   '$ds-line-height-relaxed': 'font.line-height.relaxed',
   '$ds-headings-font-weight': 'font.weight.headings',
   '$ds-font-weight-label': 'font.weight.label',
-  '$ds-spacer': 'space.3',
+  '$ds-spacer': 'space.16',
   '$ds-space-12': 'space.12',
   '$ds-radius-default': 'radius.default',
   '$ds-radius-sm': 'radius.sm',

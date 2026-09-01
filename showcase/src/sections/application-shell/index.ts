@@ -1,3 +1,4 @@
+import { icon } from '../../lib/icons';
 import { demoAppShell, renderPanelStack, shellModule, shellOverview } from '../../lib/shell-ui';
 import { EXAMPLE_SHELL } from '@ds/shell';
 
@@ -58,17 +59,17 @@ export function renderShellDocks(): string {
       <div class="col-md-4">
         <div class="small text-muted mb-1">Left dock</div>
         <aside class="ps-app-dock ps-app-dock--left" style="min-height:10rem" aria-label="left dock">
-          <button type="button" class="ps-app-dock__item ps-app-dock__item--active" data-ps-dock-item="tools">⚒</button>
-          <button type="button" class="ps-app-dock__item" data-ps-dock-item="layers">▦</button>
+          <button type="button" class="ps-app-dock__item ps-app-dock__item--active" data-ps-dock-item="tools" aria-label="Tools">${icon('gear')}</button>
+          <button type="button" class="ps-app-dock__item" data-ps-dock-item="layers" aria-label="Layers">${icon('sliders-horizontal')}</button>
         </aside>
       </div>
       <div class="col-md-8">
         <div class="small text-muted mb-1">Floating dock</div>
         <div style="position:relative;height:6rem;background:var(--ds-color-surface-app);border-radius:var(--ds-radius-lg)">
           <aside class="ps-app-dock ps-app-dock--floating" aria-label="floating dock">
-            <button type="button" class="ps-app-dock__item">▶</button>
-            <button type="button" class="ps-app-dock__item">■</button>
-            <button type="button" class="ps-app-dock__item">●</button>
+            <button type="button" class="ps-app-dock__item" aria-label="Play">${icon('play')}</button>
+            <button type="button" class="ps-app-dock__item" aria-label="Stop">${icon('stop')}</button>
+            <button type="button" class="ps-app-dock__item" aria-label="Record">${icon('record')}</button>
           </aside>
         </div>
       </div>

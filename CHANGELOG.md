@@ -7,154 +7,74 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+> Draft `[1.3.0]` and `[1.4.0]` sections (never tagged; `package.json` is 1.2.2) previously appeared in this file. They described platform layers that were never merged into this repository, so their content has been moved to [ROADMAP.md](./ROADMAP.md) instead of being carried here as shipped work.
+
+### Added
+
+- **Demo implementer contract** — Vision/Scope + `demo/README.md` define audience (copy-paste), showcase-as-source-of-truth, subset boundary, and Bootstrap gate rules.
+- **Demo Floating UI** — static dropdown / tooltip / popover markup (12th Bootstrap category); live positioning stays in apps/showcase.
+- **Demo Copy buttons** — per-sample clipboard of `[data-demo-sample]` HTML (demo-only floating chrome stripped).
+- **Vanilla HTML component demo** — `demo/` directory with sidebar navigation, theme switching, foundations, platform components, and all Bootstrap categories. Run `npm run demo:dev` (port 5173 when showcase is not running; use `cd demo && npm run dev` directly).
+- **Figma token import** — `npm run tokens:import-figma` reads `tokens/figma-source/` exports and regenerates foundation + theme token files. Synced from Plantasonic Figma file (Helvetica/DM Mono, semantic Theme 1/2).
+- **New foundation color steps** — `color.green.deep` (`#00cc46`, pressed states) and `color.green.canopy` (`#045f28`, AA-compliant accent on green surfaces).
+
+### Added — Spec program phase 1 (Material-class documentation pass)
+
+- **New foundation tokens** — `breakpoint.sm/md/lg/xl/xxl` (576/768/992/1200/1400px; emitted as literal `$ds-breakpoint-*` SCSS variables since CSS custom properties cannot appear in `@media`), `icon.size.sm/md/lg` (16/20/24px), `icon.stroke` (1.5px), and `color.green.moss` (`#2ee96f`) — now backing light-theme `primary.hover` and `surface.raised-hover` so hover no longer disappears against light surfaces.
+- **Iconography** — 23 Phosphor icons (MIT) vendored at `assets/icons/` with license; new `.ps-icon` component sized by icon tokens; all Unicode glyph "icons" in the showcase replaced with SVGs (gaining aria-labels).
+- **Component states** — `.ps-slider` gained hover/focus-visible/active states (it previously had none); `.ps-notification__dismiss` and `.ps-dock__action` added as focusable affordances; ARIA-first selectors added alongside every state modifier class (15 mappings: `[aria-pressed]`, `[aria-selected]`, `[aria-current="page"]`, `[aria-expanded]`) so correct markup produces correct visuals; reduced-motion coverage extended to all three component files via consolidated `prefers-reduced-motion` blocks and the `ps-interactive` mixin.
+- **Showcase → spec site** — Material-shaped IA (Foundations / Styles / role-grouped Components / Application Shell / Develop); the orphaned Plantasonic instrument sections wired in; `psComponent`/`bsSection` now THROW on missing do/don'ts (shared boilerplate constants deleted; all 12 Bootstrap pages and every component page have bespoke prose); three Tier-1 exemplar pages (Knob, Slider, Transport) with anatomy diagrams, live state rows, keyboard tables, token tables, and copyable code blocks; new Icons, Layout & Breakpoints, Motion (normative role→duration+easing pairing matrix), Principles, Interaction, and Content (microcopy) pages; showcase chrome fully tokenized for spacing/breakpoints; developer panel now parses the real CSS variable count.
+- **CI floor** — `tests/component-states.test.mjs` (21 assertions): focus-visibility, ARIA-coupling counts, reduced-motion presence, zero hardcoded media-query breakpoints, icon set presence.
+
+### Fixed — Spec program phase 1
+
+- `.btn-outline-primary` was ~1.6:1 against light-theme surfaces (border/text derived from raw primary); now uses `border.interactive`/`text.accent` (AA in both themes).
+- Showcase main viewport could not scroll (grid item missing `min-height: 0`); `renderNavWorkspace` runtime crash; Spacing page demoed nonexistent token names; easing demo animated with a hardcoded `1s` instead of its own tokens.
+- One `min-width: 1600px` media query normalized to `$ds-breakpoint-xxl` (1400px) — deliberate change.
+
+### Changed — BREAKING
+
+Pending **v2.0.0** token rename. Migration list (old name → new name; CSS variables follow the same pattern, e.g. `--ds-color-green-500` → `--ds-color-green-bright`):
+
+- **Green scale renamed** from numeric steps to descriptive names:
+  - `color.green.500` → `color.green.bright` (`#00ff57`)
+  - `color.green.700` → `color.green.soft` (`#4dff89`)
+  - `color.green.900` → `color.green.ink` (`#070f0a`)
+- **Spacing scale unified to px-value names** (the index-named steps are removed):
+  - `space.1` → `space.4` (4px)
+  - `space.2` → `space.8` (8px)
+  - `space.3` → `space.16` (16px)
+  - `space.4` → `space.24` (24px)
+  - `space.5` → `space.32` (32px)
+  - `space.6` → `space.48` (48px)
+  - `space.8` → `space.64` (64px)
+  - px-named steps 12–72 are unchanged; the scale is now `space.0` plus every 4px step from `space.4` to `space.72`
+  - `space.999` deleted — use `radius.pill` for pill shapes
+- **Type scale** — `font.size.display` and `font.size.h1` values swapped so `display` (3rem) is the largest step; `h1` is 2.5rem.
+- **`radius.pill`** is now a literal `999px`.
+- **Foundation aliases** — `color.status.success` → `{color.green.bright}`, `color.status.info` → `{color.green.soft}`, and `color.decorative.favorite` → `{color.status.warning}` are now aliases instead of duplicated raw values.
+
 ### Fixed
 
 - **Application shell showcase** — shell demos no longer hijack showcase theme or global keyboard shortcuts on every route; added `SHOWCASE_SHELL` config (single workspace, no persisted state); improved shell surface contrast and nav active states.
+- **Demo SCSS imports** — removed nonexistent `@ds/scss/primitives` and `@ds/scss/components` imports so `demo:dev` compiles.
+- **Light theme contrast (WCAG AA)** — semantic overrides corrected for the light (green-surface) theme:
+  - `color.text.accent` → `{color.green.canopy}` (readable accent on green surfaces)
+  - `color.text.secondary` → `{color.neutral.800}`
+  - `color.border.strong` → `{color.neutral.black}`
+  - `color.border.interactive` → `{color.green.canopy}`
+  - `color.border.subtle` → `rgba(7, 15, 10, 0.35)`
+  - `color.surface.raised-hover` → `#2ee96f`
+  - `color.primary.disabled` → `#6e8a79` (light) / `{color.neutral.700}` (dark)
+  - Light theme now overrides all four status colors with AA-compliant dark variants: `status.success` → `{color.green.canopy}` (`#045f28`), `status.warning` → `#7a5200`, `status.error` → `#a61b1b`, `status.info` → `#0d3b52`.
+- **Previously-unmapped tokens now emitted as CSS variables** — `--ds-transition-instant`, `--ds-transition-slower`, `--ds-ease-standard` / `--ds-ease-emphasized` / `--ds-ease-spring`, the semantic `--ds-motion-duration-*` and `--ds-motion-easing-*` groups, `--ds-shadow-none`, every px-named `--ds-space-*` step, and the product tokens `--ps-touch-target-large`, `--ps-instrument-gutter`, `--ps-floating-panel-min`, `--ps-hud-opacity`.
+- **Shared WCAG contrast module** — `scripts/lib/contrast.mjs` is now the single implementation used by both `tests/accessibility.test.mjs` (full sanctioned text/surface matrix, both themes, enforced in CI) and the showcase contrast table (`showcase/src/lib/a11y.ts`).
+- **CI** — now installs showcase dependencies (previously `showcase:build` ran without them) and runs `npm run quality`.
 
-### Added
+### Removed
 
-- **Vanilla HTML component demo** — `demo/` directory with sidebar navigation, theme switching, foundations, platform components, and all Bootstrap categories. Run `npm run demo:dev` (port 5173 when showcase is not running; use `cd demo && npm run dev` directly).
-- **Figma token import** — `npm run tokens:import-figma` reads `tokens/figma-source/` exports and regenerates foundation + theme token files. Synced from Plantasonic Figma file (Helvetica/DM Mono, semantic Theme 1/2).
-
-## [1.0.0] — 2026-06-29
-
-### Version 1.0 — Production release
-
-First stable release of the complete Plantasonic Design System platform. Public APIs frozen in `generated/api-surface.json`. Architecture complete — future work is application development and ecosystem expansion.
-
-Promoted from `1.0.0-rc.1` after full verification: build, quality, 163 tests, 7 reference examples, platform audit, showcase build.
-
-See [1.0.0-rc.1](#100-rc1--2026-06-29) for full stabilization and platform feature history.
-
-## [1.0.0-rc.1] — 2026-06-29
-
-### Platform stabilization — Version 1.0 Ready
-
-Architecture complete. No new layers. Stabilization, audit, documentation, examples, and API freeze for production release.
-
-- **Version 1.0 Release Candidate** — `1.0.0-rc.1`
-- **Public API freeze** — `generated/api-surface.json` classifies public, SDK, generated, experimental, internal, deprecated exports
-- **Platform audit** — `docs/platform/PLATFORM_AUDIT_REPORT.md`, `docs/generated/PLATFORM_AUDIT.json`, `npm run audit:platform`
-- **7 reference examples** — dashboard, instrument, creative-studio, generative-art, audio-reactive-installation, presentation, portfolio (`examples/`); `npm run validate:examples`
-- **Documentation** — API Reference, Application Development Guide, Release Guide, Governance, Platform Audit Report
-- **Reports** — Testing Report, Performance Report (`docs/generated/`)
-- **Tests** — `tests/stabilization.test.mjs`, `tests/examples.test.mjs`; platform deployment + studio validation coverage
-- **Fix** — pattern metadata `source` corrected from phantom `./patterns` to `./ai`
-- **Quality gate** — requires `./shell`, `./css/variables.css`, 7 examples, `api-surface.json`
-
-Future work transitions from infrastructure development to **application development and ecosystem expansion**.
-
-### Added — Autonomous Creative Studio (Phase 16)
-
-Orchestrates the full creative lifecycle from concept through iteration — automating engineering, documentation, testing, and project coordination while preserving human creative intent.
-
-- **Creative Studio SDK** — `createProjectFromConcept()`, `orchestrateProject()`, `loadWorkspace()`, `validateWorkspace()`, `upgradeProject()`, `publishWorkspace()`, `runAutomation()` (`plantasonic-design-system/studio`)
-- **10-stage pipeline** — structured artifacts at every stage (`src/studio/pipeline.ts`)
-- **project.json** — authoritative specification with engines, layouts, components, AI capabilities, quality requirements (`src/studio/specification.ts`)
-- **Project orchestrator** — reproducible generation from spec (`src/studio/orchestrator.ts`)
-- **Asset intelligence** — classify, tag, deduplicate assets (`src/studio/asset-intelligence.ts`)
-- **Knowledge repository** — decisions, debt, principles, practices (`src/studio/knowledge.ts`)
-- **Continuous validation** — extended gates + workspace audit (`src/studio/validation.ts`)
-- **Intelligent refactoring** — migration plans with impact analysis (`src/studio/refactoring.ts`)
-- **Portfolio management** — ecosystem-wide reporting (`src/studio/portfolio.ts`)
-- **Creative workspace** — multi-project development (`src/studio/workspace.ts`)
-- **9 automations** — create prototype, upgrade DS, docs, deploy, quality audit (`src/studio/automation.ts`)
-- **AI context** — `generated/studio/*.json`
-- **Docs** — Creative Studio, Project Specification, Workspace, Automation, Knowledge Repository, Portfolio Management, Studio Migration, Studio Architecture guides
-- **Tests** — `tests/studio.test.mjs`; quality gate asserts studio layer
-
-### Added — Unified Creative Ecosystem (Phase 15)
-
-Every application becomes a lightweight client on shared platform infrastructure. Engines, assets, plugins, workflows, services, and documentation are installed — never duplicated.
-
-- **Platform SDK** — `createProject()`, `installEngine()`, `registerAsset()`, `registerWorkflow()`, `createPlatformServices()`, `validateProject()`, `publishPrototype()` (`plantasonic-design-system/platform`)
-- **10 shared engines** — catalog with npm resolution and transitive dependencies (`src/platform/engines.ts`)
-- **Asset registry** — centralized assets with kind/tag query (`src/platform/assets.ts`)
-- **Preset framework** — versioning, categories, import/export (`src/platform/presets.ts`)
-- **8 built-in workflows** — import assets, generate textures, sound worlds, MIDI mappings, visual presets, documentation, marketing assets, demos (`src/platform/workflows.ts`)
-- **12 shared services** — logging, settings, telemetry, storage, undo/redo, history, autosave, file import/export, search, notifications, recent projects (`src/platform/services.ts`)
-- **Project registry** — `ProjectManifest`, `platform.json`, cross-project engine usage (`src/platform/projects.ts`)
-- **Ecosystem plugins** — extends AI plugin host with panels, renderers, effects, presets, workflows, validation rules (`src/platform/ecosystem-plugins.ts`)
-- **Deployment framework** — targets (local/preview/production/desktop/mobile/pwa/embedded), Vercel config, auto-generated deployment docs (`src/platform/deployment.ts`)
-- **Quality framework** — `QUALITY_GATES`, `validateProjectFiles()`, generated validate scripts (`src/platform/quality.ts`)
-- **AI collaboration** — `buildEcosystemContext()`, `exportProjectContext()`, `generated/ecosystem/*.json`
-- **CLI** — `plantasonic create` / `spec` now use `createProject()` (adds platform manifest + services)
-- **Docs** — Platform Architecture, Ecosystem Plugins, Engine Integration, Asset Pipeline, Workflow Automation, Project Registry, Deployment, Quality Assurance guides
-- **Tests** — `tests/platform.test.mjs`; quality gate asserts platform layer
-
-### Added — AI Prototype Platform (Phase 14)
-
-Reusable platform layer so every new prototype automatically inherits the Design System. Not built inside applications — consumed via CLI and SDK.
-
-- **12 official prototype types** — audio-reactive-installation, generative-art, visual-synth, music-instrument, ai-assistant, interactive-object, lighting-controller, portfolio-demo, presentation-prototype, creative-tool, data-visualization, research-experiment (`src/prototype/catalog.ts`)
-- **Prototype SDK** — `createPrototype()`, `createPrototypeFromBrief()`, `scaffoldPrototype()`, `planFromBrief()`, `validatePrototype()` (`plantasonic-design-system/prototype`)
-- **AI spec workflow** — brief → type, layout, features, panels, engines, roadmap, validation checklist (`src/prototype/spec-parser.ts`)
-- **File generator** — tokens, theme, instrument or standard shell, components, motion, a11y defaults, README/ROADMAP/CHANGELOG, Vercel config, validate script
-- **CLI** — `plantasonic create <type> <name>`, `plantasonic spec "<brief>" --name "…"`, `plantasonic list prototypes`
-- **Validation** — `validateGeneratedFiles`, `validatePrototypeStructure`, `npm run validate:prototypes`
-- **Docs** — Prototype Platform, Template, CLI, AI Spec, SDK, Generated App Architecture, Migration guides
-- **Tests** — `tests/prototype.test.mjs` (9 cases); quality gate asserts prototype platform
-
-### Added — AI-Native Platform (Phase 13)
-
-The Design System becomes the foundation for AI-assisted design, development,
-documentation, testing, and maintenance. Fully additive and backward compatible:
-a new `plantasonic-design-system/ai` export plus generated artifacts; no existing
-token, class name, or export changed.
-
-- **AI metadata layer** — `src/ai/metadata.ts`: a versioned specification (`METADATA_SPEC_VERSION`) describing purpose, category, status, dependencies, variants, slots, props, events, accessibility, responsive + motion behavior, examples, migration history, and breaking changes for every element. `defineComponent`/`defineLayout`/`definePattern`/`defineToken`/`defineTheme` authoring helpers.
-- **Registries** — searchable Component (29), Layout (9), Pattern (12), Token (141), and Theme (2) registries unified behind `Registry` (`src/ai/registry.ts`). Applications and AI tools discover elements through the registry, not the filesystem.
-- **Knowledge graph + impact analysis** — `getKnowledgeGraph()` (193 nodes / relationship edges) and `getImpact(id)` for downstream impact before changes.
-- **Public SDK** — `getComponents`/`getLayouts`/`getPatterns`/`getTokens`/`getThemes`/`query`/`getRegistry`/`getKnowledgeGraph`/`getImpact`/`getArchitecture`/`validateApplication`/`generateDocumentation`. Consumed identically by applications, build tools, and AI assistants.
-- **Validation & compliance engine** — `validateApplication()` audits source for hardcoded colors, unknown/deprecated tokens, deprecated APIs, raw color functions, and duplicate components; configurable rule severities; `formatValidationReport()`.
-- **Code generators** — `generateComponent`/`generateLayout`/`generatePattern`/`generateTheme`/`generateWorkspace`/`generateApplication`/`generatePlugin` produce convention-following, token-driven scaffolds that self-register.
-- **Plugin architecture** — `definePlugin` + `createPluginHost` let plugins contribute components, layouts, patterns, themes, tokens, commands, documentation, and AI integrations without modifying core source.
-- **AI context export** — `generated/ai/*.json` (components, layouts, patterns, tokens, themes, registry, knowledge-graph, architecture, compliance, index) give AI tools complete understanding without parsing source. Wired into `npm run build`; standalone via `npm run ai:context`.
-- **Generated documentation** — registry-derived catalogs in `docs/generated/ai/` (component, layout, pattern catalogs + token reference + architecture). Removes hand-maintained duplication.
-- **Package exports** — `./ai` and `./generated/ai/*.json`. New scripts: `generate:ai-tokens`, `generate:ai-context`, `generate:ai-docs`, `ai:context`.
-- **Docs** — [AI Architecture](./docs/platform/AI_ARCHITECTURE.md), [Metadata Specification](./docs/platform/METADATA_SPECIFICATION.md), [Registry Guide](./docs/platform/REGISTRY_GUIDE.md), [Validation Guide](./docs/platform/VALIDATION_GUIDE.md), [Generator Guide](./docs/platform/GENERATOR_GUIDE.md), [Plugin Guide](./docs/platform/PLUGIN_GUIDE.md), [Application Compliance Guide](./docs/platform/APPLICATION_COMPLIANCE_GUIDE.md).
-- **Tests** — `tests/ai.test.mjs` (19 cases) covering registry, knowledge graph, SDK, validation, generators, plugins, and the context export. Quality gate asserts the AI layer is present.
-
-## [1.4.0] — 2026-06-29
-
-Creative Application Framework — foundation increment of a reusable platform for
-immersive creative software (music, visual, video, VJ, lighting, generative/AI,
-creative coding, installation, simulation, performance). Fully additive and
-backward compatible: `renderApplicationShell()` with no `variant` is unchanged,
-and no existing token, class name, or export changed.
-
-### Added
-
-- **Instrument shell variant** — `renderApplicationShell({ variant: 'instrument' })`: edge-to-edge, canvas-first shell with minimal chrome, floating controls, HUD/status overlays, safe-area support, and four display modes. New `ShellVariant`, `ShellMode`, and `InstrumentConfig` types (all optional on `ApplicationShellConfig`). See [INSTRUMENT_SHELL_GUIDE.md](./docs/platform/INSTRUMENT_SHELL_GUIDE.md).
-- **Creative Application Framework** — new `plantasonic-design-system/instrument` export:
-  - **Regions** — 15 standardized region renderers (stage, transport, inspector, sidebar, floating, overlay, HUD, status, notification, workspace, dock, palette, browser, timeline, toolbar) with landmarks/ARIA.
-  - **Transport** — `renderTransport` + `bindTransport` + `TransportState`, dispatching `ps-transport-*` CustomEvents (DS UI, app behavior).
-  - **Canvas mounts** — `mountCanvas` adapter contract with built-in Canvas2D/HTML/Image/Video adapters and a custom-adapter API for WebGL/Three/Pixi/ASCII/SVG/Mixed; ResizeObserver + visibility + DPR lifecycle.
-  - **Inspector + status registries** — `createInspector()` panel registry and `createMetrics()` with FPS/CPU/GPU/Audio/MIDI/Memory/Renderer/Latency/Recording/Streaming presets, `startMetricsLoop()` (rAF), and a built-in FPS sampler.
-  - **Modes + floating + input** — `setShellMode`/`getShellMode`/`cycleShellMode`; `bindFloating` (drag/snap/collapse/pin/remember); `createInputManager` (normalized pointer/key/wheel/gesture) with an `InputAdapter` contract for MIDI/gamepad/pen.
-- **Application SDK** — new `plantasonic-design-system/app` export: `createApplication()` with `registerWorkspace`/`registerPanels`/`registerInspector`/`registerTransport`/`registerStatus`/`registerCommands`/`registerInput`/`setMode` and an async `mount()`/`unmount()` lifecycle that wires the shell + transport + floating + inspector + metrics + input. See [APPLICATION_ARCHITECTURE_GUIDE.md](./docs/platform/APPLICATION_ARCHITECTURE_GUIDE.md).
-- **Instrument tokens + SCSS** — additive `product.touch-target-large`, `product.instrument-gutter`, `product.floating-panel-min`, `product.hud-opacity` (new `--ps-*` CSS variables), and `scss/instrument.scss` (frame, regions, edit/performance/presentation/touch modes, floating affordances, touch targets, safe-area, reduced-motion). Reuses existing `.ps-*` instrument surfaces.
-- **Package exports** — `./instrument`, `./app`, `./scss/instrument.scss`.
-- **Showcase** — new "Creative Framework" group: Instrument Shell, Workspace Regions, Transport, Canvas System, Floating UI, Display Modes, Input & Output, Application SDK.
-- **Docs** — nine new guides under `docs/platform/` (Creative Application, Instrument Shell, Workspace, Panel, Transport, Canvas, Presentation Mode, Touch Mode, Application Architecture) plus a MIGRATION section.
-- **Tests + quality** — `instrument-shell`, `instrument`, `app-sdk`, and `input` test suites (render/token/a11y/reduced-motion + standard-path backward compatibility); `quality-check.mjs` extended for the framework files, exports, and showcase section.
-
-### Changed
-
-- `renderApplicationShell()` now branches to the instrument shell only when `variant === 'instrument'`; the standard navigation path is otherwise byte-for-byte unchanged.
-
-## [1.3.0] — 2026-06-29
-
-Platform foundation — first increment of the application-platform evolution. Fully additive and backward compatible: no existing API, token value, class name, or export changed.
-
-### Added
-
-- **Layout primitives (Layer 9)** — new `plantasonic-design-system/primitives` export with 17 composable, token-driven primitives (`stack`, `inline`, `cluster`, `grid`, `sidebar`, `split`, `frame`, `center`, `cover`, `container`, `surface`, `section`, `region`, `viewport`, `spacer`, `inset`, `flow`) and `scss/primitives.scss`. See [LAYOUT_PRIMITIVES.md](./docs/platform/LAYOUT_PRIMITIVES.md).
-- **Component library (Layer 1, slice 1)** — new `plantasonic-design-system/components` export with `button`, `iconButton`, `toolbar`, `toolbarGroup`, `panel`, `panelHeader`, `card`, `section`, `controlGroup`, `badge`, `statusIndicator` (and `surface` re-exported from primitives), plus `scss/components.scss`. Reuses existing `.ps-*` and Bootstrap surfaces. See [COMPONENT_LIBRARY.md](./docs/platform/COMPONENT_LIBRARY.md).
-- **Motion system (Layer 3)** — new `plantasonic-design-system/motion` export with `animate()`, presets, `transition()`, `prefersReducedMotion()`, and an optional injectable GSAP adapter, plus `scss/motion.scss`. See [MOTION_SYSTEM.md](./docs/platform/MOTION_SYSTEM.md).
-- **Motion tokens** — additive `transition.instant`/`transition.slower`, `ease.standard`/`emphasized`/`spring`, and a semantic `motion.duration.*` / `motion.easing.*` group, generating new `--ds-motion-*` CSS variables.
-- **Showcase** — new Platform Library sections: Layout Primitives, Components, Motion System (interactive, dark/light).
-- **Tests** — `tests/primitives.test.mjs`, `tests/components.test.mjs`, `tests/motion.test.mjs` (render, token usage, accessibility, reduced motion). Suite now 59 tests. Quality gate extended to cover the new layers.
+- **Orphaned generated artifacts** — `generated/ai/`, `generated/ecosystem/`, `generated/studio/`, `generated/api-surface.json`, and `src/ai/tokens.generated.ts` (~14K lines) had no generator scripts in the repo and nothing consumed them; recoverable from git history if a generator ever materializes.
+- **Figma import is gated** — `tokens/*.tokens.json` are now code-canonical; `scripts/import-figma-tokens.mjs` still emits the pre-v2 token shape and refuses to run without `--force` until it is updated.
 
 ## [1.2.2] — 2026-06-28
 
@@ -220,9 +140,9 @@ Developer platform release — public Application Shell API, CLI, starter templa
 - npm scripts: `showcase:dev`, `showcase:build`, `showcase:preview`
 - Design validation workflow in README
 
-## [1.0.0] — 2026-06-28
+## [1.0.0] — 2026-06-29
 
-Initial public release of the Plantasonic Design System.
+Initial public release of the Plantasonic Design System. (This file previously carried two `[1.0.0]` sections with different dates; they are merged here. The `v1.0.0` git tag contains the token package below — tokens, generated CSS, Bootstrap theme, build pipeline, and docs.)
 
 ### Added
 
@@ -240,3 +160,9 @@ Initial public release of the Plantasonic Design System.
 - Dark theme is the default (`:root`)
 - Light theme provides 38 semantic overrides via `[data-theme="light"]`
 - Product apps should consume this package — do not duplicate token definitions
+
+## [1.0.0-rc.1] — 2026-06-29
+
+Release-candidate stabilization draft ahead of 1.0.0 (never tagged).
+
+> **Historical note:** the original draft of this entry described a large "platform" surface — public API freeze with a 163-test verification, seven reference examples under `examples/`, a platform audit, and Phase 13–16 layers (AI-native platform, prototype platform, unified creative ecosystem, autonomous creative studio under `src/ai/`, `src/prototype/`, `src/platform/`, `src/studio/`). None of that code was ever merged into this repository, so those claims have been removed from release history. The aspirational direction now lives in [ROADMAP.md](./ROADMAP.md).

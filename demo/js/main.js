@@ -3,6 +3,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import '../styles/main.scss';
 import { NAV, NAV_GROUPS } from './catalog.js';
 import { SECTIONS } from './sections/index.js';
+import { bindCopyButtons } from './ui.js';
 
 const THEME_KEY = 'plantasonic-demo-theme';
 
@@ -75,7 +76,7 @@ function mountApp() {
     </aside>
     <div class="ds-demo__main">
       <header class="ds-demo__header">
-        <h1 class="h5 mb-0 me-auto">Design System Showcase</h1>
+        <h1 class="h5 mb-0 me-auto">Component Demo</h1>
         <label class="ds-type-caption mb-0" for="theme-select">Theme</label>
         <select class="form-select form-select-sm" id="theme-select" style="width:auto">
           <option value="dark">Dark</option>
@@ -107,6 +108,8 @@ function mountApp() {
       target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+
+  bindCopyButtons(root);
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
   updateActiveNav();

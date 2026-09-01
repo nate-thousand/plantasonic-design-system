@@ -1,87 +1,87 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "$description": "Plantasonic light theme — Figma semantic Theme 2 (green surface). Regenerate: npm run tokens:import-figma",
+  "$description": "Plantasonic light theme — green surface. Canonical source of truth (code-first); WCAG AA verified by tests/accessibility.test.mjs.",
   "color": {
     "primary": {
       "default": {
         "$type": "color",
-        "$value": "{color.green.500}"
+        "$value": "{color.green.bright}"
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.green.700}"
+        "$value": "{color.green.moss}"
       },
       "pressed": {
         "$type": "color",
-        "$value": "#00cc46"
+        "$value": "{color.green.deep}"
       },
       "disabled": {
         "$type": "color",
-        "$value": "{color.neutral.300}"
+        "$value": "#6e8a79"
       }
     },
     "secondary": {
       "$type": "color",
-      "$value": "#4dff89"
+      "$value": "{color.green.soft}"
     },
     "accent": {
       "$type": "color",
-      "$value": "#4dff89"
+      "$value": "{color.green.soft}"
     },
     "surface": {
       "default": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "app": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "stage": {
         "$type": "color",
-        "$value": "#000000"
+        "$value": "{color.neutral.black}"
       },
       "nav": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "dock": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "input": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "card": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "raised": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "raised-hover": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.moss}"
       },
       "sunken": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "overlay": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       }
     },
     "text": {
       "primary": {
         "$type": "color",
-        "$value": "#000000"
+        "$value": "{color.neutral.black}"
       },
       "secondary": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.neutral.800}"
       },
       "muted": {
         "$type": "color",
@@ -89,49 +89,49 @@
       },
       "accent": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.canopy}"
       },
       "link": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "inverse": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.soft}"
       },
       "on-primary": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "on-secondary": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "on-accent": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       }
     },
     "border": {
       "default": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       },
       "subtle": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "rgba(7, 15, 10, 0.35)"
       },
       "strong": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.neutral.black}"
       },
       "interactive": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "{color.green.canopy}"
       },
       "focus": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       }
     },
     "overlay": {
@@ -157,17 +157,33 @@
       },
       "focus-outline": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       }
     },
     "status": {
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.canopy}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#7a5200"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "#a61b1b"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#0d3b52"
+      },
       "error-surface": {
         "$type": "color",
         "$value": "rgba(180, 40, 40, 0.92)"
       },
       "error-border": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "{color.green.ink}"
       }
     }
   },
@@ -224,7 +240,7 @@
     },
     "instrument-gutter": {
       "$type": "dimension",
-      "$value": "{space.3}"
+      "$value": "{space.16}"
     },
     "floating-panel-min": {
       "$type": "dimension",

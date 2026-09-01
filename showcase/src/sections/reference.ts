@@ -33,7 +33,7 @@ export function renderUtilities(): string {
       usage: 'Prefer design tokens for colors. Use Bootstrap utilities for layout.',
       dos: ['Combine utilities with token-based custom classes'],
       donts: ['Use utility colors that bypass tokens'],
-      implementationNotes: ['Bootstrap $spacer maps to --ds-space-3'],
+      implementationNotes: ['Bootstrap $spacer maps to --ds-space-16'],
     })}
     <div class="d-flex gap-3 flex-wrap mb-3"><span class="p-2 rounded bg-dark">.bg-dark</span><span class="p-2 rounded border">.border</span><span class="p-2 rounded text-muted">.text-muted</span></div>
     <div class="ds-overline">Touch target minimum: ${getComputedVar('--ps-touch-target')}</div>`;
@@ -49,7 +49,7 @@ export function renderAccessibility(): string {
   ] as const;
 
   return `
-    ${sectionHeader('Accessibility', 'Contrast, focus, keyboard, ARIA, and reduced motion.')}
+    ${sectionHeader('Accessibility', 'Contrast, focus, keyboard, ARIA, and reduced motion.', 'Foundations')}
     ${docBlock({
       purpose: 'WCAG 2.1 AA baseline for instrument UI.',
       usage: 'Verify every product screen against these patterns before shipping.',
@@ -86,7 +86,7 @@ export function renderAccessibility(): string {
 
 export function renderThemes(): string {
   return `
-    ${sectionHeader('Themes', 'Dark (default) and light — instant switch, no reload.')}
+    ${sectionHeader('Themes', 'Dark (default) and light — instant switch, no reload.', 'Develop')}
     ${docBlock({
       purpose: 'Runtime theme switching via CSS custom properties.',
       usage: 'Set data-theme on &lt;html&gt;. All --ds-* variables update instantly.',
@@ -105,7 +105,7 @@ export function renderThemes(): string {
 
 export function renderChangelog(): string {
   return `
-    ${sectionHeader('Changelog', `Design system v${DS_VERSION}`)}
+    ${sectionHeader('Changelog', `Design system v${DS_VERSION}`, 'Develop')}
     ${docBlock({
       purpose: 'Track design system releases and showcase updates.',
       usage: 'Compare showcase version and git commit with consuming apps.',

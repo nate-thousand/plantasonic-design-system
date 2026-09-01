@@ -134,7 +134,7 @@ export function renderTokens(): string {
     .join('');
 
   return `
-    ${sectionHeader('Design Tokens', 'Complete mapping from token paths to CSS custom properties.')}
+    ${sectionHeader('Design Tokens', 'Complete mapping from token paths to CSS custom properties.', 'Styles')}
     ${docBlock({
       purpose: 'Single catalog of semantic token names and runtime values.',
       usage: 'Reference token paths in code. Values resolve from css/variables.css at runtime.',

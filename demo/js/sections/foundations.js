@@ -4,7 +4,7 @@ export function renderOverview() {
   return `
     ${sectionHeader('Overview', 'Vanilla HTML reference for Plantasonic tokens, components, and Bootstrap patterns.')}
     <div class="alert alert-info mb-4">
-      <strong>How to use:</strong> Browse sections in the sidebar, switch themes in the header, and copy markup directly into your application.
+      <strong>How to use:</strong> Browse sections in the sidebar, switch themes in the header, and use each sample’s <strong>Copy</strong> button to paste markup into your application.
     </div>
     <div class="row g-3 mb-4">
       <div class="col-sm-6 col-md-4">
@@ -98,7 +98,7 @@ export function renderSpacing() {
       return `<div class="mb-3">
         <div class="d-flex align-items-center gap-3">
           <code class="small" style="min-width:7rem">${v}</code>
-          <div style="width:var(${v});height:var(--ds-space-3);background:var(--ds-color-primary)"></div>
+          <div style="width:var(${v});height:var(--ds-space-16);background:var(--ds-color-primary)"></div>
           <span class="small text-muted">${cssVarValue(v)}</span>
         </div>
       </div>`;
@@ -106,7 +106,7 @@ export function renderSpacing() {
     .join('');
 
   return `${sectionHeader('Spacing', '4px-based spacing scale.')}
-    ${demoCard('Spacing scale', ruler, ['--ds-space-3'])}
+    ${demoCard('Spacing scale', ruler, ['--ds-space-16'])}
     ${demoCard(
       'Padding examples',
       `<div class="row g-3">

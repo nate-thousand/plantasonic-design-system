@@ -1,13 +1,20 @@
 #!/usr/bin/env node
 /**
- * Import Figma W3C token exports into Plantasonic token files.
+ * LEGACY MIRROR-SYNC — Import Figma W3C token exports into Plantasonic token files.
+ *
+ * ⚠ tokens/*.tokens.json are CODE-CANONICAL as of the v2 token rename.
+ * This script predates that rename: it emits the v1 token shape
+ * (green.500/700/900, index-named spacing, no per-theme status colors)
+ * and running it will OVERWRITE the canonical v2 files with stale names
+ * and values. It must be updated to the v2 shape before it is safe to run.
+ * Until then it refuses to run without --force.
  *
  * Expected inputs (from Figma Variables export):
  *   tokens/figma-source/foundation/Mode 1.tokens.json
  *   tokens/figma-source/Theme 1.tokens.json  (dark / Theme 1)
  *   tokens/figma-source/Theme 2.tokens.json  (light / Theme 2)
  *
- * Usage: node scripts/import-figma-tokens.mjs [figma-source-dir]
+ * Usage: node scripts/import-figma-tokens.mjs --force [figma-source-dir]
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,7 +22,21 @@ import { fileURLToPath } from 'node:url';
 import { TOKEN_FILES } from './lib/tokens.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SOURCE_DIR = process.argv[2] ?? join(ROOT, 'tokens/figma-source');
+
+if (!process.argv.includes('--force')) {
+  console.error(
+    [
+      '✗ Refusing to run: tokens/*.tokens.json are code-canonical.',
+      '',
+      'This importer still emits the pre-v2 token shape (green.500/700/900,',
+      'index-named spacing) and would overwrite the canonical v2 files.',
+      'Update it to the v2 shape first, then run with --force.',
+    ].join('\n'),
+  );
+  process.exit(1);
+}
+
+const SOURCE_DIR = process.argv.slice(2).find((a) => a !== '--force') ?? join(ROOT, 'tokens/figma-source');
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));

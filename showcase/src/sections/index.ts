@@ -21,6 +21,20 @@ import {
   renderSpacing,
   renderTypography,
 } from './foundations';
+import { renderPrinciples } from './foundations/principles';
+import { renderInteraction } from './foundations/interaction';
+import { renderContentGuidelines } from './foundations/content';
+import { renderIcons } from './styles/icons';
+import { renderLayoutBreakpoints } from './styles/layout';
+import { renderPsKnob } from './components/knob';
+import { renderPsSlider } from './components/slider';
+import { renderPsTransport } from './components/transport';
+import { renderPsControls } from './plantasonic/controls';
+import { renderPsInstrument } from './plantasonic/instrument';
+import { renderPsMusical } from './plantasonic/musical';
+import { renderPsMidi } from './plantasonic/midi';
+import { renderPsPresets } from './plantasonic/presets';
+import { renderPsFeedback } from './plantasonic/feedback';
 import { renderOverview, renderTokens } from './overview';
 import { renderDeveloper } from './developer';
 import {
@@ -34,12 +48,9 @@ import {
   renderNavCommandPalette,
   renderNavDock,
   renderNavInspector,
-  renderNavKeyboard,
-  renderNavMotion,
   renderNavOverview,
   renderNavPanels,
   renderNavRail,
-  renderNavResponsive,
   renderNavSearch,
   renderNavSidebar,
   renderNavTopbar,
@@ -63,6 +74,14 @@ export type SectionRenderer = () => string;
 
 export const SECTIONS: Record<string, SectionRenderer> = {
   overview: renderOverview,
+
+  // Foundations
+  principles: renderPrinciples,
+  accessibility: renderAccessibility,
+  interaction: renderInteraction,
+  content: renderContentGuidelines,
+
+  // Styles
   tokens: renderTokens,
   colors: renderColors,
   typography: renderTypography,
@@ -70,34 +89,51 @@ export const SECTIONS: Record<string, SectionRenderer> = {
   radius: renderRadius,
   shadows: renderShadows,
   motion: renderMotion,
-  bootstrap: renderBootstrap,
+  icons: renderIcons,
+  layout: renderLayoutBreakpoints,
+
+  // Components — Actions
   'bs-buttons': renderBsButtons,
+  'ps-transport': renderPsTransport,
+
+  // Components — Inputs
   'bs-forms': renderBsForms,
   'bs-selection': renderBsSelection,
-  'bs-navigation': renderBsNavigation,
-  'bs-cards': renderBsCards,
-  'bs-lists': renderBsLists,
-  'bs-tables': renderBsTables,
-  'bs-feedback': renderBsFeedback,
-  'bs-disclosure': renderBsDisclosure,
-  'bs-floating': renderBsFloating,
-  'bs-dialogs': renderBsDialogs,
-  'bs-utilities': renderBsUtilities,
-  'nav-overview': renderNavOverview,
-  'nav-app-shell': renderNavAppShell,
+  'ps-knob': renderPsKnob,
+  'ps-slider': renderPsSlider,
+  'ps-controls': renderPsControls,
+
+  // Components — Instrument
+  'ps-instrument': renderPsInstrument,
+  'ps-musical': renderPsMusical,
+  'ps-midi': renderPsMidi,
+  'ps-presets': renderPsPresets,
+
+  // Components — Navigation
   'nav-sidebar': renderNavSidebar,
   'nav-rail': renderNavRail,
   'nav-topbar': renderNavTopbar,
   'nav-dock': renderNavDock,
-  'nav-inspector': renderNavInspector,
-  'nav-workspace': renderNavWorkspace,
-  'nav-panels': renderNavPanels,
+  'nav-breadcrumbs': renderNavBreadcrumbs,
   'nav-command-palette': renderNavCommandPalette,
   'nav-search': renderNavSearch,
-  'nav-breadcrumbs': renderNavBreadcrumbs,
-  'nav-responsive': renderNavResponsive,
-  'nav-keyboard': renderNavKeyboard,
-  'nav-motion': renderNavMotion,
+  'bs-navigation': renderBsNavigation,
+
+  // Components — Containment
+  'bs-cards': renderBsCards,
+  'bs-lists': renderBsLists,
+  'bs-tables': renderBsTables,
+  'nav-panels': renderNavPanels,
+  'nav-inspector': renderNavInspector,
+  'bs-dialogs': renderBsDialogs,
+  'bs-disclosure': renderBsDisclosure,
+  'bs-floating': renderBsFloating,
+
+  // Components — Feedback
+  'bs-feedback': renderBsFeedback,
+  'ps-feedback': renderPsFeedback,
+
+  // Application Shell
   'shell-overview': renderShellOverview,
   'shell-app-frame': renderShellAppFrame,
   'shell-workspace': renderShellWorkspace,
@@ -109,10 +145,21 @@ export const SECTIONS: Record<string, SectionRenderer> = {
   'shell-keyboard': renderShellKeyboard,
   'shell-responsive': renderShellResponsive,
   'shell-window-state': renderShellWindowState,
-  accessibility: renderAccessibility,
-  themes: renderThemes,
+  'nav-overview': renderNavOverview,
+  'nav-app-shell': renderNavAppShell,
+  'nav-workspace': renderNavWorkspace,
+
+  // Develop
   developer: renderDeveloper,
+  themes: renderThemes,
+  bootstrap: renderBootstrap,
+  'bs-utilities': renderBsUtilities,
   changelog: renderChangelog,
+
+  // Legacy route aliases — content re-homed, deep links keep working
+  'nav-keyboard': renderInteraction,
+  'nav-responsive': renderLayoutBreakpoints,
+  'nav-motion': renderMotion,
 };
 
 export function renderSection(id: string): string {
