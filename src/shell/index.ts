@@ -1,4 +1,4 @@
-import type { ApplicationShellConfig, ShellLayout } from './types';
+import type { ApplicationShellConfig } from './types';
 import { mergeShellConfig } from './config';
 import { mergeRoutesIntoNavigation } from './routes';
 import {
@@ -15,6 +15,7 @@ import { renderNotificationHost } from './notification-system';
 import { renderOverlayLayer } from './overlay-manager';
 import { loadWindowState } from './window-state';
 import { initShellTheme } from './theme-provider';
+import { renderInstrumentShell } from '../instrument/shell';
 
 export { mergeShellConfig } from './config';
 
@@ -22,6 +23,21 @@ export function renderApplicationShell(config: Partial<ApplicationShellConfig> =
   const merged = mergeShellConfig(config);
   const shellId = merged.id ?? 'default';
   const state = merged.persistState ? loadWindowState(shellId) : null;
+
+  // Instrument variant: canvas-first creative shell. The standard path below is unchanged.
+  if (merged.variant === 'instrument') {
+    if (state?.theme || merged.theme) {
+      initShellTheme(state?.theme ?? merged.theme ?? 'dark');
+    }
+    const instrumentCommands = merged.commands ?? merged.navigation?.commands ?? [];
+    return renderAppFrame({
+      shellHtml: renderInstrumentShell(merged, workspaceContent) + renderCommandPalette(instrumentCommands),
+      docksHtml: '',
+      overlayHtml: merged.regions?.overlay !== false ? renderOverlayLayer() : '',
+      notificationHtml: renderNotificationHost(),
+      shellId,
+    });
+  }
 
   const { navigation: navWithRoutes } = mergeRoutesIntoNavigation(merged.navigation, merged.routes);
   const workspaceMode = merged.workspace ?? state?.workspaceMode ?? 'single';
@@ -77,6 +93,9 @@ export type {
   NotificationConfig,
   ThemeMode,
   WorkspaceMode,
+  ShellVariant,
+  ShellMode,
+  InstrumentConfig,
 } from './types';
 
 export { EXAMPLE_SHELL, SHOWCASE_SHELL, DEFAULT_REGIONS } from './types';

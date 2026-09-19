@@ -80,6 +80,11 @@
       "style": "./scss/plantasonic-components.scss",
       "default": "./scss/plantasonic-components.scss"
     },
+    "./scss/components.scss": {
+      "sass": "./scss/components.scss",
+      "style": "./scss/components.scss",
+      "default": "./scss/components.scss"
+    },
     "./scss/navigation-framework.scss": {
       "sass": "./scss/navigation-framework.scss",
       "style": "./scss/navigation-framework.scss",
@@ -90,9 +95,37 @@
       "style": "./scss/application-shell.scss",
       "default": "./scss/application-shell.scss"
     },
+    "./scss/instrument.scss": {
+      "sass": "./scss/instrument.scss",
+      "style": "./scss/instrument.scss",
+      "default": "./scss/instrument.scss"
+    },
+    "./scss/primitives.scss": {
+      "sass": "./scss/primitives.scss",
+      "style": "./scss/primitives.scss",
+      "default": "./scss/primitives.scss"
+    },
+    "./scss/motion.scss": {
+      "sass": "./scss/motion.scss",
+      "style": "./scss/motion.scss",
+      "default": "./scss/motion.scss"
+    },
+    "./scss/creative-workspace.scss": {
+      "sass": "./scss/creative-workspace.scss",
+      "style": "./scss/creative-workspace.scss",
+      "default": "./scss/creative-workspace.scss"
+    },
     "./shell": {
       "types": "./src/shell/index.ts",
       "default": "./src/shell/index.ts"
+    },
+    "./instrument": {
+      "types": "./src/instrument/index.ts",
+      "default": "./src/instrument/index.ts"
+    },
+    "./creative-workspace": {
+      "types": "./src/creative-workspace/index.ts",
+      "default": "./src/creative-workspace/index.ts"
     },
     "./tokens/foundation.tokens.json": "./tokens/foundation.tokens.json",
     "./tokens/theme.dark.tokens.json": "./tokens/theme.dark.tokens.json",

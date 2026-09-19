@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Vanilla HTML component demo** — `demo/` directory with sidebar navigation, theme switching, foundations, platform components, and all Bootstrap categories. Run `npm run demo:dev` (port 5173 when showcase is not running; use `cd demo && npm run dev` directly).
 - **Figma token import** — `npm run tokens:import-figma` reads `tokens/figma-source/` exports and regenerates foundation + theme token files. Synced from Plantasonic Figma file (Helvetica/DM Mono, semantic Theme 1/2).
+- **Instrument shell + Creative Workspace, restored** — `plantasonic-design-system/instrument` and `plantasonic-design-system/creative-workspace` (regions, transport, canvas mounts, gesture input, floating panels, workspace layout presets), plus the `instrument` shell variant on `renderApplicationShell()` and `scss/instrument.scss`, `scss/primitives.scss`, `scss/motion.scss`, `scss/components.scss`, `scss/creative-workspace.scss`. This code previously existed only in a fork embedded in `plantasonic-xyz` (which depends on it for its live Instrument) and had been dropped from this repo during an earlier scope reduction; promoted back here as the actual production-used implementation. `plantasonic-xyz` now depends on this repo directly (`file:../plantasonic-design-system`) instead of vendoring its own copy.
 
 ## [1.0.0] — 2026-06-29
 

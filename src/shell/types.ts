@@ -141,6 +141,41 @@ export type ShellWindowState = {
   theme: ThemeMode;
   workspaceMode: WorkspaceMode;
   panelStates: Record<string, PanelState>;
+  shellMode?: ShellMode;
+};
+
+/** Shell variants. `standard` is the existing navigation shell; `instrument` is the creative, canvas-first shell. */
+export type ShellVariant = 'standard' | 'instrument';
+
+/** Display modes for the instrument shell. */
+export type ShellMode = 'edit' | 'performance' | 'presentation' | 'touch';
+
+/**
+ * Configuration for the `instrument` shell variant. Every field is optional and
+ * holds pre-rendered region HTML (compose with the `instrument` region/transport
+ * helpers, or via the `createApplication()` SDK). The shell only lays them out.
+ */
+export type InstrumentConfig = {
+  /** Stage / canvas region markup (fills the viewport). */
+  stage?: string;
+  /** Transport bar markup, or `false` to hide it. */
+  transport?: string | false;
+  /** Status bar markup (bottom metrics row). */
+  status?: string;
+  /** HUD overlay markup (non-interactive heads-up display). */
+  hud?: string;
+  /** Left rail markup (tools / minimal sidebar). */
+  rail?: string;
+  /** Right aside markup (inspector / panels). */
+  aside?: string;
+  /** Timeline region markup (below the stage). */
+  timeline?: string;
+  /** Floating panels layer markup. */
+  floating?: string;
+  /** Presenter branding markup (shown in presentation mode). */
+  brand?: string;
+  /** Initial display mode (default `edit`). */
+  mode?: ShellMode;
 };
 
 export type ApplicationShellConfig = {
@@ -155,6 +190,12 @@ export type ApplicationShellConfig = {
   routes?: ShellRoute[];
   theme?: ThemeMode;
   persistState?: boolean;
+  /** Shell variant. Omit (or `'standard'`) for the existing navigation shell. */
+  variant?: ShellVariant;
+  /** Initial display mode for the instrument shell. */
+  mode?: ShellMode;
+  /** Instrument shell region content (used when `variant` is `'instrument'`). */
+  instrument?: InstrumentConfig;
 };
 
 export const DEFAULT_REGIONS: ShellRegionsConfig = {
