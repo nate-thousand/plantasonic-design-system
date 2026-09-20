@@ -5,6 +5,12 @@ All notable changes to the Plantasonic Design System will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Figma import no longer erases repo-owned tokens.** `npm run tokens:import-figma` used to rewrite all three token files from scratch, which would have reverted the tint/tone colours, caps tracking, heading weight, square radius scale, shadows, overlays, status and product tokens (and still carried the old neon-green shadow literals). It now overlays only the Figma-owned groups — palette primitives, font family/size, spacing, and the semantic colour roles — onto the existing files (`FIGMA_OWNED` in `scripts/import-figma-tokens.mjs`, covered by `tests/figma-import.test.mjs`).
+
 ## [1.3.0] — 2026-09-20
 
 ### Changed

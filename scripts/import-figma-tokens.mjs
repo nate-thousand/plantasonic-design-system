@@ -421,21 +421,97 @@ function buildLightTheme(figma) {
   };
 }
 
+// ── Merge: Figma owns some groups, the repo owns the rest ─────────────────────
+//
+// Figma is the source for palette primitives, spacing, type sizes/families and the
+// semantic colour roles. Everything else (tint/tone colours, caps tracking, weights,
+// the square radius scale, shadows, overlays, status, product layout, motion) is
+// hand-maintained here and must survive a re-import. Only leaves whose path starts
+// with one of these prefixes are taken from Figma; all other leaves keep their
+// current value.
+
+export const FIGMA_OWNED = {
+  foundation: ['color.green.', 'color.rust.', 'color.neutral.', 'font.family.', 'font.size.', 'space.'],
+  theme: [
+    'color.primary.',
+    'color.secondary',
+    'color.accent',
+    'color.surface.',
+    'color.text.',
+    'color.border.',
+  ],
+};
+
+function isLeaf(node) {
+  return node && typeof node === 'object' && '$value' in node && !Array.isArray(node);
+}
+
+function leaves(node, prefix = '', out = []) {
+  if (isLeaf(node)) {
+    out.push([prefix, node]);
+    return out;
+  }
+  if (node && typeof node === 'object' && !Array.isArray(node)) {
+    for (const [k, v] of Object.entries(node)) {
+      if (k.startsWith('$')) continue;
+      leaves(v, prefix ? `${prefix}.${k}` : k, out);
+    }
+  }
+  return out;
+}
+
+function setLeaf(root, path, leaf) {
+  const parts = path.split('.');
+  let node = root;
+  for (const part of parts.slice(0, -1)) {
+    if (!node[part] || typeof node[part] !== 'object') node[part] = {};
+    node = node[part];
+  }
+  node[parts[parts.length - 1]] = leaf;
+}
+
+/**
+ * Overlay Figma-owned leaves from `generated` onto a copy of `existing`.
+ * Leaves outside the owned prefixes are left exactly as they are in `existing`.
+ */
+export function mergeFigmaTokens(existing, generated, ownedPrefixes) {
+  const result = JSON.parse(JSON.stringify(existing));
+  const owned = (path) => ownedPrefixes.some((p) => (p.endsWith('.') ? path.startsWith(p) : path === p));
+  for (const [path, leaf] of leaves(generated)) {
+    if (owned(path)) setLeaf(result, path, leaf);
+  }
+  return result;
+}
+
 function main() {
   const figma = loadFigmaSource();
-  const foundation = buildFoundation(figma);
-  const dark = buildDarkTheme(figma);
-  const light = buildLightTheme(figma);
+  const generated = {
+    foundation: buildFoundation(figma),
+    dark: buildDarkTheme(figma),
+    light: buildLightTheme(figma),
+  };
+
+  const existing = {
+    foundation: readJson(TOKEN_FILES.foundation),
+    dark: readJson(TOKEN_FILES.dark),
+    light: readJson(TOKEN_FILES.light),
+  };
+
+  const foundation = mergeFigmaTokens(existing.foundation, generated.foundation, FIGMA_OWNED.foundation);
+  const dark = mergeFigmaTokens(existing.dark, generated.dark, FIGMA_OWNED.theme);
+  const light = mergeFigmaTokens(existing.light, generated.light, FIGMA_OWNED.theme);
 
   writeFileSync(TOKEN_FILES.foundation, `${JSON.stringify(foundation, null, 2)}\n`);
   writeFileSync(TOKEN_FILES.dark, `${JSON.stringify(dark, null, 2)}\n`);
   writeFileSync(TOKEN_FILES.light, `${JSON.stringify(light, null, 2)}\n`);
 
-  console.log('Imported Figma tokens:');
+  console.log('Imported Figma tokens (Figma-owned groups only; repo-owned tokens preserved):');
   console.log(`  ${TOKEN_FILES.foundation}`);
   console.log(`  ${TOKEN_FILES.dark}`);
   console.log(`  ${TOKEN_FILES.light}`);
   console.log('\nNext: npm run build');
 }
 
-main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  main();
+}
