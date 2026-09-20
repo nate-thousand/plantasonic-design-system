@@ -1,0 +1,9 @@
+// The demo site is styled entirely by the design system. Nothing page-specific lives here.
+@import '@ds/scss/bootstrap-theme';
+@import 'bootstrap/scss/bootstrap';
+@import '@ds/scss/bootstrap-components';
+@import '@ds/scss/bootstrap-utilities';
+@import '@ds/scss/plantasonic-components';
+@import '@ds/scss/editorial';
+
+html, body { margin: 0; min-height: 100%; -webkit-font-smoothing: antialiased; }
