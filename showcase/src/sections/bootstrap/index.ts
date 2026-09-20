@@ -26,11 +26,11 @@ export function renderBootstrap(): string {
       implementationNotes: [
         'Coverage: ' + `${complete}/${total} categories complete`,
         'SCSS layer: bootstrap-theme → bootstrap → bootstrap-components → bootstrap-utilities',
-        'Plantasonic-specific components are Milestone 3 — not included here',
-        'Theme switch (header) validates dark and light without reload',
+        'Editorial page components (tiles, bands, top bar, product page) live in scss/editorial.scss — see the Editorial group',
+        'Theme switch (header) validates light and dark without reload',
       ],
     })}
-    <div class="alert alert-success mb-4"><strong>Milestone 2B</strong> — Bootstrap styling layer complete. Every component uses Plantasonic tokens only.</div>
+    <div class="alert alert-success mb-4"><strong>Bootstrap styling layer complete.</strong> Every component uses Plantasonic tokens only: square, flat, hairline borders, uppercase tracked labels, khaki primary.</div>
     <div class="card mb-4"><div class="card-header">Coverage checklist</div><div class="card-body">
       <div class="row g-2">${BOOTSTRAP_CATEGORIES.map((c) => `
         <div class="col-md-6 col-lg-4">
@@ -42,10 +42,8 @@ export function renderBootstrap(): string {
     </div></div>
     <div class="card mb-4"><div class="card-header">Validation</div><ul class="small mb-0 card-body">
       <li>All components consume foundation + semantic tokens via CSS variables</li>
-      <li>Dark and light themes switch instantly (header theme selector)</li>
-      <li>Token inspector (right panel) shows classes, variables, computed styles</li>
-      <li>Test responsive layout with viewport controls in header</li>
-      <li>Remaining for Milestone 3: Plantasonic instrument components (knob, dock, stage, etc.)</li>
+      <li>Light and dark themes switch instantly (header theme selector)</li>
+      <li>Every demo is plain Bootstrap markup — copy it as-is into a product</li>
     </ul></div>`;
 }
 

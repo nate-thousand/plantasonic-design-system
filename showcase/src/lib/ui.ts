@@ -7,62 +7,65 @@ export type DocMeta = {
   implementationNotes?: string[];
 };
 
+let docBlockId = 0;
+
+/** Usage guidelines behind a single flush accordion item (the design-system accordion). */
 export function docBlock(meta: DocMeta): string {
-  const best = meta.bestPractices?.length
-    ? `<div class="col-md-6">
-          <h3 class="h6 text-uppercase ds-overline mb-2">Best Practices</h3>
-          <ul class="small text-secondary mb-0">${meta.bestPractices.map((d) => `<li>${d}</li>`).join('')}</ul>
+  const id = `ds-doc-${++docBlockId}`;
+  const list = (title: string, items?: string[], cols = 'col-md-6'): string =>
+    items?.length
+      ? `<div class="${cols}">
+          <div class="ps-eyebrow ps-eyebrow--inline mb-2">${title}</div>
+          <ul class="small text-secondary mb-0 ps-3">${items.map((d) => `<li>${d}</li>`).join('')}</ul>
         </div>`
-    : '';
-  const notes = meta.implementationNotes?.length
-    ? `<div class="col-12">
-          <h3 class="h6 text-uppercase ds-overline mb-2">Implementation Notes</h3>
-          <ul class="small text-secondary mb-0">${meta.implementationNotes.map((d) => `<li>${d}</li>`).join('')}</ul>
-        </div>`
-    : '';
+      : '';
 
   return `
-    <div class="ds-doc-block mb-4">
-      <div class="row g-3">
-        <div class="col-md-6">
-          <h3 class="h6 text-uppercase ds-overline mb-2">Purpose</h3>
-          <p class="small text-secondary mb-0">${meta.purpose}</p>
+    <div class="accordion accordion-flush mb-4">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="${id}-h">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${id}" aria-expanded="false" aria-controls="${id}">Usage guidelines</button>
+        </h2>
+        <div id="${id}" class="accordion-collapse collapse" aria-labelledby="${id}-h">
+          <div class="accordion-body">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="ps-eyebrow ps-eyebrow--inline mb-2">Purpose</div>
+                <p class="small text-secondary mb-0">${meta.purpose}</p>
+              </div>
+              <div class="col-md-6">
+                <div class="ps-eyebrow ps-eyebrow--inline mb-2">Usage</div>
+                <p class="small text-secondary mb-0">${meta.usage}</p>
+              </div>
+              ${list('Best practices', meta.bestPractices)}
+              ${list('Do', meta.dos)}
+              ${list("Don't", meta.donts)}
+              ${list('Implementation notes', meta.implementationNotes, 'col-12')}
+            </div>
+          </div>
         </div>
-        <div class="col-md-6">
-          <h3 class="h6 text-uppercase ds-overline mb-2">Usage</h3>
-          <p class="small text-secondary mb-0">${meta.usage}</p>
-        </div>
-        ${best}
-        <div class="col-md-6">
-          <h3 class="h6 text-uppercase ds-overline mb-2">Do</h3>
-          <ul class="small text-secondary mb-0">${meta.dos.map((d) => `<li>${d}</li>`).join('')}</ul>
-        </div>
-        <div class="col-md-6">
-          <h3 class="h6 text-uppercase ds-overline mb-2">Don't</h3>
-          <ul class="small text-secondary mb-0">${meta.donts.map((d) => `<li>${d}</li>`).join('')}</ul>
-        </div>
-        ${notes}
       </div>
     </div>`;
 }
 
 export function sectionHeader(title: string, subtitle?: string): string {
   return `
-    <header class="ds-section-header mb-4">
-      <h1 class="h2 mb-1">${title}</h1>
-      ${subtitle ? `<p class="text-secondary mb-0">${subtitle}</p>` : ''}
+    <header class="mb-4">
+      <h1 class="ps-title mb-3">${title}</h1>
+      ${subtitle ? `<p class="ps-intro" style="max-width:62ch">${subtitle}</p>` : ''}
     </header>`;
 }
 
+/** A demo frame: an outline card with an uppercase caption header. */
 export function demoCard(title: string, body: string, tokens: string[] = []): string {
   const tokenAttr = tokens.length ? ` data-ds-tokens="${tokens.join(',')}"` : '';
   return `
-    <div class="card ds-demo-card mb-4"${tokenAttr}>
-      <div class="card-header py-2">
-        <span class="small fw-semibold">${title}</span>
-        ${tokens.length ? `<code class="small ms-2 text-muted">${tokens.join(', ')}</code>` : ''}
+    <div class="card card-outline mb-5"${tokenAttr}>
+      <div class="card-header d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+        <span>${title}</span>
+        ${tokens.length ? `<code class="text-lowercase" style="letter-spacing:0">${tokens.join(', ')}</code>` : ''}
       </div>
-      <div class="card-body">${body}</div>
+      <div class="card-body p-4">${body}</div>
     </div>`;
 }
 
@@ -71,7 +74,7 @@ export function stateDemoRow(label: string, inner: string, tokens: string[] = []
   return demoCard(
     `${label} — states`,
     `<p class="small text-muted mb-3">Tab for focus · hover with pointer · active on press · disabled non-interactive</p>
-     <div class="ds-state-row">${inner}</div>`,
+     <div class="d-flex flex-wrap gap-2 align-items-center">${inner}</div>`,
     tokens,
   );
 }

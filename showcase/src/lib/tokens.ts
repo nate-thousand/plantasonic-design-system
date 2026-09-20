@@ -1,5 +1,6 @@
 import foundation from '@ds/tokens/foundation.tokens.json';
-import themeDark from '@ds/tokens/theme.dark.tokens.json';
+// Light is the default theme; resolved values here are the fallback when a computed var is empty.
+import themeDark from '@ds/tokens/theme.light.tokens.json';
 import { CSS_VAR_MAP } from '../data/catalog';
 
 type TokenLeaf = { $type?: string; $value: unknown };

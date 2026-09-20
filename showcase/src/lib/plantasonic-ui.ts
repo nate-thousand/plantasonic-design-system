@@ -44,9 +44,7 @@ export function psSection(title: string, subtitle: string, body: string): string
 }
 
 export function stateLabels(): string {
-  return `<p class="small text-muted mb-3"><strong>States:</strong>
-    ${['default', 'hover', 'focus', 'active', 'selected', 'disabled', 'loading'].map((s) => `<span class="bs-state-label">${s}</span>`).join(' ')}
-    <span class="text-muted ms-1">— Tab · pointer · theme toggle in header</span></p>`;
+  return `<p class="small text-muted mb-3">States shown: default · hover · focus · active · selected · disabled · loading. Tab for focus, hover with the pointer, switch themes in the header.</p>`;
 }
 
 export function variantRow(variants: string[]): string {
@@ -71,10 +69,10 @@ export function psComponent(meta: PsComponentMeta, html: string): string {
 
   return `
     <article class="ps-component-doc mb-4" id="ps-${meta.name.toLowerCase().replace(/\s+/g, '-')}">
-      <div class="card ds-demo-card" data-ds-tokens="${meta.tokens.join(',')}">
-        <div class="card-header py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <span class="small fw-semibold">${meta.name}</span>
-          <code class="small text-muted">${meta.tokens.slice(0, 3).join(', ')}${meta.tokens.length > 3 ? '…' : ''}</code>
+      <div class="card card-outline" data-ds-tokens="${meta.tokens.join(',')}">
+        <div class="card-header d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+          <span>${meta.name}</span>
+          <code class="small text-muted text-lowercase" style="letter-spacing:0">${meta.tokens.slice(0, 3).join(', ')}${meta.tokens.length > 3 ? '…' : ''}</code>
         </div>
         <div class="card-body">
           ${docBlock(doc)}

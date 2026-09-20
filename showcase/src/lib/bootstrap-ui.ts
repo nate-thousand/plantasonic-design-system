@@ -4,8 +4,7 @@ export const BS_M2_DOC: DocMeta = {
   purpose: 'Prove Bootstrap 5.0.2 is fully transformed into the Plantasonic visual language.',
   usage: 'Reference before building any product UI. Every component consumes centralized design tokens only.',
   bestPractices: [
-    'Switch dark and light themes to verify token resolution',
-    'Use token inspector on any component during development',
+    'Switch light and dark themes to verify token resolution',
     'Tab through interactive demos to verify focus visibility',
   ],
   dos: [
@@ -29,14 +28,7 @@ export function bsSection(title: string, subtitle: string, body: string): string
 }
 
 export function stateHint(): string {
-  return `<p class="small text-muted mb-3"><strong>States:</strong>
-    <span class="bs-state-label">default</span>
-    <span class="bs-state-label">hover</span>
-    <span class="bs-state-label">focus</span>
-    <span class="bs-state-label">active</span>
-    <span class="bs-state-label">selected</span>
-    <span class="bs-state-label">disabled</span>
-    <span class="text-muted ms-1">— Tab to inspect focus; switch themes in header</span></p>`;
+  return `<p class="small text-muted mb-3">States shown: default · hover · focus · active · selected · disabled. Tab for focus, hover with the pointer, switch themes in the header.</p>`;
 }
 
 export function bsDemo(title: string, body: string, tokens: string[] = [], classes = ''): string {

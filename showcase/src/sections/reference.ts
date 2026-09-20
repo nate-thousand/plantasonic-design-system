@@ -79,24 +79,24 @@ export function renderAccessibility(): string {
     )}
     ${demoCard(
       'Reduced motion',
-      `<p class="small">Toggle reduced motion in the header. Animations respect <code>prefers-reduced-motion</code> and <code>data-ds-reduced-motion</code>.</p>
-       <button type="button" class="btn btn-outline-secondary btn-sm ds-motion-demo">Animated control</button>`,
+      `<p class="small">Enable reduced motion in your OS settings to preview it. Animations respect <code>prefers-reduced-motion</code> and <code>data-ds-reduced-motion</code>.</p>
+       <button type="button" class="btn btn-secondary btn-sm" data-ds-animate="pulse">Animated control</button>`,
     )}`;
 }
 
 export function renderThemes(): string {
   return `
-    ${sectionHeader('Themes', 'Dark (default) and light — instant switch, no reload.')}
+    ${sectionHeader('Themes', 'Light (default) and dark — instant switch, no reload.')}
     ${docBlock({
       purpose: 'Runtime theme switching via CSS custom properties.',
       usage: 'Set data-theme on &lt;html&gt;. All --ds-* variables update instantly.',
       bestPractices: ['Verify Bootstrap components via css-theme-bridge.scss'],
       dos: ['Test both themes before shipping', 'Use semantic tokens that adapt per theme'],
       donts: ['Maintain separate stylesheets per theme'],
-      implementationNotes: ['Sources: theme.dark.tokens.json + theme.light.tokens.json → css/variables.css'],
+      implementationNotes: ['Sources: theme.light.tokens.json (:root) + theme.dark.tokens.json ([data-theme="dark"]) → css/variables.css'],
     })}
     <div class="row g-3">
-      <div class="col-md-6"><div class="card p-4" style="background:var(--ds-color-surface-app);color:var(--ds-color-text-primary)"><strong>Current theme</strong><div id="theme-preview-label" class="font-monospace mt-2">dark</div></div></div>
+      <div class="col-md-6"><div class="card p-4" style="background:var(--ds-color-surface-app);color:var(--ds-color-text-primary)"><strong>Current theme</strong><div id="theme-preview-label" class="font-monospace mt-2">light</div></div></div>
       <div class="col-md-6"><div class="card p-4"><div class="ds-type-label mb-2">Sample tokens</div>
         <dl class="small mb-0"><dt>--ds-color-surface-app</dt><dd>${getComputedVar('--ds-color-surface-app')}</dd>
         <dt>--ds-color-text-primary</dt><dd>${getComputedVar('--ds-color-text-primary')}</dd></dl></div></div>

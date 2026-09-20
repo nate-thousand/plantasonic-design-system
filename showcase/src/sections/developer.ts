@@ -57,9 +57,6 @@ export function renderDeveloper(): string {
     <div class="card mb-4"><div class="card-header">Live environment</div><div class="card-body small">
       <dl class="mb-0 ds-dev-stats">
         <dt>Current theme</dt><dd id="dev-page-theme">—</dd>
-        <dt>Viewport</dt><dd id="dev-page-viewport">—</dd>
-        <dt>Breakpoint</dt><dd id="dev-page-breakpoint">—</dd>
-        <dt>Reduced motion</dt><dd id="dev-page-motion">—</dd>
       </dl>
       <p class="text-muted mt-3 mb-0">Token Inspector is in the right panel — click any demo element to inspect tokens, aliases, and computed styles.</p>
     </div></div>

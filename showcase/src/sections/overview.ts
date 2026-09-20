@@ -1,123 +1,90 @@
-import {
-  BOOTSTRAP_VERSION,
-  BUILD_TIME,
-  COMPONENT_COUNT,
-  CSS_VAR_MAP,
-  DS_VERSION,
-  GIT_COMMIT,
-  NAV,
-} from '../data/catalog';
-import { TOKEN_COUNTS } from '../lib/meta';
+import { BOOTSTRAP_VERSION, BUILD_TIME, CSS_VAR_MAP } from '../data/catalog';
 import { countTokens, getTokenValue } from '../lib/tokens';
 import { docBlock, sectionHeader } from '../lib/ui';
 
+const PALETTE: Array<{ label: string; paths: string[] }> = [
+  { label: 'Green', paths: ['color.green.500', 'color.green.700', 'color.green.900'] },
+  { label: 'Rust', paths: ['color.rust.500', 'color.rust.700', 'color.rust.900'] },
+  { label: 'Tones', paths: ['color.tint.mint', 'color.tone.sage', 'color.tone.khaki'] },
+  { label: 'Neutral', paths: ['color.neutral.white', 'color.neutral.400', 'color.neutral.800', 'color.neutral.black'] },
+];
+
+const START_HERE: Array<{ id: string; title: string; blurb: string }> = [
+  { id: 'colors', title: 'Colors', blurb: 'Foundation, semantic, tone, and status tokens.' },
+  { id: 'ed-overview', title: 'Editorial', blurb: 'The site language: tiles, bands, top bar, product page.' },
+  { id: 'bs-buttons', title: 'Buttons', blurb: 'Every Bootstrap variant, themed.' },
+  { id: 'shell-overview', title: 'App Shell', blurb: 'Navigation frame, panels, and the instrument variant.' },
+];
+
+function paletteStrip(): string {
+  return PALETTE.map(
+    (group) => `
+      <div>
+        <div class="ps-eyebrow ps-eyebrow--inline mb-3">${group.label}</div>
+        <div class="d-flex gap-3">
+          ${group.paths
+            .map((path) => {
+              const value = getTokenValue(path);
+              const stop = path.split('.').pop();
+              return `
+              <div class="text-center" style="width:4rem">
+                <div class="ps-swatch mx-auto" style="background:${value}"></div>
+                <div class="ds-type-caption mt-2">${stop}</div>
+                <code class="ds-type-caption text-muted">${value}</code>
+              </div>`;
+            })
+            .join('')}
+        </div>
+      </div>`,
+  ).join('');
+}
+
 export function renderOverview(): string {
   const tokenCount = countTokens();
+  const built = new Date(BUILD_TIME).toLocaleDateString();
+
   return `
-    ${sectionHeader('Overview', 'Canonical visual reference for the Plantasonic ecosystem.')}
-    ${docBlock({
-      purpose: 'Living documentation, component explorer, and visual QA baseline — not a product application.',
-      usage: 'Implement every new design feature here first. Product apps match showcased patterns exactly.',
-      bestPractices: [
-        'Switch themes before shipping UI',
-        'Use token inspector on reference components',
-        'Compare side-by-side with product implementation',
-      ],
-      dos: [
-        'Match token usage shown here in product apps',
-        'Verify both dark and light themes',
-        'Run visual comparison for every new component',
-      ],
-      donts: [
-        'Copy hex values into application code',
-        'Ship UI that diverges without design review',
-        'Import styles from the Plantasonic app',
-      ],
-      implementationNotes: [
-        'Consumes foundation.tokens.json, theme.*.tokens.json, css/variables.css only',
-        'No duplicated tokens or application-specific styling',
-      ],
-    })}
-    <div class="row g-3 mb-4">
-      <div class="col-sm-6 col-xl-3">
-        <div class="card ds-stat-card h-100" data-ds-tokens="--ds-color-primary">
-          <div class="card-body">
-            <div class="ds-overline text-muted mb-1">Design System</div>
-            <div class="h4 mb-0 font-monospace">v${DS_VERSION}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-xl-3">
-        <div class="card ds-stat-card h-100">
-          <div class="card-body">
-            <div class="ds-overline text-muted mb-1">Git commit</div>
-            <div class="h5 mb-0 font-monospace">${GIT_COMMIT}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-xl-3">
-        <div class="card ds-stat-card h-100">
-          <div class="card-body">
-            <div class="ds-overline text-muted mb-1">Build</div>
-            <div class="small font-monospace">${new Date(BUILD_TIME).toLocaleString()}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-xl-3">
-        <div class="card ds-stat-card h-100">
-          <div class="card-body">
-            <div class="ds-overline text-muted mb-1">Bootstrap</div>
-            <div class="h5 mb-0 font-monospace">${BOOTSTRAP_VERSION}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-xl-3">
-        <div class="card ds-stat-card h-100">
-          <div class="card-body">
-            <div class="ds-overline text-muted mb-1">CSS variables</div>
-            <div class="h4 mb-0">${tokenCount}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-xl-3">
-        <div class="card ds-stat-card h-100">
-          <div class="card-body">
-            <div class="ds-overline text-muted mb-1">Token JSON leaves</div>
-            <div class="h4 mb-0">${TOKEN_COUNTS.total}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-xl-3">
-        <div class="card ds-stat-card h-100">
-          <div class="card-body">
-            <div class="ds-overline text-muted mb-1">Components</div>
-            <div class="h4 mb-0">${COMPONENT_COUNT}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-xl-3">
-        <div class="card ds-stat-card h-100">
-          <div class="card-body">
-            <div class="ds-overline text-muted mb-1">Sections</div>
-            <div class="h4 mb-0">${NAV.length}</div>
-          </div>
-        </div>
-      </div>
+    ${sectionHeader('Overview', 'The visual language of the Plantasonic instrument.')}
+
+    <p class="ds-type-body mb-5" style="max-width: 62ch">
+      Light, airy and editorial: cream paper, near-black ink, and a palette pulled from the sleeve of
+      <em>Mother Earth's Plantasia</em> — grass green, rust, and the mint / sage / khaki tones mixed from them.
+      Square edges, hairline rules, uppercase tracked labels, products that float on the page. Dark is a supported
+      theme, not the default. Built on Bootstrap 5 and W3C design tokens; product apps consume the tokens from
+      here and never copy a hex value.
+    </p>
+
+    <h2 class="ps-eyebrow mb-3">Palette</h2>
+    <div class="d-flex flex-wrap gap-5 mb-5">${paletteStrip()}</div>
+
+    <h2 class="ps-eyebrow mb-3">Type</h2>
+    <div class="mb-5">
+      <div class="ps-title mb-3">Sound worlds | Species | Instrument</div>
+      <div class="ps-eyebrow mb-2">Featured worlds</div>
+      <p class="ds-type-body mb-2" style="max-width: 62ch">
+        Helvetica carries the interface at regular weight. Titles in sage, eyebrows in khaki, figures in mono.
+      </p>
+      <code class="ds-type-caption text-muted">DM Mono · 01 — SOUND WORLDS · 02:14</code>
     </div>
-    <div class="card mb-4">
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <span>Quick navigation</span>
-        <span class="small text-muted">Use search in sidebar · Theme in header</span>
-      </div>
-      <div class="card-body">
-        <div class="row g-2">
-          ${NAV.map((n) => `<div class="col-md-4 col-lg-3"><a href="#${n.id}" class="btn btn-outline-secondary btn-sm w-100 ds-nav-link" data-route="${n.id}">${n.label}</a></div>`).join('')}
-        </div>
-      </div>
+
+    <h2 class="ps-eyebrow mb-3">Start here</h2>
+    <div class="row g-3 mb-5">
+      ${START_HERE.map(
+        (s) => `
+        <div class="col-sm-6 col-lg-3">
+          <a href="#${s.id}" class="card card-outline h-100" data-route="${s.id}">
+            <div class="card-body">
+              <div class="ps-eyebrow mb-2">${s.title}</div>
+              <div class="small text-secondary">${s.blurb}</div>
+            </div>
+          </a>
+        </div>`,
+      ).join('')}
     </div>
-    <div class="alert alert-info mb-0">
-      <strong>Design validation workflow:</strong> find the matching section → match tokens and layout → switch themes → compare side-by-side → do not ship divergent UI without review.
-    </div>`;
+
+    <p class="ds-type-caption text-muted font-monospace mb-0">
+      Bootstrap ${BOOTSTRAP_VERSION} · ${tokenCount} CSS variables · built ${built}
+    </p>`;
 }
 
 export function renderTokens(): string {

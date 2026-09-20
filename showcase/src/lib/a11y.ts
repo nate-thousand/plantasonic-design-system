@@ -48,6 +48,6 @@ export function contrastRow(label: string, fgVar: string, bgVar: string, getVar:
     <td><code>${bgVar}</code></td>
     <td>${ratio?.toFixed(2) ?? '—'}:1</td>
     <td><span class="badge ${pass ? 'bg-success' : 'bg-danger'}">${level}</span></td>
-    <td><div class="ds-contrast-swatch" style="color:var(${fgVar});background:var(${bgVar})">Aa</div></td>
+    <td><span class="badge" style="color:var(${fgVar});background:var(${bgVar});border:1px solid var(--ds-color-border-subtle)">Aa</span></td>
   </tr>`;
 }

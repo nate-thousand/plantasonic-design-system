@@ -4,7 +4,7 @@ import { demoCard } from '../../lib/ui';
 export function renderBsButtons(): string {
   return bsSection(
     'Buttons',
-    'Primary, secondary, outline, ghost, link, icon, and button groups — all interaction states.',
+    'Uppercase, tracked, square. Primary is the khaki CTA; secondary a hairline outline; ghost a text filter with an underline when active.',
     `${renderVariants()}${renderIconButtons()}${renderButtonGroups()}`,
   );
 }
@@ -26,21 +26,25 @@ function renderVariants(): string {
       <button type="button" class="btn btn-outline-secondary active">Outline active</button>
       <button type="button" class="btn btn-outline-secondary" disabled>Outline disabled</button>
     </div>
-    <p class="small text-muted mb-0">Focus any button with Tab to inspect <code>--ds-shadow-focus</code>.</p>`,
-    ['--ds-color-primary', '--ds-shadow-focus'],
+    <p class="small text-muted mb-0">Keyboard focus is the global <code>:focus-visible</code> outline in <code>--ds-color-border-focus</code>; there is no glow.</p>`,
+    ['--ds-color-khaki', '--ds-color-border-focus'],
   );
 }
 
 function renderIconButtons(): string {
   return demoCard(
-    'Icon buttons',
+    'Icon & circle buttons',
     `${stateHint()}
-    <div class="d-flex flex-wrap gap-2">
-      <button type="button" class="btn btn-primary" style="min-width:var(--ps-touch-target);min-height:var(--ps-touch-target)" aria-label="Play" data-ds-tokens="--ps-touch-target">▶</button>
-      <button type="button" class="btn btn-outline-secondary" style="min-width:var(--ps-touch-target);min-height:var(--ps-touch-target)" aria-label="Stop">■</button>
+    <div class="d-flex flex-wrap gap-3 align-items-center">
+      <button type="button" class="btn btn-secondary btn-circle" aria-label="Open menu" data-ds-tokens="--ds-color-border-default"><span class="ps-burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button type="button" class="btn btn-secondary btn-circle" aria-label="Close">×</button>
+      <button type="button" class="btn btn-primary btn-circle" aria-label="Play" data-ds-tokens="--ds-color-khaki">▶</button>
+      <button type="button" class="btn btn-secondary btn-circle btn-sm" aria-label="Previous">‹</button>
+      <button type="button" class="btn btn-secondary btn-circle btn-sm" aria-label="Next">›</button>
       <button type="button" class="btn btn-ghost btn-sm" aria-label="Settings">⚙</button>
-    </div>`,
-    ['--ps-touch-target'],
+    </div>
+    <p class="small text-muted mt-3 mb-0"><code>.btn-circle</code> makes any variant a 56px circle; <code>.btn-sm</code> 40px, <code>.btn-lg</code> 72px.</p>`,
+    ['--ds-color-border-default', '--ds-color-khaki'],
   );
 }
 

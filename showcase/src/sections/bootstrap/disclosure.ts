@@ -22,7 +22,7 @@ function renderAccordion(): string {
         <div id="bsA2" class="accordion-collapse collapse" data-bs-parent="#bsAccordion"><div class="accordion-body small">Hidden until expanded.</div></div>
       </div>
     </div>`,
-    ['--ds-color-surface-card'],
+    ['--ds-color-khaki', '--ds-color-text-secondary'],
   );
 }
 
@@ -41,8 +41,8 @@ function renderOffcanvas(): string {
      <div class="offcanvas offcanvas-start" tabindex="-1" id="bsOffcanvas" aria-labelledby="bsOffcanvasLabel">
        <div class="offcanvas-header"><h5 class="offcanvas-title" id="bsOffcanvasLabel">Sidebar</h5>
          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
-       <div class="offcanvas-body small">Offcanvas panel using raised surface tokens.</div>
+       <div class="offcanvas-body small">A mint sheet with no border or shadow — the site menu. Add <code>.ps-menu</code> for the menu link styles.</div>
      </div>`,
-    ['--ds-color-overlay-backdrop', '--ps-shadow-sidebar'],
+    ['--ds-color-overlay-backdrop', '--ds-color-mint'],
   );
 }

@@ -5,7 +5,7 @@ const STORAGE_KEY = 'ds-showcase-theme';
 export function getTheme(): ThemeId {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === 'light' || stored === 'dark') return stored;
-  return 'dark';
+  return 'light';
 }
 
 export function setTheme(theme: ThemeId): void {

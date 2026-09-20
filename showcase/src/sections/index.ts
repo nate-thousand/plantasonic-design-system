@@ -22,6 +22,14 @@ import {
   renderTypography,
 } from './foundations';
 import { renderOverview, renderTokens } from './overview';
+import {
+  renderEdFooter,
+  renderEdOverview,
+  renderEdProduct,
+  renderEdTiles,
+  renderEdTopbar,
+  renderEdType,
+} from './editorial';
 import { renderDeveloper } from './developer';
 import {
   renderAccessibility,
@@ -83,6 +91,12 @@ export const SECTIONS: Record<string, SectionRenderer> = {
   'bs-floating': renderBsFloating,
   'bs-dialogs': renderBsDialogs,
   'bs-utilities': renderBsUtilities,
+  'ed-overview': renderEdOverview,
+  'ed-type': renderEdType,
+  'ed-topbar': renderEdTopbar,
+  'ed-tiles': renderEdTiles,
+  'ed-product': renderEdProduct,
+  'ed-footer': renderEdFooter,
   'nav-overview': renderNavOverview,
   'nav-app-shell': renderNavAppShell,
   'nav-sidebar': renderNavSidebar,

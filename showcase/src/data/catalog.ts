@@ -19,9 +19,19 @@ export const NAV_GROUPS = [
   'Overview',
   'Foundations',
   'Bootstrap',
+  'Editorial',
   'Navigation',
   'Application Shell',
   'Reference',
+] as const;
+
+export const EDITORIAL_CATEGORIES = [
+  { id: 'ed-overview', label: 'Overview', complete: true },
+  { id: 'ed-type', label: 'Type & tones', complete: true },
+  { id: 'ed-topbar', label: 'Top bar & menu', complete: true },
+  { id: 'ed-tiles', label: 'Tiles, bands & hero', complete: true },
+  { id: 'ed-product', label: 'Product page', complete: true },
+  { id: 'ed-footer', label: 'Footer', complete: true },
 ] as const;
 
 export const SHELL_CATEGORIES = [
@@ -74,7 +84,7 @@ export const BOOTSTRAP_CATEGORIES = [
 export const NAV: NavItem[] = [
   { id: 'overview', label: 'Overview', group: 'Overview', keywords: ['home', 'version', 'stats', 'search'] },
   { id: 'tokens', label: 'Design Tokens', group: 'Foundations', keywords: ['catalog', 'variables', 'css'] },
-  { id: 'colors', label: 'Colors', group: 'Foundations', keywords: ['palette', 'swatch', 'hex', 'green'] },
+  { id: 'colors', label: 'Colors', group: 'Foundations', keywords: ['palette', 'swatch', 'hex', 'green', 'rust'] },
   { id: 'typography', label: 'Typography', group: 'Foundations', keywords: ['font', 'heading', 'mono'] },
   { id: 'spacing', label: 'Spacing', group: 'Foundations', keywords: ['space', 'grid', 'ruler'] },
   { id: 'radius', label: 'Radius', group: 'Foundations', keywords: ['border-radius', 'corners'] },
@@ -86,6 +96,12 @@ export const NAV: NavItem[] = [
     label: c.label,
     group: 'Bootstrap' as const,
     keywords: [c.label.toLowerCase(), 'bootstrap'],
+  })),
+  ...EDITORIAL_CATEGORIES.map((c) => ({
+    id: c.id,
+    label: c.label,
+    group: 'Editorial' as const,
+    keywords: [c.label.toLowerCase(), 'editorial', 'site', 'retail', 'tile', 'band', 'khaki', 'mint', 'sage'],
   })),
   { id: 'nav-overview', label: 'Navigation Overview', group: 'Navigation', keywords: ['shell', 'framework', 'workspace', 'milestone 3.5'] },
   ...NAVIGATION_CATEGORIES.filter((c) => c.id !== 'nav-overview').map((c) => ({
@@ -115,6 +131,13 @@ export const CSS_VAR_MAP: Record<string, string> = {
   'color.primary.disabled': '--ds-color-primary-disabled',
   'color.secondary': '--ds-color-secondary',
   'color.accent': '--ds-color-accent',
+  'color.tint.mint': '--ds-color-mint',
+  'color.tint.mint-strong': '--ds-color-mint-strong',
+  'color.tone.sage': '--ds-color-sage',
+  'color.tone.olive': '--ds-color-olive',
+  'color.tone.khaki': '--ds-color-khaki',
+  'color.tone.khaki-hover': '--ds-color-khaki-hover',
+  'color.tone.on-khaki': '--ds-color-on-khaki',
   'color.surface.default': '--ds-color-surface-default',
   'color.surface.app': '--ds-color-surface-app',
   'color.surface.stage': '--ds-color-surface-stage',
@@ -173,6 +196,7 @@ export const CSS_VAR_MAP: Record<string, string> = {
   'font.weight.headings': '--ds-font-weight-headings',
   'font.weight.label': '--ds-font-weight-label',
   'font.weight.mono': '--ds-font-weight-mono',
+  'font.letter-spacing.caps': '--ds-letter-spacing-caps',
   'font.letter-spacing.label': '--ds-letter-spacing-label',
   'font.letter-spacing.overline': '--ds-letter-spacing-overline',
   'font.letter-spacing.caption': '--ds-letter-spacing-caption',
@@ -217,6 +241,11 @@ export const COLOR_GROUPS: Record<string, string[]> = {
     'color.primary.hover',
     'color.primary.pressed',
   ],
+  Rust: [
+    'color.rust.500',
+    'color.rust.700',
+    'color.rust.900',
+  ],
   Neutral: [
     'color.neutral.100',
     'color.neutral.400',
@@ -225,6 +254,15 @@ export const COLOR_GROUPS: Record<string, string[]> = {
     'color.neutral.900',
     'color.neutral.white',
     'color.neutral.black',
+  ],
+  'Tints and tones': [
+    'color.tint.mint',
+    'color.tint.mint-strong',
+    'color.tone.sage',
+    'color.tone.olive',
+    'color.tone.khaki',
+    'color.tone.khaki-hover',
+    'color.tone.on-khaki',
   ],
   Accent: [
     'color.secondary',
