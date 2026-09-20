@@ -4,26 +4,26 @@ Plantasonic uses **semantic design tokens** resolved into CSS custom properties.
 
 ## Themes
 
-- **Dark** (default) — instrument UI, low-light environments
-- **Light** — documentation, bright environments
+- **Light** (default) — the editorial site language: cream paper, ink, mint / sage / khaki tones
+- **Dark** — instrument stage, low-light environments
 
 ## Runtime switching
 
 Set `data-theme` on the document root:
 
 ```html
-<html data-theme="dark">
+<html data-theme="light">
 ```
 
 ```typescript
-document.documentElement.setAttribute('data-theme', 'light');
+document.documentElement.setAttribute('data-theme', 'dark');
 ```
 
 Generated CSS provides:
 
-- `:root` — dark defaults
-- `[data-theme="dark"]` — explicit dark
-- `[data-theme="light"]` — light overrides
+- `:root` — light defaults
+- `[data-theme="light"]` — explicit light (for a light island inside a dark region)
+- `[data-theme="dark"]` — dark overrides (only the values that differ)
 
 ## Token layers
 

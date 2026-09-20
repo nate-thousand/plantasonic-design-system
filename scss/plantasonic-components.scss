@@ -314,16 +314,62 @@
 }
 
 // ── Transport & instrument ────────────────────────────────────────────────────
+// TP-7 transport: a row of flat black keys with cream glyphs, 4px apart, plus an
+// optional mono readout. Keys are square; the row has no chrome of its own.
 
 .ps-transport {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  padding: var(--ds-space-2) var(--ds-space-3);
-  background: var(--ds-color-surface-dock);
-  border: 1px solid var(--ds-color-border-default);
-  border-radius: var(--ds-radius-default);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
   min-height: var(--ps-dock-height);
+
+  &__readout {
+    grid-column: span 1;
+    background: var(--ds-color-surface-stage);
+    color: var(--ds-color-text-inverse);
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-font-size-caption);
+    letter-spacing: var(--ds-letter-spacing-label);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0 1.25rem;
+    min-width: 8rem;
+    text-transform: uppercase;
+  }
+
+  // Instrument transport bar (src/instrument/transport.ts): same keys at touch-target size in
+  // a flex row, readouts pushed to the right.
+  &--bar,
+  &[data-ps-transport-bar] {
+    display: flex;
+    align-items: stretch;
+    min-height: 0;
+
+    .ps-transport-btn {
+      flex: 0 0 auto;
+      width: var(--ps-touch-target);
+      height: var(--ps-touch-target);
+      font-size: var(--ds-font-size-caption);
+    }
+  }
+
+  &__displays {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    margin-left: auto;
+  }
+
+  &__sync {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-1);
+    font-size: var(--ds-font-size-caption);
+    color: var(--ds-color-text-secondary);
+  }
 }
 
 .ps-transport-btn {
@@ -331,30 +377,37 @@
   align-items: center;
   justify-content: center;
   min-width: var(--ps-touch-target);
-  min-height: var(--ps-touch-target);
-  border: 1px solid var(--ds-color-border-default);
-  border-radius: var(--ds-radius-sm);
-  background: var(--ds-color-surface-raised);
-  color: var(--ds-color-text-primary);
+  height: 84px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ds-color-surface-stage);
+  color: var(--ds-color-text-inverse);
   font-size: var(--ds-font-size-body-sm);
-  @include ps-interactive;
+  cursor: pointer;
+  transition: background var(--ds-transition-fast) var(--ds-ease-out), color var(--ds-transition-fast) var(--ds-ease-out);
 
-  &--primary {
-    background: var(--ds-color-primary);
-    border-color: var(--ds-color-primary);
-    color: var(--ds-color-text-on-primary);
-  }
+  &:hover { background: var(--ds-color-surface-raised-hover); }
+  &:active { transform: translateY(1px); }
+  &:focus-visible { outline: 2px solid var(--ds-color-border-focus); outline-offset: 2px; }
 
-  &--record {
-    color: var(--ds-color-error);
-    border-color: var(--ds-color-error);
-  }
+  // Glyphs drawn in CSS so they inherit the key colour.
+  &__rec { width: 18px; height: 18px; border-radius: 50%; background: currentColor; }
+  &__play { width: 0; height: 0; border-left: 18px solid currentColor; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  &__stop { width: 16px; height: 16px; background: currentColor; }
+  &__pause { width: 16px; height: 18px; border-left: 6px solid currentColor; border-right: 6px solid currentColor; }
 
-  &--active {
-    box-shadow: var(--ds-shadow-glow-accent);
-    border-color: var(--ds-color-border-focus);
-  }
+  &--primary { color: var(--ds-color-primary); }
+  &--record { color: var(--ds-color-error); }
+  &--active { color: var(--ds-color-primary); background: var(--ds-color-surface-raised-hover); }
+  &:disabled { opacity: 0.45; cursor: default; }
 }
+
+// Dark theme: the "black" key must still read as a key on a near-black page.
+[data-theme='dark'] .ps-transport-btn,
+[data-theme='dark'] .ps-transport__readout {
+  background: var(--ds-color-surface-raised);
+}
+[data-theme='dark'] .ps-transport-btn:hover { background: var(--ds-color-surface-overlay); }
 
 .ps-tempo-display,
 .ps-time-display {

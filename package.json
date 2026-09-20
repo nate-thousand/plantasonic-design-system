@@ -1,6 +1,6 @@
 {
   "name": "plantasonic-design-system",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "description": "Centralized design tokens, CSS variables, Bootstrap theme, CLI, and starter templates for the Plantasonic product ecosystem",
   "author": "Nate Thousand",
   "license": "MIT",
@@ -35,7 +35,11 @@
     "demo:dev": "npm run dev --prefix demo",
     "demo:build": "npm run build --prefix demo",
     "demo:preview": "npm run preview --prefix demo",
-    "demo": "npm run demo:dev"
+    "demo": "npm run demo:dev",
+    "site:dev": "npm run dev --prefix site",
+    "site:build": "npm run build --prefix site",
+    "site:preview": "npm run preview --prefix site",
+    "site": "npm run site:dev"
   },
   "files": [
     "tokens",
@@ -79,6 +83,11 @@
       "sass": "./scss/plantasonic-components.scss",
       "style": "./scss/plantasonic-components.scss",
       "default": "./scss/plantasonic-components.scss"
+    },
+    "./scss/editorial.scss": {
+      "sass": "./scss/editorial.scss",
+      "style": "./scss/editorial.scss",
+      "default": "./scss/editorial.scss"
     },
     "./scss/components.scss": {
       "sass": "./scss/components.scss",

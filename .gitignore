@@ -12,3 +12,6 @@ npm-debug.log*
 demo/dist/
 demo/node_modules/
 .vercel
+site/dist/
+site/node_modules/
+.claude/

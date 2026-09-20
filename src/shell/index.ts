@@ -27,7 +27,7 @@ export function renderApplicationShell(config: Partial<ApplicationShellConfig> =
   // Instrument variant: canvas-first creative shell. The standard path below is unchanged.
   if (merged.variant === 'instrument') {
     if (state?.theme || merged.theme) {
-      initShellTheme(state?.theme ?? merged.theme ?? 'dark');
+      initShellTheme(state?.theme ?? merged.theme ?? 'light');
     }
     const instrumentCommands = merged.commands ?? merged.navigation?.commands ?? [];
     return renderAppFrame({
@@ -48,7 +48,7 @@ export function renderApplicationShell(config: Partial<ApplicationShellConfig> =
   const nav: typeof navWithRoutes = { ...navWithRoutes };
 
   if (state?.theme || merged.theme) {
-    initShellTheme(state?.theme ?? merged.theme ?? 'dark');
+    initShellTheme(state?.theme ?? merged.theme ?? 'light');
   }
 
   const panels = applyPanelStates(merged.panels ?? [], state?.panelStates ?? {});

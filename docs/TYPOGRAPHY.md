@@ -40,7 +40,7 @@ Helvetica handles UI chrome. DM Mono handles status, tempo, and technical values
 | Role | Token | CSS variable | Value |
 | ---- | ----- | ------------ | ----- |
 | Body | `font.weight.body` | `--ds-font-weight-body` | 400 |
-| Headings | `font.weight.headings` | `--ds-font-weight-headings` | 700 |
+| Headings | `font.weight.headings` | `--ds-font-weight-headings` | 400 |
 | Labels | `font.weight.label` | `--ds-font-weight-label` | 700 |
 | Mono | `font.weight.mono` | `--ds-font-weight-mono` | 300 |
 
@@ -63,7 +63,7 @@ Use uppercase sparingly. Labels and overlines may use letter-spacing for instrum
 - Minimum 16px (1rem) body on all viewports
 - Prefer spacing over smaller headings for separation
 - Use `--ds-color-text-secondary` or Bootstrap `.text-muted` for secondary text
-- Headings use Helvetica Bold (700) — confident, not shouty
+- Headings are Helvetica Regular (400) — emphasis comes from uppercase tracking (`--ds-letter-spacing-caps`) and colour (sage titles, khaki eyebrows), not boldness
 
 ---
 

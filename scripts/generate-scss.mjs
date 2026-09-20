@@ -6,7 +6,7 @@ import { CSS_VAR_NAME, loadResolvedThemes } from './lib/tokens.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'scss/_tokens.generated.scss');
 
-const { dark } = loadResolvedThemes();
+const { light } = loadResolvedThemes();
 
 const lines = [
   '// Plantasonic Design System — SCSS token references',
@@ -16,7 +16,7 @@ const lines = [
 
 for (const [path, cssVar] of Object.entries(CSS_VAR_NAME)) {
   const scssName = '$ds-' + path.replace(/\./g, '-');
-  const value = dark.resolved.get(path);
+  const value = light.resolved.get(path);
   if (value === undefined) continue;
   lines.push(`${scssName}: var(${cssVar});`);
 }

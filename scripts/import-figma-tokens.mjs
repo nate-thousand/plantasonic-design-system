@@ -241,7 +241,7 @@ function buildDarkTheme(figma) {
       primary: {
         default: token('color', alias('color.green.500')),
         hover: token('color', alias('color.green.700')),
-        pressed: token('color', '#00cc46'),
+        pressed: token('color', '#35722a'),
         disabled: token('color', alias('color.neutral.800')),
       },
       secondary: token('color', contentPrimary),
@@ -334,12 +334,12 @@ function buildLightTheme(figma) {
   return {
     $schema: 'https://design-tokens.github.io/community-group/format/',
     $description:
-      'Plantasonic light theme — Figma semantic Theme 2 (green surface). Regenerate: npm run tokens:import-figma',
+      'Plantasonic light theme — Figma semantic Theme 2. Regenerate: npm run tokens:import-figma',
     color: {
       primary: {
         default: token('color', alias('color.green.500')),
         hover: token('color', alias('color.green.700')),
-        pressed: token('color', '#00cc46'),
+        pressed: token('color', '#35722a'),
         disabled: token('color', alias('color.neutral.300')),
       },
       secondary: token('color', contentPrimary),

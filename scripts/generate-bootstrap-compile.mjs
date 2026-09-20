@@ -6,7 +6,10 @@ import { loadResolvedThemes } from './lib/tokens.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'scss/_bootstrap-compile.generated.scss');
 
-/** Token paths used for Bootstrap compile-time SCSS (dark theme defaults) */
+/**
+ * Token paths used for Bootstrap compile-time SCSS. Values come from the default (light)
+ * theme; anything that must flip at runtime is re-bound to var() in bootstrap-components.scss.
+ */
 export const BOOTSTRAP_COMPILE_MAP = {
   '$ds-color-primary': 'color.primary.default',
   '$ds-color-primary-hover': 'color.primary.hover',
@@ -14,6 +17,13 @@ export const BOOTSTRAP_COMPILE_MAP = {
   '$ds-color-primary-disabled': 'color.primary.disabled',
   '$ds-color-secondary': 'color.secondary',
   '$ds-color-accent': 'color.accent',
+  '$ds-color-mint': 'color.tint.mint',
+  '$ds-color-mint-strong': 'color.tint.mint-strong',
+  '$ds-color-sage': 'color.tone.sage',
+  '$ds-color-olive': 'color.tone.olive',
+  '$ds-color-khaki': 'color.tone.khaki',
+  '$ds-color-khaki-hover': 'color.tone.khaki-hover',
+  '$ds-color-on-khaki': 'color.tone.on-khaki',
   '$ds-color-surface-default': 'color.surface.default',
   '$ds-color-surface-app': 'color.surface.app',
   '$ds-color-surface-stage': 'color.surface.stage',
@@ -32,6 +42,7 @@ export const BOOTSTRAP_COMPILE_MAP = {
   '$ds-color-text-link': 'color.text.link',
   '$ds-color-text-on-primary': 'color.text.on-primary',
   '$ds-color-text-on-secondary': 'color.text.on-secondary',
+  '$ds-color-text-inverse': 'color.text.inverse',
   '$ds-color-border-default': 'color.border.default',
   '$ds-color-border-subtle': 'color.border.subtle',
   '$ds-color-border-strong': 'color.border.strong',
@@ -57,7 +68,9 @@ export const BOOTSTRAP_COMPILE_MAP = {
   '$ds-font-size-caption': 'font.size.caption',
   '$ds-line-height-relaxed': 'font.line-height.relaxed',
   '$ds-headings-font-weight': 'font.weight.headings',
+  '$ds-font-weight-body': 'font.weight.body',
   '$ds-font-weight-label': 'font.weight.label',
+  '$ds-letter-spacing-caps': 'font.letter-spacing.caps',
   '$ds-spacer': 'space.3',
   '$ds-space-12': 'space.12',
   '$ds-radius-default': 'radius.default',
@@ -82,16 +95,16 @@ function formatScssValue(type, value) {
 }
 
 export function buildBootstrapCompileScss() {
-  const { dark } = loadResolvedThemes();
+  const { light } = loadResolvedThemes();
   const lines = [
-    '// Plantasonic Bootstrap compile-time token values (dark theme defaults)',
+    '// Plantasonic Bootstrap compile-time token values (light theme defaults)',
     '// Generated — do not edit manually. Run: npm run generate:bootstrap-compile',
     '',
   ];
 
   for (const [scssName, path] of Object.entries(BOOTSTRAP_COMPILE_MAP)) {
-    const value = dark.resolved.get(path);
-    const type = dark.types.get(path);
+    const value = light.resolved.get(path);
+    const type = light.types.get(path);
     if (value === undefined) {
       throw new Error(`Missing token for bootstrap compile: ${path}`);
     }

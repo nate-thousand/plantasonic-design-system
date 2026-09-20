@@ -27,8 +27,39 @@ a {
 }
 
 // ── Buttons ─────────────────────────────────────────────────────────────────
+// Uppercase, tracked, regular weight, square. Primary = khaki CTA fill. Secondary =
+// hairline outline. Focus is the global :focus-visible outline, not a glow.
 
-@mixin ds-btn-states($bg, $bg-hover, $bg-active, $bg-disabled, $color, $border: null) {
+.btn {
+  text-transform: uppercase;
+  letter-spacing: $ds-font-letter-spacing-caps;
+  font-weight: $ds-font-weight-body;
+  box-shadow: none;
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+// Round icon button (menu, close, carousel arrows). Pair with .btn-secondary for the
+// outlined look or .btn-primary for a filled one.
+.btn-circle {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0;
+
+  &.btn-sm { width: 40px; height: 40px; font-size: 1.125rem; }
+  &.btn-lg { width: 72px; height: 72px; font-size: 1.75rem; }
+}
+
+@mixin ds-btn-states($bg, $bg-hover, $bg-active, $bg-disabled, $color, $border: null, $border-hover: null) {
   $b: if($border, $border, $bg);
   background-color: $bg;
   border-color: $b;
@@ -36,22 +67,21 @@ a {
 
   &:hover {
     background-color: $bg-hover;
-    border-color: if($border, $border, $bg-hover);
+    border-color: if($border-hover, $border-hover, if($border, $border, $bg-hover));
     color: $color;
   }
 
-  &:focus,
-  &:focus-visible {
+  &:focus {
     background-color: $bg-hover;
-    border-color: $ds-color-border-focus;
-    box-shadow: $ds-shadow-focus;
+    border-color: if($border-hover, $border-hover, if($border, $border, $bg-hover));
+    box-shadow: none;
     color: $color;
   }
 
   &:active,
   &.active {
     background-color: $bg-active;
-    border-color: if($border, $border, $bg-active);
+    border-color: if($border-hover, $border-hover, if($border, $border, $bg-active));
     color: $color;
   }
 
@@ -66,22 +96,23 @@ a {
 
 .btn-primary {
   @include ds-btn-states(
-    $ds-color-primary-default,
-    $ds-color-primary-hover,
-    $ds-color-primary-pressed,
+    $ds-color-tone-khaki,
+    $ds-color-tone-khaki-hover,
+    $ds-color-tone-khaki-hover,
     $ds-color-primary-disabled,
-    $ds-color-text-on-primary
+    $ds-color-tone-on-khaki
   );
 }
 
 .btn-secondary {
   @include ds-btn-states(
-    $ds-color-surface-card,
-    $ds-color-surface-raised-hover,
-    $ds-color-surface-overlay,
-    $ds-color-surface-sunken,
-    $ds-color-text-secondary,
-    $ds-color-border-default
+    transparent,
+    transparent,
+    $ds-color-tint-mint,
+    transparent,
+    $ds-color-text-primary,
+    $ds-color-border-default,
+    $ds-color-text-primary
   );
 }
 
@@ -98,28 +129,27 @@ a {
 }
 
 .btn-danger {
-  @include ds-btn-states($ds-color-status-error, $ds-color-status-error, $ds-color-status-error, $ds-color-surface-sunken, $ds-color-text-primary);
+  @include ds-btn-states($ds-color-status-error, $ds-color-status-error, $ds-color-status-error, $ds-color-surface-sunken, $ds-color-text-inverse);
 }
 
 .btn-outline-primary {
-  color: $ds-color-primary-default;
-  border-color: $ds-color-primary-default;
+  color: $ds-color-tone-khaki;
+  border-color: $ds-color-tone-khaki;
   background-color: transparent;
 
   &:hover,
-  &:focus,
-  &:focus-visible {
-    background-color: $ds-color-primary-default;
-    border-color: $ds-color-primary-default;
-    color: $ds-color-text-on-primary;
-    box-shadow: $ds-shadow-focus;
+  &:focus {
+    background-color: $ds-color-tone-khaki;
+    border-color: $ds-color-tone-khaki;
+    color: $ds-color-tone-on-khaki;
+    box-shadow: none;
   }
 
   &:active,
   &.active {
-    background-color: $ds-color-primary-pressed;
-    border-color: $ds-color-primary-pressed;
-    color: $ds-color-text-on-primary;
+    background-color: $ds-color-tone-khaki-hover;
+    border-color: $ds-color-tone-khaki-hover;
+    color: $ds-color-tone-on-khaki;
   }
 
   &:disabled,
@@ -131,22 +161,21 @@ a {
 
 .btn-outline-secondary {
   color: $ds-color-text-secondary;
-  border-color: $ds-color-border-strong;
+  border-color: $ds-color-border-default;
   background-color: transparent;
 
   &:hover,
-  &:focus,
-  &:focus-visible {
-    background-color: $ds-color-surface-overlay;
-    border-color: $ds-color-border-default;
+  &:focus {
+    background-color: transparent;
+    border-color: $ds-color-text-primary;
     color: $ds-color-text-primary;
-    box-shadow: $ds-shadow-focus;
+    box-shadow: none;
   }
 
   &:active,
   &.active {
-    background-color: $ds-color-surface-raised;
-    border-color: $ds-color-border-default;
+    background-color: $ds-color-tint-mint;
+    border-color: $ds-color-text-primary;
     color: $ds-color-text-primary;
   }
 
@@ -163,32 +192,37 @@ a {
   background-color: transparent;
 
   &:hover,
-  &:focus,
-  &:focus-visible {
+  &:focus {
     background-color: $ds-color-status-error;
     border-color: $ds-color-status-error;
-    color: $ds-color-text-primary;
-    box-shadow: $ds-shadow-focus;
+    color: $ds-color-text-inverse;
+    box-shadow: none;
   }
 }
 
+// Text-only filter/tab button: no border, underline marks the active one (gallery list bar).
 .btn-ghost {
   background-color: transparent;
-  border-color: $ds-color-border-subtle;
+  border-color: transparent;
   color: $ds-color-text-secondary;
+  padding-left: 0;
+  padding-right: 0;
+  border-radius: 0;
+  border-bottom: 1px solid transparent;
 
   &:hover,
-  &:focus,
-  &:focus-visible {
-    background-color: $ds-color-surface-overlay;
-    border-color: $ds-color-border-default;
+  &:focus {
+    background-color: transparent;
+    border-color: transparent;
     color: $ds-color-text-primary;
-    box-shadow: $ds-shadow-focus;
+    box-shadow: none;
   }
 
   &:active,
   &.active {
-    background-color: $ds-color-surface-raised;
+    background-color: transparent;
+    border-color: transparent;
+    border-bottom-color: $ds-color-text-primary;
     color: $ds-color-text-primary;
   }
 }
@@ -198,11 +232,11 @@ a {
   text-decoration: none;
 
   &:hover {
-    color: $ds-color-text-accent;
+    color: $ds-color-tone-khaki;
   }
 
   &:focus-visible {
-    box-shadow: $ds-shadow-focus;
+    box-shadow: none;
   }
 
   &:disabled,
@@ -225,15 +259,15 @@ a {
   color: $ds-color-text-primary;
 
   &:hover:not(:disabled):not([readonly]) {
-    border-color: $ds-color-border-interactive;
+    border-color: $ds-color-text-secondary;
   }
 
   &:focus,
   &:focus-visible {
     background-color: $ds-color-surface-input;
-    border-color: $ds-color-border-focus;
+    border-color: $ds-color-text-primary;
     color: $ds-color-text-primary;
-    box-shadow: $ds-shadow-focus;
+    box-shadow: none;
   }
 
   &:disabled,
@@ -251,6 +285,9 @@ a {
 
 .form-label {
   color: $ds-color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: $ds-font-letter-spacing-caps;
+  font-size: $ds-font-size-caption;
 }
 
 .form-text {
@@ -300,7 +337,7 @@ a {
   &:checked {
     background-color: $ds-color-primary-default;
     border-color: $ds-color-primary-default;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23070f0a'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%230d0d0b'/%3e%3c/svg%3e");
   }
 
   &:focus {
@@ -354,11 +391,40 @@ a {
 }
 
 // ── Cards ───────────────────────────────────────────────────────────────────
+// A card is a tile: lifted surface, no border, square. .card-outline restores a hairline
+// for cases that need an edge (forms, settings groups).
 
 .card {
-  background-color: $ds-color-surface-card;
-  border-color: $ds-color-border-default;
+  background-color: $ds-color-surface-raised;
+  border: 0;
   color: $ds-color-text-primary;
+}
+
+.card-outline {
+  border: 1px solid $ds-color-border-subtle;
+  background-color: transparent;
+}
+
+a.card,
+a.card-outline {
+  color: $ds-color-text-primary;
+  text-decoration: none;
+  transition: border-color $ds-transition-fast $ds-ease-out, background-color $ds-transition-fast $ds-ease-out;
+
+  &:hover { color: $ds-color-text-primary; border-color: $ds-color-text-primary; }
+}
+
+// Interactive card: lifts on hover. Selected card: ink edge + mint fill.
+.card-interactive {
+  cursor: pointer;
+  transition: background-color $ds-transition-base $ds-ease-out, transform $ds-transition-base $ds-ease-out;
+
+  &:hover { background-color: $ds-color-surface-raised-hover; transform: translateY(-2px); }
+}
+
+.card-selected {
+  box-shadow: inset 0 0 0 1px $ds-color-text-primary;
+  background-color: $ds-color-tint-mint;
 }
 
 .card-header,
@@ -366,6 +432,9 @@ a {
   background-color: transparent;
   border-color: $ds-color-border-subtle;
   color: $ds-color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: $ds-font-letter-spacing-caps;
+  font-size: $ds-font-size-caption;
 }
 
 // ── Navigation ────────────────────────────────────────────────────────────────
@@ -374,6 +443,10 @@ a {
 .navbar-dark,
 .bg-dark {
   background-color: $ds-color-surface-nav !important;
+}
+
+.navbar {
+  border-bottom: 1px solid $ds-color-border-subtle;
 }
 
 .navbar-dark .navbar-brand {
@@ -408,22 +481,33 @@ a {
   color: $ds-color-text-secondary;
 }
 
+// Tabs are the gallery list bar: uppercase tracked text, an ink underline on the active one.
 .nav-tabs {
-  border-color: $ds-color-border-subtle;
+  border-bottom: 1px solid $ds-color-border-subtle;
+  gap: 1.5rem;
 
   .nav-link {
     color: $ds-color-text-secondary;
-    border-color: transparent;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+    padding: 0.5rem 0;
+    margin-bottom: -1px;
+    text-transform: uppercase;
+    letter-spacing: $ds-font-letter-spacing-caps;
+    font-size: $ds-font-size-caption;
+    background: transparent;
 
     &:hover,
     &:focus {
-      border-color: $ds-color-border-subtle;
+      border-color: transparent;
       color: $ds-color-text-primary;
     }
 
     &.active {
-      background-color: $ds-color-surface-overlay;
-      border-color: $ds-color-border-subtle;
+      background-color: transparent;
+      border-color: transparent;
+      border-bottom-color: $ds-color-text-primary;
       color: $ds-color-text-primary;
     }
 
@@ -436,14 +520,17 @@ a {
 .nav-pills {
   .nav-link {
     color: $ds-color-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: $ds-font-letter-spacing-caps;
+    font-size: $ds-font-size-caption;
 
     &:hover {
       color: $ds-color-text-primary;
     }
 
     &.active {
-      background-color: $ds-color-primary-default;
-      color: $ds-color-text-on-primary;
+      background-color: $ds-color-tint-mint-strong;
+      color: $ds-color-text-primary;
     }
 
     &.disabled {
@@ -551,15 +638,23 @@ a {
   background-color: $ds-color-overlay-backdrop;
 }
 
+// The offcanvas is the site menu: a mint sheet, no border, no shadow.
 .offcanvas {
-  background-color: $ds-color-surface-raised;
-  border-color: $ds-color-border-subtle;
+  background-color: $ds-color-tint-mint;
+  border: 0;
   color: $ds-color-text-primary;
-  box-shadow: $ds-product-shadow-sidebar;
+  box-shadow: none;
 }
 
 .offcanvas-header {
-  border-color: $ds-color-border-subtle;
+  border: 0;
+}
+
+.offcanvas-title {
+  text-transform: uppercase;
+  letter-spacing: $ds-font-letter-spacing-caps;
+  font-size: $ds-font-size-caption;
+  color: $ds-color-tone-khaki;
 }
 
 .tooltip {
@@ -644,30 +739,62 @@ a {
   }
 }
 
+// Accordion: uppercase khaki labels between thin ink rules, + / − indicator, no fill.
 .accordion-item {
-  background-color: $ds-color-surface-card;
-  border-color: $ds-color-border-subtle;
+  background-color: transparent;
+  border: 0;
+  border-top: 1px solid $ds-color-text-secondary;
   color: $ds-color-text-primary;
+
+  &:last-of-type {
+    border-bottom: 1px solid $ds-color-text-secondary;
+  }
 }
 
 .accordion-button {
-  background-color: $ds-color-surface-raised;
-  color: $ds-color-text-primary;
+  background-color: transparent;
+  color: $ds-color-tone-khaki;
+  text-transform: uppercase;
+  letter-spacing: $ds-font-letter-spacing-caps;
+  font-size: $ds-font-size-body-sm;
+  font-weight: $ds-font-weight-label;
+  box-shadow: none;
 
   &:not(.collapsed) {
-    background-color: $ds-color-surface-overlay;
-    color: $ds-color-text-primary;
-    box-shadow: inset 0 calc(-1 * 1px) 0 $ds-color-border-subtle;
+    background-color: transparent;
+    color: $ds-color-tone-khaki;
+    box-shadow: none;
   }
 
   &:focus {
-    border-color: $ds-color-border-focus;
-    box-shadow: $ds-shadow-focus;
+    border-color: transparent;
+    box-shadow: none;
   }
 
   &::after {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23999999'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    content: '+';
+    background: none;
+    width: auto;
+    height: auto;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: $ds-color-text-primary;
+    transform: none;
+    transition: none;
   }
+
+  &:not(.collapsed)::after {
+    content: '−';
+    background: none;
+    transform: none;
+  }
+}
+
+.accordion-body {
+  padding-bottom: 1.25rem;
+  color: $ds-color-text-secondary;
+  line-height: $ds-font-line-height-relaxed;
 }
 
 // ── Feedback ─────────────────────────────────────────────────────────────────
@@ -693,7 +820,13 @@ a {
 .alert-danger {
   background-color: $ds-color-status-error-surface;
   border-color: $ds-color-status-error-border;
-  color: $ds-color-text-primary;
+  color: $ds-color-text-inverse;
+}
+
+.badge {
+  text-transform: uppercase;
+  letter-spacing: $ds-font-letter-spacing-caps;
+  font-weight: $ds-font-weight-body;
 }
 
 .badge.bg-primary {
@@ -702,8 +835,31 @@ a {
 }
 
 .badge.bg-secondary {
-  background-color: $ds-color-surface-overlay !important;
-  color: $ds-color-text-secondary !important;
+  background-color: $ds-color-tint-mint !important;
+  color: $ds-color-text-primary !important;
+}
+
+code {
+  color: $ds-color-text-secondary;
+}
+
+pre {
+  color: $ds-color-text-primary;
+}
+
+kbd {
+  background-color: $ds-color-surface-stage;
+  color: $ds-color-text-inverse;
+}
+
+hr {
+  color: $ds-color-border-subtle;
+  opacity: 1;
+}
+
+mark {
+  background-color: $ds-color-tint-mint;
+  color: $ds-color-text-primary;
 }
 
 .badge.bg-success {
@@ -718,7 +874,7 @@ a {
 
 .badge.bg-danger {
   background-color: $ds-color-status-error !important;
-  color: $ds-color-text-primary !important;
+  color: $ds-color-text-inverse !important;
 }
 
 .badge.bg-info {
@@ -772,7 +928,7 @@ a {
   &:hover,
   &:focus {
     opacity: 1;
-    box-shadow: $ds-shadow-focus;
+    box-shadow: none;
   }
 }
 
@@ -791,11 +947,6 @@ a {
   background-color: $ds-color-surface-app;
   border-color: $ds-color-border-default;
   box-shadow: $ds-shadow-sm;
-}
-
-kbd {
-  color: $ds-color-text-primary;
-  background-color: $ds-color-surface-overlay;
 }
 
 .dropdown-menu-dark {

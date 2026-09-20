@@ -99,12 +99,12 @@ Accessibility is a core requirement — never an afterthought.
 
 ## 8. Theme-Aware
 
-Dark theme is the default — optimized for long performance sessions.
+Light theme is the default — cream paper, near-black ink, the editorial retail language of the site.
 
-Light theme is available via `data-theme="light"` on the root element. Theme files:
+Dark theme is available via `data-theme="dark"` on the root element, for the instrument stage and long performance sessions. Theme files:
 
-- `tokens/theme.dark.tokens.json`
-- `tokens/theme.light.tokens.json`
+- `tokens/theme.light.tokens.json` (default, `:root`)
+- `tokens/theme.dark.tokens.json` (`[data-theme="dark"]`)
 
 Switch themes by toggling the attribute and ensuring `css/variables.css` is loaded.
 

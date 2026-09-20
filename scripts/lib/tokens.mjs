@@ -20,6 +20,13 @@ export const CSS_VAR_NAME = {
   'color.primary.disabled': '--ds-color-primary-disabled',
   'color.secondary': '--ds-color-secondary',
   'color.accent': '--ds-color-accent',
+  'color.tint.mint': '--ds-color-mint',
+  'color.tint.mint-strong': '--ds-color-mint-strong',
+  'color.tone.sage': '--ds-color-sage',
+  'color.tone.olive': '--ds-color-olive',
+  'color.tone.khaki': '--ds-color-khaki',
+  'color.tone.khaki-hover': '--ds-color-khaki-hover',
+  'color.tone.on-khaki': '--ds-color-on-khaki',
   'color.surface.default': '--ds-color-surface-default',
   'color.surface.app': '--ds-color-surface-app',
   'color.surface.stage': '--ds-color-surface-stage',
@@ -79,6 +86,7 @@ export const CSS_VAR_NAME = {
   'font.weight.headings': '--ds-font-weight-headings',
   'font.weight.label': '--ds-font-weight-label',
   'font.weight.mono': '--ds-font-weight-mono',
+  'font.letter-spacing.caps': '--ds-letter-spacing-caps',
   'font.letter-spacing.label': '--ds-letter-spacing-label',
   'font.letter-spacing.overline': '--ds-letter-spacing-overline',
   'font.letter-spacing.caption': '--ds-letter-spacing-caption',
@@ -148,6 +156,18 @@ const CSS_SECTIONS = [
       'color.primary.disabled',
       'color.secondary',
       'color.accent',
+    ],
+  },
+  {
+    label: 'Tints and tones',
+    paths: [
+      'color.tint.mint',
+      'color.tint.mint-strong',
+      'color.tone.sage',
+      'color.tone.olive',
+      'color.tone.khaki',
+      'color.tone.khaki-hover',
+      'color.tone.on-khaki',
     ],
   },
   {
@@ -236,6 +256,7 @@ const CSS_SECTIONS = [
       'font.line-height.tight',
       'font.line-height.body',
       'font.line-height.relaxed',
+      'font.letter-spacing.caps',
       'font.letter-spacing.label',
       'font.letter-spacing.overline',
       'font.letter-spacing.caption',
@@ -425,7 +446,9 @@ export function validateTokens() {
     errors.push({ theme: 'light', unresolved: light.unresolved });
   }
 
-  const missingCssMappings = Object.keys(CSS_VAR_NAME).filter((path) => !dark.resolved.has(path));
+  const missingCssMappings = Object.keys(CSS_VAR_NAME).filter(
+    (path) => !dark.resolved.has(path) || !light.resolved.has(path),
+  );
 
   return {
     ok: errors.length === 0 && missingCssMappings.length === 0,
@@ -463,13 +486,19 @@ function buildCssBlock(resolved, types, pathsFilter = null, indent = '  ') {
   return lines.join('\n').trimEnd();
 }
 
-function lightOverridePaths(darkResolved, lightResolved) {
+/** Paths whose value differs between the default (light) theme and the dark theme. */
+export function darkOverridePaths(lightResolved, darkResolved) {
   return Object.keys(CSS_VAR_NAME).filter((path) => {
-    if (!lightResolved.has(path)) return false;
-    return darkResolved.get(path) !== lightResolved.get(path);
+    if (!darkResolved.has(path)) return false;
+    return lightResolved.get(path) !== darkResolved.get(path);
   });
 }
 
+/**
+ * Light is the default theme: `:root` carries the light values, `[data-theme="light"]`
+ * repeats them so a light island can sit inside a dark region, and `[data-theme="dark"]`
+ * carries only the values that differ.
+ */
 export function buildVariablesCss() {
   const validation = validateTokens();
   if (!validation.ok) {
@@ -477,19 +506,20 @@ export function buildVariablesCss() {
   }
 
   const { dark, light } = loadResolvedThemes();
-  const overridePaths = lightOverridePaths(dark.resolved, light.resolved);
+  const overridePaths = darkOverridePaths(light.resolved, dark.resolved);
 
   const header = `/**
  * Plantasonic Design System — CSS custom properties
- * Generated from tokens/foundation.tokens.json + tokens/theme.dark.tokens.json + tokens/theme.light.tokens.json
+ * Generated from tokens/foundation.tokens.json + tokens/theme.light.tokens.json + tokens/theme.dark.tokens.json
+ * Light is the default theme (:root). Set data-theme="dark" on an ancestor to opt in to dark.
  * Do not edit manually — run: npm run tokens:build-css
  */`;
 
-  const rootBlock = `:root {\n${buildCssBlock(dark.resolved, dark.types)}\n}`;
-  const darkBlock = `[data-theme="dark"] {\n${buildCssBlock(dark.resolved, dark.types)}\n}`;
-  const lightBlock = `[data-theme="light"] {\n${buildCssBlock(light.resolved, light.types, overridePaths)}\n}`;
+  const rootBlock = `:root {\n${buildCssBlock(light.resolved, light.types)}\n}`;
+  const lightBlock = `[data-theme="light"] {\n${buildCssBlock(light.resolved, light.types)}\n}`;
+  const darkBlock = `[data-theme="dark"] {\n${buildCssBlock(dark.resolved, dark.types, overridePaths)}\n}`;
 
-  return [header, '', rootBlock, '', darkBlock, '', lightBlock, ''].join('\n');
+  return [header, '', rootBlock, '', lightBlock, '', darkBlock, ''].join('\n');
 }
 
 export function formatValidationErrors(validation) {

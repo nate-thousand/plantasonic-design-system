@@ -10,6 +10,13 @@ export type DsCssVar =
   | '--ds-color-primary-disabled'
   | '--ds-color-secondary'
   | '--ds-color-accent'
+  | '--ds-color-mint'
+  | '--ds-color-mint-strong'
+  | '--ds-color-sage'
+  | '--ds-color-olive'
+  | '--ds-color-khaki'
+  | '--ds-color-khaki-hover'
+  | '--ds-color-on-khaki'
   | '--ds-color-surface-default'
   | '--ds-color-surface-app'
   | '--ds-color-surface-stage'
@@ -69,6 +76,7 @@ export type DsCssVar =
   | '--ds-font-weight-headings'
   | '--ds-font-weight-label'
   | '--ds-font-weight-mono'
+  | '--ds-letter-spacing-caps'
   | '--ds-letter-spacing-label'
   | '--ds-letter-spacing-overline'
   | '--ds-letter-spacing-caption'
@@ -134,6 +142,13 @@ export const dsCssVars = {
   'color.primary.disabled': '--ds-color-primary-disabled',
   'color.secondary': '--ds-color-secondary',
   'color.accent': '--ds-color-accent',
+  'color.tint.mint': '--ds-color-mint',
+  'color.tint.mint-strong': '--ds-color-mint-strong',
+  'color.tone.sage': '--ds-color-sage',
+  'color.tone.olive': '--ds-color-olive',
+  'color.tone.khaki': '--ds-color-khaki',
+  'color.tone.khaki-hover': '--ds-color-khaki-hover',
+  'color.tone.on-khaki': '--ds-color-on-khaki',
   'color.surface.default': '--ds-color-surface-default',
   'color.surface.app': '--ds-color-surface-app',
   'color.surface.stage': '--ds-color-surface-stage',
@@ -193,6 +208,7 @@ export const dsCssVars = {
   'font.weight.headings': '--ds-font-weight-headings',
   'font.weight.label': '--ds-font-weight-label',
   'font.weight.mono': '--ds-font-weight-mono',
+  'font.letter-spacing.caps': '--ds-letter-spacing-caps',
   'font.letter-spacing.label': '--ds-letter-spacing-label',
   'font.letter-spacing.overline': '--ds-letter-spacing-overline',
   'font.letter-spacing.caption': '--ds-letter-spacing-caption',

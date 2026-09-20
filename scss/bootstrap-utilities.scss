@@ -20,10 +20,41 @@
 .text-light { color: $ds-color-text-secondary !important; }
 
 .bg-primary { background-color: $ds-color-primary-default !important; color: $ds-color-text-on-primary !important; }
-.bg-secondary { background-color: $ds-color-surface-overlay !important; color: $ds-color-text-secondary !important; }
+.bg-secondary { background-color: $ds-color-tint-mint !important; color: $ds-color-text-primary !important; }
 .bg-success { background-color: $ds-color-status-success !important; color: $ds-color-text-on-primary !important; }
 .bg-warning { background-color: $ds-color-status-warning !important; color: $ds-color-text-on-primary !important; }
-.bg-danger { background-color: $ds-color-status-error !important; color: $ds-color-text-primary !important; }
+.bg-danger { background-color: $ds-color-status-error !important; color: $ds-color-text-inverse !important; }
+.bg-mint { background-color: $ds-color-tint-mint !important; color: $ds-color-text-primary !important; }
+.bg-khaki { background-color: $ds-color-tone-khaki !important; color: $ds-color-tone-on-khaki !important; }
+.text-sage { color: $ds-color-tone-sage !important; }
+.text-khaki { color: $ds-color-tone-khaki !important; }
+.text-caps { text-transform: uppercase !important; letter-spacing: $ds-font-letter-spacing-caps !important; }
+
+// ── Type scale ──────────────────────────────────────────────────────────────
+
+.ds-type-display { font-size: $ds-font-size-display; font-weight: $ds-font-weight-headings; line-height: $ds-font-line-height-tight; }
+.ds-type-h1 { font-size: $ds-font-size-h1; font-weight: $ds-font-weight-headings; }
+.ds-type-h2 { font-size: $ds-font-size-h2; font-weight: $ds-font-weight-headings; }
+.ds-type-h3 { font-size: $ds-font-size-h3; font-weight: $ds-font-weight-headings; }
+.ds-type-body { font-size: $ds-font-size-body; line-height: $ds-font-line-height-relaxed; }
+.ds-type-body-sm { font-size: $ds-font-size-body-sm; }
+.ds-type-caption { font-size: $ds-font-size-caption; letter-spacing: $ds-font-letter-spacing-caption; }
+.ds-type-label { font-size: $ds-font-size-label; font-weight: $ds-font-weight-label; letter-spacing: $ds-font-letter-spacing-label; text-transform: uppercase; }
+.ds-type-overline,
+.ds-overline { font-size: $ds-font-size-overline; letter-spacing: $ds-font-letter-spacing-overline; text-transform: uppercase; }
+.ds-type-mono { font-family: $ds-font-family-mono; font-weight: $ds-font-weight-mono; }
+
+// ── Scrolling ───────────────────────────────────────────────────────────────
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: $ds-color-text-muted transparent;
+
+  &::-webkit-scrollbar { width: 6px; height: 6px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: $ds-color-text-muted; border-radius: $ds-radius-pill; }
+  &::-webkit-scrollbar-thumb:hover { background: $ds-color-text-secondary; }
+}
 .bg-info { background-color: $ds-color-status-info !important; color: $ds-color-text-on-primary !important; }
 .bg-light { background-color: $ds-color-surface-overlay !important; color: $ds-color-text-primary !important; }
 .bg-dark { background-color: $ds-color-surface-nav !important; color: $ds-color-text-primary !important; }

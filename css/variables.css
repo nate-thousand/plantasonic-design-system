@@ -1,65 +1,75 @@
 /**
  * Plantasonic Design System — CSS custom properties
- * Generated from tokens/foundation.tokens.json + tokens/theme.dark.tokens.json + tokens/theme.light.tokens.json
+ * Generated from tokens/foundation.tokens.json + tokens/theme.light.tokens.json + tokens/theme.dark.tokens.json
+ * Light is the default theme (:root). Set data-theme="dark" on an ancestor to opt in to dark.
  * Do not edit manually — run: npm run tokens:build-css
  */
 
 :root {
   /* Brand */
-  --ds-color-primary: #00ff57;
-  --ds-color-primary-hover: #4dff89;
-  --ds-color-primary-pressed: #00cc46;
-  --ds-color-primary-disabled: #333333;
-  --ds-color-secondary: #4dff89;
-  --ds-color-accent: #4dff89;
+  --ds-color-primary: #4b9b3b;
+  --ds-color-primary-hover: #6bb558;
+  --ds-color-primary-pressed: #35722a;
+  --ds-color-primary-disabled: #b0ab9c;
+  --ds-color-secondary: #a83a28;
+  --ds-color-accent: #35722a;
+
+  /* Tints and tones */
+  --ds-color-mint: #ccd6ac;
+  --ds-color-mint-strong: #b8cd9b;
+  --ds-color-sage: #7db267;
+  --ds-color-olive: #7a6b32;
+  --ds-color-khaki: #5e5328;
+  --ds-color-khaki-hover: #534a24;
+  --ds-color-on-khaki: #f0e6cc;
 
   /* Surfaces */
-  --ds-color-surface-default: #070f0a;
-  --ds-color-surface-app: #070f0a;
-  --ds-color-surface-stage: #000000;
-  --ds-color-surface-nav: #070f0a;
-  --ds-color-surface-dock: #070f0a;
-  --ds-color-surface-input: #333333;
-  --ds-color-surface-card: #070f0a;
-  --ds-color-surface-raised: #1a1a1a;
-  --ds-color-surface-raised-hover: #182b20;
-  --ds-color-surface-sunken: #050a07;
-  --ds-color-surface-overlay: #333333;
+  --ds-color-surface-default: #f0e6cc;
+  --ds-color-surface-app: #f0e6cc;
+  --ds-color-surface-stage: #0d0d0b;
+  --ds-color-surface-nav: #f0e6cc;
+  --ds-color-surface-dock: #f0e6cc;
+  --ds-color-surface-input: #faf6ea;
+  --ds-color-surface-card: #faf6ea;
+  --ds-color-surface-raised: #faf6ea;
+  --ds-color-surface-raised-hover: #ece2c4;
+  --ds-color-surface-sunken: #e3dfd3;
+  --ds-color-surface-overlay: #f0e6cc;
 
   /* Text */
-  --ds-color-text-primary: #e5e5e5;
-  --ds-color-text-secondary: #999999;
-  --ds-color-text-muted: #808080;
-  --ds-color-text-accent: #4dff89;
-  --ds-color-text-link: #4dff89;
-  --ds-color-text-inverse: #e5e5e5;
-  --ds-color-text-on-primary: #070f0a;
-  --ds-color-text-on-secondary: #070f0a;
-  --ds-color-text-on-accent: #070f0a;
+  --ds-color-text-primary: #17160f;
+  --ds-color-text-secondary: #3a3830;
+  --ds-color-text-muted: #6b6858;
+  --ds-color-text-accent: #35722a;
+  --ds-color-text-link: #35722a;
+  --ds-color-text-inverse: #f0e6cc;
+  --ds-color-text-on-primary: #17160f;
+  --ds-color-text-on-secondary: #f0e6cc;
+  --ds-color-text-on-accent: #f0e6cc;
 
   /* Borders */
-  --ds-color-border-default: rgba(255, 255, 255, 0.14);
-  --ds-color-border-subtle: rgba(255, 255, 255, 0.08);
-  --ds-color-border-strong: #ffffff;
-  --ds-color-border-interactive: #4dff89;
-  --ds-color-border-focus: #4dff89;
+  --ds-color-border-default: #c4bda9;
+  --ds-color-border-subtle: #d8d1bd;
+  --ds-color-border-strong: #17160f;
+  --ds-color-border-interactive: #35722a;
+  --ds-color-border-focus: #35722a;
 
   /* Overlays */
-  --ds-color-overlay-backdrop: rgba(0, 0, 0, 0.65);
-  --ds-color-overlay-scrim-light: rgba(255, 255, 255, 0.08);
-  --ds-color-overlay-scrim: rgba(255, 255, 255, 0.08);
-  --ds-color-overlay-scrim-strong: rgba(255, 255, 255, 0.12);
-  --ds-color-overlay-glass: rgba(7, 15, 10, 0.85);
-  --ds-color-overlay-focus-outline: rgba(255, 255, 255, 0.45);
+  --ds-color-overlay-backdrop: rgba(13, 13, 11, 0.45);
+  --ds-color-overlay-scrim-light: rgba(23, 22, 15, 0.08);
+  --ds-color-overlay-scrim: rgba(23, 22, 15, 0.08);
+  --ds-color-overlay-scrim-strong: rgba(23, 22, 15, 0.12);
+  --ds-color-overlay-glass: rgba(240, 230, 204, 0.85);
+  --ds-color-overlay-focus-outline: #17160f;
 
   /* Status */
-  --ds-color-success: #00ff57;
-  --ds-color-warning: #f5c542;
-  --ds-color-error: #ff5c5c;
-  --ds-color-info: #4dff89;
-  --ds-color-error-surface: rgba(180, 40, 40, 0.92);
-  --ds-color-error-border: rgba(255, 255, 255, 0.15);
-  --ds-color-favorite: #f5c542;
+  --ds-color-success: #4f9b85;
+  --ds-color-warning: #d4b65a;
+  --ds-color-error: #b23b2a;
+  --ds-color-info: #7b93a8;
+  --ds-color-error-surface: rgba(178, 59, 42, 0.92);
+  --ds-color-error-border: #17160f;
+  --ds-color-favorite: #d4b65a;
 
   /* Typography */
   --ds-font-family-sans: Helvetica, Arial, sans-serif;
@@ -76,12 +86,13 @@
   --ds-font-size-label: 0.875rem;
   --ds-font-size-overline: 0.625rem;
   --ds-font-weight-body: 400;
-  --ds-font-weight-headings: 700;
+  --ds-font-weight-headings: 400;
   --ds-font-weight-label: 700;
   --ds-font-weight-mono: 300;
   --ds-line-height-tight: 1.1;
   --ds-line-height-body: 1.4;
   --ds-line-height-relaxed: 1.6;
+  --ds-letter-spacing-caps: 0.14em;
   --ds-letter-spacing-label: 0.08em;
   --ds-letter-spacing-overline: 0.08em;
   --ds-letter-spacing-caption: 0.04em;
@@ -97,20 +108,20 @@
   --ds-space-8: 4rem;
 
   /* Radius */
-  --ds-radius-xs: 0.125rem;
-  --ds-radius-sm: 0.25rem;
-  --ds-radius-default: 0.5rem;
-  --ds-radius-lg: 1rem;
-  --ds-radius-xl: 1.5rem;
+  --ds-radius-xs: 0;
+  --ds-radius-sm: 0;
+  --ds-radius-default: 0;
+  --ds-radius-lg: 0;
+  --ds-radius-xl: 0;
   --ds-radius-pill: 62.4375rem;
 
   /* Shadows */
-  --ds-shadow-sm: 0 4px 12px rgba(0, 255, 87, 0.08);
-  --ds-shadow-md: 0 8px 24px rgba(0, 255, 87, 0.10);
-  --ds-shadow-lg: 0 16px 48px rgba(0, 255, 87, 0.12);
-  --ds-shadow-focus: 0 0 0 0.2rem rgba(77, 255, 137, 0.35);
-  --ds-shadow-glow-accent: 0 0 24px rgba(77, 255, 137, 0.35);
-  --ds-shadow-stage-inset: inset 0 0 48px rgba(0, 0, 0, 0.65);
+  --ds-shadow-sm: 0 4px 12px rgba(23, 22, 15, 0.12);
+  --ds-shadow-md: 0 8px 24px rgba(23, 22, 15, 0.14);
+  --ds-shadow-lg: 0 16px 48px rgba(23, 22, 15, 0.16);
+  --ds-shadow-focus: 0 0 0 0.2rem #35722a;
+  --ds-shadow-glow-accent: 0 0 24px rgba(23, 22, 15, 0.25);
+  --ds-shadow-stage-inset: inset 0 0 48px rgba(0, 0, 0, 0.35);
 
   /* Motion */
   --ds-transition-fast: 150ms;
@@ -125,205 +136,229 @@
   --ps-dock-height: 4.5rem;
   --ps-sidebar-width: 18rem;
   --ps-touch-target: 2.75rem;
-  --ps-overlay-radius: 1.5rem;
-  --ps-preset-card-border: rgba(255, 255, 255, 0.14);
-  --ps-preset-card-active-border: #4dff89;
-  --ps-slider-track: #333333;
-  --ps-slider-thumb: #00ff57;
-  --ps-stage-border: rgba(255, 255, 255, 0.14);
+  --ps-overlay-radius: 0;
+  --ps-preset-card-border: #c4bda9;
+  --ps-preset-card-active-border: #35722a;
+  --ps-slider-track: #faf6ea;
+  --ps-slider-thumb: #4b9b3b;
+  --ps-stage-border: #c4bda9;
   --ps-performance-chrome-opacity: 0.92;
-  --ps-shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.65);
-  --ps-shadow-sidebar: 4px 0 24px rgba(0, 0, 0, 0.4);
-  --ps-shadow-panel: 0 16px 48px rgba(0, 0, 0, 0.65);
-}
-
-[data-theme="dark"] {
-  /* Brand */
-  --ds-color-primary: #00ff57;
-  --ds-color-primary-hover: #4dff89;
-  --ds-color-primary-pressed: #00cc46;
-  --ds-color-primary-disabled: #333333;
-  --ds-color-secondary: #4dff89;
-  --ds-color-accent: #4dff89;
-
-  /* Surfaces */
-  --ds-color-surface-default: #070f0a;
-  --ds-color-surface-app: #070f0a;
-  --ds-color-surface-stage: #000000;
-  --ds-color-surface-nav: #070f0a;
-  --ds-color-surface-dock: #070f0a;
-  --ds-color-surface-input: #333333;
-  --ds-color-surface-card: #070f0a;
-  --ds-color-surface-raised: #1a1a1a;
-  --ds-color-surface-raised-hover: #182b20;
-  --ds-color-surface-sunken: #050a07;
-  --ds-color-surface-overlay: #333333;
-
-  /* Text */
-  --ds-color-text-primary: #e5e5e5;
-  --ds-color-text-secondary: #999999;
-  --ds-color-text-muted: #808080;
-  --ds-color-text-accent: #4dff89;
-  --ds-color-text-link: #4dff89;
-  --ds-color-text-inverse: #e5e5e5;
-  --ds-color-text-on-primary: #070f0a;
-  --ds-color-text-on-secondary: #070f0a;
-  --ds-color-text-on-accent: #070f0a;
-
-  /* Borders */
-  --ds-color-border-default: rgba(255, 255, 255, 0.14);
-  --ds-color-border-subtle: rgba(255, 255, 255, 0.08);
-  --ds-color-border-strong: #ffffff;
-  --ds-color-border-interactive: #4dff89;
-  --ds-color-border-focus: #4dff89;
-
-  /* Overlays */
-  --ds-color-overlay-backdrop: rgba(0, 0, 0, 0.65);
-  --ds-color-overlay-scrim-light: rgba(255, 255, 255, 0.08);
-  --ds-color-overlay-scrim: rgba(255, 255, 255, 0.08);
-  --ds-color-overlay-scrim-strong: rgba(255, 255, 255, 0.12);
-  --ds-color-overlay-glass: rgba(7, 15, 10, 0.85);
-  --ds-color-overlay-focus-outline: rgba(255, 255, 255, 0.45);
-
-  /* Status */
-  --ds-color-success: #00ff57;
-  --ds-color-warning: #f5c542;
-  --ds-color-error: #ff5c5c;
-  --ds-color-info: #4dff89;
-  --ds-color-error-surface: rgba(180, 40, 40, 0.92);
-  --ds-color-error-border: rgba(255, 255, 255, 0.15);
-  --ds-color-favorite: #f5c542;
-
-  /* Typography */
-  --ds-font-family-sans: Helvetica, Arial, sans-serif;
-  --ds-font-family-mono: "DM Mono", ui-monospace, monospace;
-  --ds-font-size-base: 1rem;
-  --ds-font-size-display: 2.5rem;
-  --ds-font-size-h1: 3rem;
-  --ds-font-size-h2: 2rem;
-  --ds-font-size-h3: 1.5rem;
-  --ds-font-size-h4: 1.125rem;
-  --ds-font-size-body: 1rem;
-  --ds-font-size-body-sm: 0.875rem;
-  --ds-font-size-caption: 0.75rem;
-  --ds-font-size-label: 0.875rem;
-  --ds-font-size-overline: 0.625rem;
-  --ds-font-weight-body: 400;
-  --ds-font-weight-headings: 700;
-  --ds-font-weight-label: 700;
-  --ds-font-weight-mono: 300;
-  --ds-line-height-tight: 1.1;
-  --ds-line-height-body: 1.4;
-  --ds-line-height-relaxed: 1.6;
-  --ds-letter-spacing-label: 0.08em;
-  --ds-letter-spacing-overline: 0.08em;
-  --ds-letter-spacing-caption: 0.04em;
-
-  /* Spacing */
-  --ds-space-0: 0;
-  --ds-space-1: 0.25rem;
-  --ds-space-2: 0.5rem;
-  --ds-space-3: 1rem;
-  --ds-space-4: 1.5rem;
-  --ds-space-5: 2rem;
-  --ds-space-6: 3rem;
-  --ds-space-8: 4rem;
-
-  /* Radius */
-  --ds-radius-xs: 0.125rem;
-  --ds-radius-sm: 0.25rem;
-  --ds-radius-default: 0.5rem;
-  --ds-radius-lg: 1rem;
-  --ds-radius-xl: 1.5rem;
-  --ds-radius-pill: 62.4375rem;
-
-  /* Shadows */
-  --ds-shadow-sm: 0 4px 12px rgba(0, 255, 87, 0.08);
-  --ds-shadow-md: 0 8px 24px rgba(0, 255, 87, 0.10);
-  --ds-shadow-lg: 0 16px 48px rgba(0, 255, 87, 0.12);
-  --ds-shadow-focus: 0 0 0 0.2rem rgba(77, 255, 137, 0.35);
-  --ds-shadow-glow-accent: 0 0 24px rgba(77, 255, 137, 0.35);
-  --ds-shadow-stage-inset: inset 0 0 48px rgba(0, 0, 0, 0.65);
-
-  /* Motion */
-  --ds-transition-fast: 150ms;
-  --ds-transition-base: 250ms;
-  --ds-transition-slow: 400ms;
-  --ds-ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ds-ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ds-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-
-  /* Product layout */
-  --ps-nav-height: 3.5rem;
-  --ps-dock-height: 4.5rem;
-  --ps-sidebar-width: 18rem;
-  --ps-touch-target: 2.75rem;
-  --ps-overlay-radius: 1.5rem;
-  --ps-preset-card-border: rgba(255, 255, 255, 0.14);
-  --ps-preset-card-active-border: #4dff89;
-  --ps-slider-track: #333333;
-  --ps-slider-thumb: #00ff57;
-  --ps-stage-border: rgba(255, 255, 255, 0.14);
-  --ps-performance-chrome-opacity: 0.92;
-  --ps-shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.65);
-  --ps-shadow-sidebar: 4px 0 24px rgba(0, 0, 0, 0.4);
-  --ps-shadow-panel: 0 16px 48px rgba(0, 0, 0, 0.65);
+  --ps-shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --ps-shadow-sidebar: 4px 0 24px rgba(0, 0, 0, 0.15);
+  --ps-shadow-panel: 0 16px 48px rgba(0, 0, 0, 0.45);
 }
 
 [data-theme="light"] {
   /* Brand */
-  --ds-color-primary-disabled: #b2b2b2;
+  --ds-color-primary: #4b9b3b;
+  --ds-color-primary-hover: #6bb558;
+  --ds-color-primary-pressed: #35722a;
+  --ds-color-primary-disabled: #b0ab9c;
+  --ds-color-secondary: #a83a28;
+  --ds-color-accent: #35722a;
+
+  /* Tints and tones */
+  --ds-color-mint: #ccd6ac;
+  --ds-color-mint-strong: #b8cd9b;
+  --ds-color-sage: #7db267;
+  --ds-color-olive: #7a6b32;
+  --ds-color-khaki: #5e5328;
+  --ds-color-khaki-hover: #534a24;
+  --ds-color-on-khaki: #f0e6cc;
 
   /* Surfaces */
-  --ds-color-surface-default: #4dff89;
-  --ds-color-surface-app: #4dff89;
-  --ds-color-surface-nav: #4dff89;
-  --ds-color-surface-dock: #4dff89;
-  --ds-color-surface-input: #070f0a;
-  --ds-color-surface-card: #4dff89;
-  --ds-color-surface-raised: #4dff89;
-  --ds-color-surface-raised-hover: #4dff89;
-  --ds-color-surface-sunken: #070f0a;
-  --ds-color-surface-overlay: #070f0a;
+  --ds-color-surface-default: #f0e6cc;
+  --ds-color-surface-app: #f0e6cc;
+  --ds-color-surface-stage: #0d0d0b;
+  --ds-color-surface-nav: #f0e6cc;
+  --ds-color-surface-dock: #f0e6cc;
+  --ds-color-surface-input: #faf6ea;
+  --ds-color-surface-card: #faf6ea;
+  --ds-color-surface-raised: #faf6ea;
+  --ds-color-surface-raised-hover: #ece2c4;
+  --ds-color-surface-sunken: #e3dfd3;
+  --ds-color-surface-overlay: #f0e6cc;
 
   /* Text */
-  --ds-color-text-primary: #000000;
-  --ds-color-text-secondary: #070f0a;
-  --ds-color-text-muted: #4d4d4d;
-  --ds-color-text-link: #070f0a;
-  --ds-color-text-inverse: #4dff89;
+  --ds-color-text-primary: #17160f;
+  --ds-color-text-secondary: #3a3830;
+  --ds-color-text-muted: #6b6858;
+  --ds-color-text-accent: #35722a;
+  --ds-color-text-link: #35722a;
+  --ds-color-text-inverse: #f0e6cc;
+  --ds-color-text-on-primary: #17160f;
+  --ds-color-text-on-secondary: #f0e6cc;
+  --ds-color-text-on-accent: #f0e6cc;
 
   /* Borders */
-  --ds-color-border-default: #070f0a;
-  --ds-color-border-subtle: #070f0a;
-  --ds-color-border-strong: #4dff89;
-  --ds-color-border-focus: #070f0a;
+  --ds-color-border-default: #c4bda9;
+  --ds-color-border-subtle: #d8d1bd;
+  --ds-color-border-strong: #17160f;
+  --ds-color-border-interactive: #35722a;
+  --ds-color-border-focus: #35722a;
 
   /* Overlays */
-  --ds-color-overlay-backdrop: rgba(0, 0, 0, 0.45);
-  --ds-color-overlay-scrim-light: rgba(7, 15, 10, 0.08);
-  --ds-color-overlay-scrim: rgba(7, 15, 10, 0.08);
-  --ds-color-overlay-scrim-strong: rgba(7, 15, 10, 0.12);
-  --ds-color-overlay-glass: rgba(77, 255, 137, 0.85);
-  --ds-color-overlay-focus-outline: #070f0a;
+  --ds-color-overlay-backdrop: rgba(13, 13, 11, 0.45);
+  --ds-color-overlay-scrim-light: rgba(23, 22, 15, 0.08);
+  --ds-color-overlay-scrim: rgba(23, 22, 15, 0.08);
+  --ds-color-overlay-scrim-strong: rgba(23, 22, 15, 0.12);
+  --ds-color-overlay-glass: rgba(240, 230, 204, 0.85);
+  --ds-color-overlay-focus-outline: #17160f;
 
   /* Status */
-  --ds-color-error-border: #070f0a;
+  --ds-color-success: #4f9b85;
+  --ds-color-warning: #d4b65a;
+  --ds-color-error: #b23b2a;
+  --ds-color-info: #7b93a8;
+  --ds-color-error-surface: rgba(178, 59, 42, 0.92);
+  --ds-color-error-border: #17160f;
+  --ds-color-favorite: #d4b65a;
+
+  /* Typography */
+  --ds-font-family-sans: Helvetica, Arial, sans-serif;
+  --ds-font-family-mono: "DM Mono", ui-monospace, monospace;
+  --ds-font-size-base: 1rem;
+  --ds-font-size-display: 2.5rem;
+  --ds-font-size-h1: 3rem;
+  --ds-font-size-h2: 2rem;
+  --ds-font-size-h3: 1.5rem;
+  --ds-font-size-h4: 1.125rem;
+  --ds-font-size-body: 1rem;
+  --ds-font-size-body-sm: 0.875rem;
+  --ds-font-size-caption: 0.75rem;
+  --ds-font-size-label: 0.875rem;
+  --ds-font-size-overline: 0.625rem;
+  --ds-font-weight-body: 400;
+  --ds-font-weight-headings: 400;
+  --ds-font-weight-label: 700;
+  --ds-font-weight-mono: 300;
+  --ds-line-height-tight: 1.1;
+  --ds-line-height-body: 1.4;
+  --ds-line-height-relaxed: 1.6;
+  --ds-letter-spacing-caps: 0.14em;
+  --ds-letter-spacing-label: 0.08em;
+  --ds-letter-spacing-overline: 0.08em;
+  --ds-letter-spacing-caption: 0.04em;
+
+  /* Spacing */
+  --ds-space-0: 0;
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 1rem;
+  --ds-space-4: 1.5rem;
+  --ds-space-5: 2rem;
+  --ds-space-6: 3rem;
+  --ds-space-8: 4rem;
+
+  /* Radius */
+  --ds-radius-xs: 0;
+  --ds-radius-sm: 0;
+  --ds-radius-default: 0;
+  --ds-radius-lg: 0;
+  --ds-radius-xl: 0;
+  --ds-radius-pill: 62.4375rem;
 
   /* Shadows */
-  --ds-shadow-sm: 0 4px 12px rgba(7, 15, 10, 0.12);
-  --ds-shadow-md: 0 8px 24px rgba(7, 15, 10, 0.14);
-  --ds-shadow-lg: 0 16px 48px rgba(7, 15, 10, 0.16);
-  --ds-shadow-focus: 0 0 0 0.2rem #070f0a;
-  --ds-shadow-glow-accent: 0 0 24px rgba(7, 15, 10, 0.25);
+  --ds-shadow-sm: 0 4px 12px rgba(23, 22, 15, 0.12);
+  --ds-shadow-md: 0 8px 24px rgba(23, 22, 15, 0.14);
+  --ds-shadow-lg: 0 16px 48px rgba(23, 22, 15, 0.16);
+  --ds-shadow-focus: 0 0 0 0.2rem #35722a;
+  --ds-shadow-glow-accent: 0 0 24px rgba(23, 22, 15, 0.25);
   --ds-shadow-stage-inset: inset 0 0 48px rgba(0, 0, 0, 0.35);
 
+  /* Motion */
+  --ds-transition-fast: 150ms;
+  --ds-transition-base: 250ms;
+  --ds-transition-slow: 400ms;
+  --ds-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ds-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ds-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
   /* Product layout */
-  --ps-preset-card-border: #070f0a;
-  --ps-preset-card-active-border: #070f0a;
-  --ps-slider-track: #070f0a;
-  --ps-stage-border: #070f0a;
+  --ps-nav-height: 3.5rem;
+  --ps-dock-height: 4.5rem;
+  --ps-sidebar-width: 18rem;
+  --ps-touch-target: 2.75rem;
+  --ps-overlay-radius: 0;
+  --ps-preset-card-border: #c4bda9;
+  --ps-preset-card-active-border: #35722a;
+  --ps-slider-track: #faf6ea;
+  --ps-slider-thumb: #4b9b3b;
+  --ps-stage-border: #c4bda9;
+  --ps-performance-chrome-opacity: 0.92;
   --ps-shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.45);
   --ps-shadow-sidebar: 4px 0 24px rgba(0, 0, 0, 0.15);
   --ps-shadow-panel: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] {
+  /* Brand */
+  --ds-color-primary-disabled: #2a2a25;
+  --ds-color-secondary: #c1622e;
+  --ds-color-accent: #6bb558;
+
+  /* Tints and tones */
+  --ds-color-mint: #1b2c16;
+  --ds-color-mint-strong: #223d1b;
+  --ds-color-olive: #867f35;
+  --ds-color-khaki: #a49c5f;
+  --ds-color-khaki-hover: #afa76f;
+  --ds-color-on-khaki: #0d0d0b;
+
+  /* Surfaces */
+  --ds-color-surface-default: #0d0d0b;
+  --ds-color-surface-app: #0d0d0b;
+  --ds-color-surface-stage: #000000;
+  --ds-color-surface-nav: #0d0d0b;
+  --ds-color-surface-dock: #0d0d0b;
+  --ds-color-surface-input: #2a2a25;
+  --ds-color-surface-card: #0d0d0b;
+  --ds-color-surface-raised: #17160f;
+  --ds-color-surface-raised-hover: #201f17;
+  --ds-color-surface-sunken: #080806;
+  --ds-color-surface-overlay: #2a2a25;
+
+  /* Text */
+  --ds-color-text-primary: #f0e6cc;
+  --ds-color-text-secondary: #8c897c;
+  --ds-color-text-accent: #6bb558;
+  --ds-color-text-link: #6bb558;
+  --ds-color-text-on-primary: #0d0d0b;
+  --ds-color-text-on-secondary: #0d0d0b;
+  --ds-color-text-on-accent: #0d0d0b;
+
+  /* Borders */
+  --ds-color-border-default: rgba(240, 230, 204, 0.14);
+  --ds-color-border-subtle: rgba(240, 230, 204, 0.08);
+  --ds-color-border-strong: #f0e6cc;
+  --ds-color-border-interactive: #6bb558;
+  --ds-color-border-focus: #6bb558;
+
+  /* Overlays */
+  --ds-color-overlay-backdrop: rgba(13, 13, 11, 0.65);
+  --ds-color-overlay-scrim-light: rgba(240, 230, 204, 0.08);
+  --ds-color-overlay-scrim: rgba(240, 230, 204, 0.08);
+  --ds-color-overlay-scrim-strong: rgba(240, 230, 204, 0.12);
+  --ds-color-overlay-glass: rgba(13, 13, 11, 0.85);
+  --ds-color-overlay-focus-outline: rgba(240, 230, 204, 0.45);
+
+  /* Status */
+  --ds-color-error-border: rgba(240, 230, 204, 0.15);
+
+  /* Shadows */
+  --ds-shadow-sm: 0 4px 12px rgba(75, 155, 59, 0.08);
+  --ds-shadow-md: 0 8px 24px rgba(75, 155, 59, 0.10);
+  --ds-shadow-lg: 0 16px 48px rgba(75, 155, 59, 0.12);
+  --ds-shadow-focus: 0 0 0 0.2rem rgba(107, 181, 88, 0.35);
+  --ds-shadow-glow-accent: 0 0 24px rgba(107, 181, 88, 0.35);
+  --ds-shadow-stage-inset: inset 0 0 48px rgba(0, 0, 0, 0.65);
+
+  /* Product layout */
+  --ps-preset-card-border: rgba(240, 230, 204, 0.14);
+  --ps-preset-card-active-border: #6bb558;
+  --ps-slider-track: #2a2a25;
+  --ps-stage-border: rgba(240, 230, 204, 0.14);
+  --ps-shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.65);
+  --ps-shadow-sidebar: 4px 0 24px rgba(0, 0, 0, 0.4);
+  --ps-shadow-panel: 0 16px 48px rgba(0, 0, 0, 0.65);
 }

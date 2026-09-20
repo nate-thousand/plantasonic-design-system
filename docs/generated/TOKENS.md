@@ -4,52 +4,61 @@ Auto-generated reference from `tokens/*.tokens.json`. Do not edit manually.
 
 Regenerate: `npm run generate:token-docs`
 
-| Token path | CSS variable | Dark | Light |
+Light is the default theme (`:root`); dark applies under `[data-theme="dark"]`.
+
+| Token path | CSS variable | Light (default) | Dark |
 | --- | --- | --- | --- |
-| `color.primary.default` | `--ds-color-primary` | `#00ff57` | `#00ff57` |
-| `color.primary.hover` | `--ds-color-primary-hover` | `#4dff89` | `#4dff89` |
-| `color.primary.pressed` | `--ds-color-primary-pressed` | `#00cc46` | `#00cc46` |
-| `color.primary.disabled` | `--ds-color-primary-disabled` | `#333333` | `#b2b2b2` |
-| `color.secondary` | `--ds-color-secondary` | `#4dff89` | `#4dff89` |
-| `color.accent` | `--ds-color-accent` | `#4dff89` | `#4dff89` |
-| `color.surface.default` | `--ds-color-surface-default` | `#070f0a` | `#4dff89` |
-| `color.surface.app` | `--ds-color-surface-app` | `#070f0a` | `#4dff89` |
-| `color.surface.stage` | `--ds-color-surface-stage` | `#000000` | `#000000` |
-| `color.surface.nav` | `--ds-color-surface-nav` | `#070f0a` | `#4dff89` |
-| `color.surface.dock` | `--ds-color-surface-dock` | `#070f0a` | `#4dff89` |
-| `color.surface.input` | `--ds-color-surface-input` | `#333333` | `#070f0a` |
-| `color.surface.card` | `--ds-color-surface-card` | `#070f0a` | `#4dff89` |
-| `color.surface.raised` | `--ds-color-surface-raised` | `#1a1a1a` | `#4dff89` |
-| `color.surface.raised-hover` | `--ds-color-surface-raised-hover` | `#182b20` | `#4dff89` |
-| `color.surface.sunken` | `--ds-color-surface-sunken` | `#050a07` | `#070f0a` |
-| `color.surface.overlay` | `--ds-color-surface-overlay` | `#333333` | `#070f0a` |
-| `color.text.primary` | `--ds-color-text-primary` | `#e5e5e5` | `#000000` |
-| `color.text.secondary` | `--ds-color-text-secondary` | `#999999` | `#070f0a` |
-| `color.text.muted` | `--ds-color-text-muted` | `#808080` | `#4d4d4d` |
-| `color.text.accent` | `--ds-color-text-accent` | `#4dff89` | `#4dff89` |
-| `color.text.link` | `--ds-color-text-link` | `#4dff89` | `#070f0a` |
-| `color.text.inverse` | `--ds-color-text-inverse` | `#e5e5e5` | `#4dff89` |
-| `color.text.on-primary` | `--ds-color-text-on-primary` | `#070f0a` | `#070f0a` |
-| `color.text.on-secondary` | `--ds-color-text-on-secondary` | `#070f0a` | `#070f0a` |
-| `color.text.on-accent` | `--ds-color-text-on-accent` | `#070f0a` | `#070f0a` |
-| `color.border.default` | `--ds-color-border-default` | `rgba(255, 255, 255, 0.14)` | `#070f0a` |
-| `color.border.subtle` | `--ds-color-border-subtle` | `rgba(255, 255, 255, 0.08)` | `#070f0a` |
-| `color.border.strong` | `--ds-color-border-strong` | `#ffffff` | `#4dff89` |
-| `color.border.interactive` | `--ds-color-border-interactive` | `#4dff89` | `#4dff89` |
-| `color.border.focus` | `--ds-color-border-focus` | `#4dff89` | `#070f0a` |
-| `color.overlay.backdrop` | `--ds-color-overlay-backdrop` | `rgba(0, 0, 0, 0.65)` | `rgba(0, 0, 0, 0.45)` |
-| `color.overlay.scrim-light` | `--ds-color-overlay-scrim-light` | `rgba(255, 255, 255, 0.08)` | `rgba(7, 15, 10, 0.08)` |
-| `color.overlay.scrim` | `--ds-color-overlay-scrim` | `rgba(255, 255, 255, 0.08)` | `rgba(7, 15, 10, 0.08)` |
-| `color.overlay.scrim-strong` | `--ds-color-overlay-scrim-strong` | `rgba(255, 255, 255, 0.12)` | `rgba(7, 15, 10, 0.12)` |
-| `color.overlay.glass` | `--ds-color-overlay-glass` | `rgba(7, 15, 10, 0.85)` | `rgba(77, 255, 137, 0.85)` |
-| `color.overlay.focus-outline` | `--ds-color-overlay-focus-outline` | `rgba(255, 255, 255, 0.45)` | `#070f0a` |
-| `color.decorative.favorite` | `--ds-color-favorite` | `#f5c542` | `#f5c542` |
-| `color.status.success` | `--ds-color-success` | `#00ff57` | `#00ff57` |
-| `color.status.warning` | `--ds-color-warning` | `#f5c542` | `#f5c542` |
-| `color.status.error` | `--ds-color-error` | `#ff5c5c` | `#ff5c5c` |
-| `color.status.info` | `--ds-color-info` | `#4dff89` | `#4dff89` |
-| `color.status.error-surface` | `--ds-color-error-surface` | `rgba(180, 40, 40, 0.92)` | `rgba(180, 40, 40, 0.92)` |
-| `color.status.error-border` | `--ds-color-error-border` | `rgba(255, 255, 255, 0.15)` | `#070f0a` |
+| `color.primary.default` | `--ds-color-primary` | `#4b9b3b` | `#4b9b3b` |
+| `color.primary.hover` | `--ds-color-primary-hover` | `#6bb558` | `#6bb558` |
+| `color.primary.pressed` | `--ds-color-primary-pressed` | `#35722a` | `#35722a` |
+| `color.primary.disabled` | `--ds-color-primary-disabled` | `#b0ab9c` | `#2a2a25` |
+| `color.secondary` | `--ds-color-secondary` | `#a83a28` | `#c1622e` |
+| `color.accent` | `--ds-color-accent` | `#35722a` | `#6bb558` |
+| `color.tint.mint` | `--ds-color-mint` | `#ccd6ac` | `#1b2c16` |
+| `color.tint.mint-strong` | `--ds-color-mint-strong` | `#b8cd9b` | `#223d1b` |
+| `color.tone.sage` | `--ds-color-sage` | `#7db267` | `#7db267` |
+| `color.tone.olive` | `--ds-color-olive` | `#7a6b32` | `#867f35` |
+| `color.tone.khaki` | `--ds-color-khaki` | `#5e5328` | `#a49c5f` |
+| `color.tone.khaki-hover` | `--ds-color-khaki-hover` | `#534a24` | `#afa76f` |
+| `color.tone.on-khaki` | `--ds-color-on-khaki` | `#f0e6cc` | `#0d0d0b` |
+| `color.surface.default` | `--ds-color-surface-default` | `#f0e6cc` | `#0d0d0b` |
+| `color.surface.app` | `--ds-color-surface-app` | `#f0e6cc` | `#0d0d0b` |
+| `color.surface.stage` | `--ds-color-surface-stage` | `#0d0d0b` | `#000000` |
+| `color.surface.nav` | `--ds-color-surface-nav` | `#f0e6cc` | `#0d0d0b` |
+| `color.surface.dock` | `--ds-color-surface-dock` | `#f0e6cc` | `#0d0d0b` |
+| `color.surface.input` | `--ds-color-surface-input` | `#faf6ea` | `#2a2a25` |
+| `color.surface.card` | `--ds-color-surface-card` | `#faf6ea` | `#0d0d0b` |
+| `color.surface.raised` | `--ds-color-surface-raised` | `#faf6ea` | `#17160f` |
+| `color.surface.raised-hover` | `--ds-color-surface-raised-hover` | `#ece2c4` | `#201f17` |
+| `color.surface.sunken` | `--ds-color-surface-sunken` | `#e3dfd3` | `#080806` |
+| `color.surface.overlay` | `--ds-color-surface-overlay` | `#f0e6cc` | `#2a2a25` |
+| `color.text.primary` | `--ds-color-text-primary` | `#17160f` | `#f0e6cc` |
+| `color.text.secondary` | `--ds-color-text-secondary` | `#3a3830` | `#8c897c` |
+| `color.text.muted` | `--ds-color-text-muted` | `#6b6858` | `#6b6858` |
+| `color.text.accent` | `--ds-color-text-accent` | `#35722a` | `#6bb558` |
+| `color.text.link` | `--ds-color-text-link` | `#35722a` | `#6bb558` |
+| `color.text.inverse` | `--ds-color-text-inverse` | `#f0e6cc` | `#f0e6cc` |
+| `color.text.on-primary` | `--ds-color-text-on-primary` | `#17160f` | `#0d0d0b` |
+| `color.text.on-secondary` | `--ds-color-text-on-secondary` | `#f0e6cc` | `#0d0d0b` |
+| `color.text.on-accent` | `--ds-color-text-on-accent` | `#f0e6cc` | `#0d0d0b` |
+| `color.border.default` | `--ds-color-border-default` | `#c4bda9` | `rgba(240, 230, 204, 0.14)` |
+| `color.border.subtle` | `--ds-color-border-subtle` | `#d8d1bd` | `rgba(240, 230, 204, 0.08)` |
+| `color.border.strong` | `--ds-color-border-strong` | `#17160f` | `#f0e6cc` |
+| `color.border.interactive` | `--ds-color-border-interactive` | `#35722a` | `#6bb558` |
+| `color.border.focus` | `--ds-color-border-focus` | `#35722a` | `#6bb558` |
+| `color.overlay.backdrop` | `--ds-color-overlay-backdrop` | `rgba(13, 13, 11, 0.45)` | `rgba(13, 13, 11, 0.65)` |
+| `color.overlay.scrim-light` | `--ds-color-overlay-scrim-light` | `rgba(23, 22, 15, 0.08)` | `rgba(240, 230, 204, 0.08)` |
+| `color.overlay.scrim` | `--ds-color-overlay-scrim` | `rgba(23, 22, 15, 0.08)` | `rgba(240, 230, 204, 0.08)` |
+| `color.overlay.scrim-strong` | `--ds-color-overlay-scrim-strong` | `rgba(23, 22, 15, 0.12)` | `rgba(240, 230, 204, 0.12)` |
+| `color.overlay.glass` | `--ds-color-overlay-glass` | `rgba(240, 230, 204, 0.85)` | `rgba(13, 13, 11, 0.85)` |
+| `color.overlay.focus-outline` | `--ds-color-overlay-focus-outline` | `#17160f` | `rgba(240, 230, 204, 0.45)` |
+| `color.decorative.favorite` | `--ds-color-favorite` | `#d4b65a` | `#d4b65a` |
+| `color.status.success` | `--ds-color-success` | `#4f9b85` | `#4f9b85` |
+| `color.status.warning` | `--ds-color-warning` | `#d4b65a` | `#d4b65a` |
+| `color.status.error` | `--ds-color-error` | `#b23b2a` | `#b23b2a` |
+| `color.status.info` | `--ds-color-info` | `#7b93a8` | `#7b93a8` |
+| `color.status.error-surface` | `--ds-color-error-surface` | `rgba(178, 59, 42, 0.92)` | `rgba(178, 59, 42, 0.92)` |
+| `color.status.error-border` | `--ds-color-error-border` | `#17160f` | `rgba(240, 230, 204, 0.15)` |
 | `font.family.sans` | `--ds-font-family-sans` | `Helvetica,Arial,sans-serif` | `Helvetica,Arial,sans-serif` |
 | `font.family.mono` | `--ds-font-family-mono` | `DM Mono,ui-monospace,monospace` | `DM Mono,ui-monospace,monospace` |
 | `font.size.base` | `--ds-font-size-base` | `1rem` | `1rem` |
@@ -68,9 +77,10 @@ Regenerate: `npm run generate:token-docs`
 | `font.line-height.body` | `--ds-line-height-body` | `1.4` | `1.4` |
 | `font.line-height.relaxed` | `--ds-line-height-relaxed` | `1.6` | `1.6` |
 | `font.weight.body` | `--ds-font-weight-body` | `400` | `400` |
-| `font.weight.headings` | `--ds-font-weight-headings` | `700` | `700` |
+| `font.weight.headings` | `--ds-font-weight-headings` | `400` | `400` |
 | `font.weight.label` | `--ds-font-weight-label` | `700` | `700` |
 | `font.weight.mono` | `--ds-font-weight-mono` | `300` | `300` |
+| `font.letter-spacing.caps` | `--ds-letter-spacing-caps` | `0.14em` | `0.14em` |
 | `font.letter-spacing.label` | `--ds-letter-spacing-label` | `0.08em` | `0.08em` |
 | `font.letter-spacing.overline` | `--ds-letter-spacing-overline` | `0.08em` | `0.08em` |
 | `font.letter-spacing.caption` | `--ds-letter-spacing-caption` | `0.04em` | `0.04em` |
@@ -94,19 +104,19 @@ Regenerate: `npm run generate:token-docs`
 | `space.68` | `--ds-space-68` | `4.25rem` | `4.25rem` |
 | `space.72` | `--ds-space-72` | `4.5rem` | `4.5rem` |
 | `space.999` | `--ds-space-999` | `999px` | `999px` |
-| `radius.xs` | `--ds-radius-xs` | `0.125rem` | `0.125rem` |
-| `radius.sm` | `--ds-radius-sm` | `0.25rem` | `0.25rem` |
-| `radius.default` | `--ds-radius-default` | `0.5rem` | `0.5rem` |
-| `radius.lg` | `--ds-radius-lg` | `1rem` | `1rem` |
-| `radius.xl` | `--ds-radius-xl` | `1.5rem` | `1.5rem` |
+| `radius.xs` | `--ds-radius-xs` | `0` | `0` |
+| `radius.sm` | `--ds-radius-sm` | `0` | `0` |
+| `radius.default` | `--ds-radius-default` | `0` | `0` |
+| `radius.lg` | `--ds-radius-lg` | `0` | `0` |
+| `radius.xl` | `--ds-radius-xl` | `0` | `0` |
 | `radius.pill` | `--ds-radius-pill` | `62.4375rem` | `62.4375rem` |
 | `shadow.none` | `--ds-shadow-none` | `none` | `none` |
-| `shadow.sm` | `--ds-shadow-sm` | `0 4px 12px rgba(0, 255, 87, 0.08)` | `0 4px 12px rgba(7, 15, 10, 0.12)` |
-| `shadow.md` | `--ds-shadow-md` | `0 8px 24px rgba(0, 255, 87, 0.10)` | `0 8px 24px rgba(7, 15, 10, 0.14)` |
-| `shadow.lg` | `--ds-shadow-lg` | `0 16px 48px rgba(0, 255, 87, 0.12)` | `0 16px 48px rgba(7, 15, 10, 0.16)` |
-| `shadow.focus` | `--ds-shadow-focus` | `0 0 0 0.2rem rgba(77, 255, 137, 0.35)` | `0 0 0 0.2rem #070f0a` |
-| `shadow.glow-accent` | `--ds-shadow-glow-accent` | `0 0 24px rgba(77, 255, 137, 0.35)` | `0 0 24px rgba(7, 15, 10, 0.25)` |
-| `shadow.stage-inset` | `--ds-shadow-stage-inset` | `inset 0 0 48px rgba(0, 0, 0, 0.65)` | `inset 0 0 48px rgba(0, 0, 0, 0.35)` |
+| `shadow.sm` | `--ds-shadow-sm` | `0 4px 12px rgba(23, 22, 15, 0.12)` | `0 4px 12px rgba(75, 155, 59, 0.08)` |
+| `shadow.md` | `--ds-shadow-md` | `0 8px 24px rgba(23, 22, 15, 0.14)` | `0 8px 24px rgba(75, 155, 59, 0.10)` |
+| `shadow.lg` | `--ds-shadow-lg` | `0 16px 48px rgba(23, 22, 15, 0.16)` | `0 16px 48px rgba(75, 155, 59, 0.12)` |
+| `shadow.focus` | `--ds-shadow-focus` | `0 0 0 0.2rem #35722a` | `0 0 0 0.2rem rgba(107, 181, 88, 0.35)` |
+| `shadow.glow-accent` | `--ds-shadow-glow-accent` | `0 0 24px rgba(23, 22, 15, 0.25)` | `0 0 24px rgba(107, 181, 88, 0.35)` |
+| `shadow.stage-inset` | `--ds-shadow-stage-inset` | `inset 0 0 48px rgba(0, 0, 0, 0.35)` | `inset 0 0 48px rgba(0, 0, 0, 0.65)` |
 | `transition.fast` | `--ds-transition-fast` | `150ms` | `150ms` |
 | `transition.base` | `--ds-transition-base` | `250ms` | `250ms` |
 | `transition.slow` | `--ds-transition-slow` | `400ms` | `400ms` |
@@ -117,14 +127,14 @@ Regenerate: `npm run generate:token-docs`
 | `product.dock-height` | `--ps-dock-height` | `4.5rem` | `4.5rem` |
 | `product.sidebar-width` | `--ps-sidebar-width` | `18rem` | `18rem` |
 | `product.touch-target` | `--ps-touch-target` | `2.75rem` | `2.75rem` |
-| `product.overlay-radius` | `--ps-overlay-radius` | `1.5rem` | `1.5rem` |
-| `product.preset-card-radius` | `--ps-preset-card-radius` | `0.5rem` | `0.5rem` |
-| `product.preset-card-border` | `--ps-preset-card-border` | `rgba(255, 255, 255, 0.14)` | `#070f0a` |
-| `product.preset-card-active-border` | `--ps-preset-card-active-border` | `#4dff89` | `#070f0a` |
-| `product.slider-track` | `--ps-slider-track` | `#333333` | `#070f0a` |
-| `product.slider-thumb` | `--ps-slider-thumb` | `#00ff57` | `#00ff57` |
-| `product.stage-border` | `--ps-stage-border` | `rgba(255, 255, 255, 0.14)` | `#070f0a` |
+| `product.overlay-radius` | `--ps-overlay-radius` | `0` | `0` |
+| `product.preset-card-radius` | `--ps-preset-card-radius` | `0` | `0` |
+| `product.preset-card-border` | `--ps-preset-card-border` | `#c4bda9` | `rgba(240, 230, 204, 0.14)` |
+| `product.preset-card-active-border` | `--ps-preset-card-active-border` | `#35722a` | `#6bb558` |
+| `product.slider-track` | `--ps-slider-track` | `#faf6ea` | `#2a2a25` |
+| `product.slider-thumb` | `--ps-slider-thumb` | `#4b9b3b` | `#4b9b3b` |
+| `product.stage-border` | `--ps-stage-border` | `#c4bda9` | `rgba(240, 230, 204, 0.14)` |
 | `product.performance-chrome-opacity` | `--ps-performance-chrome-opacity` | `0.92` | `0.92` |
-| `product.shadow-overlay` | `--ps-shadow-overlay` | `0 16px 48px rgba(0, 0, 0, 0.65)` | `0 16px 48px rgba(0, 0, 0, 0.45)` |
-| `product.shadow-sidebar` | `--ps-shadow-sidebar` | `4px 0 24px rgba(0, 0, 0, 0.4)` | `4px 0 24px rgba(0, 0, 0, 0.15)` |
-| `product.shadow-panel` | `--ps-shadow-panel` | `0 16px 48px rgba(0, 0, 0, 0.65)` | `0 16px 48px rgba(0, 0, 0, 0.45)` |
+| `product.shadow-overlay` | `--ps-shadow-overlay` | `0 16px 48px rgba(0, 0, 0, 0.45)` | `0 16px 48px rgba(0, 0, 0, 0.65)` |
+| `product.shadow-sidebar` | `--ps-shadow-sidebar` | `4px 0 24px rgba(0, 0, 0, 0.15)` | `4px 0 24px rgba(0, 0, 0, 0.4)` |
+| `product.shadow-panel` | `--ps-shadow-panel` | `0 16px 48px rgba(0, 0, 0, 0.45)` | `0 16px 48px rgba(0, 0, 0, 0.65)` |

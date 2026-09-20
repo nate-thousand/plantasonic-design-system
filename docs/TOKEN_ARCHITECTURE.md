@@ -78,14 +78,14 @@ The `product` group holds layout dimensions specific to the Plantasonic instrume
 
 ## Theme Switching
 
-Load `css/variables.css`. Default theme is dark (`:root`).
+Load `css/variables.css`. Default theme is light (`:root`).
 
 ```html
-<html data-theme="dark">   <!-- default -->
-<html data-theme="light">  <!-- light variant -->
+<html data-theme="light">  <!-- default -->
+<html data-theme="dark">   <!-- dark variant -->
 ```
 
-Light overrides live in the `[data-theme="light"]` block in `variables.css`.
+`[data-theme="light"]` repeats the light values (so a light island can sit inside a dark region); `[data-theme="dark"]` carries only the values that differ.
 
 ---
 

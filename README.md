@@ -18,7 +18,7 @@ This repository is the single source of truth for visual identity — product ap
 
 Plantasonic is a generative audiovisual instrument. This design system is the visual operating system for the Plantasonic ecosystem — not another UI kit. It provides:
 
-- **W3C Design Tokens JSON** — foundation primitives and dark/light theme semantics
+- **W3C Design Tokens JSON** — foundation primitives and light (default) / dark theme semantics
 - **CSS custom properties** — runtime theming via `--ds-*` and `--ps-*` variables
 - **Bootstrap 5.0.2 theme** — SCSS variable overrides for component styling
 - **Application Shell** — public API at `plantasonic-design-system/shell` for app chrome, navigation, commands, and theme
@@ -318,6 +318,15 @@ npm run demo:dev    # from repository root
 
 See [`demo/README.md`](./demo/README.md).
 
+### Demo site
+
+A three-page reference **website** (home, gallery, detail) that consumes the design system the way a product would — `css/variables.css`, the Bootstrap theme layers, `scss/plantasonic-components.scss` (transport) and `scss/editorial.scss` (top bar, menu, tiles, bands, product page, footer). The site has **no CSS of its own**: every class is a design-system class, so what you see there is what any product gets. Each item's "image" is a generated SVG pattern (`site/src/patterns.ts`):
+
+```bash
+cd site && npm install
+npm run site:dev    # from repository root, then open http://localhost:5174
+```
+
 ### What the showcase includes
 
 **Milestone 4 — Application Shell Framework (complete):**
@@ -343,7 +352,8 @@ See [`demo/README.md`](./demo/README.md).
 
 - 12 Bootstrap category pages with full interaction state coverage
 - Bootstrap Overview with coverage checklist
-- Theme switching (dark/light) without reload via css-theme-bridge
+- Editorial group: type & tones, top bar & menu, tiles / bands / hero, product page, footer (`scss/editorial.scss`)
+- Theme switching (light/dark) without reload via css-theme-bridge
 
 **Foundations + tooling:**
 
@@ -359,10 +369,9 @@ Before implementing UI in any Plantasonic application:
 
 1. Find or create the matching section in the showcase
 2. Match token usage and layout patterns exactly
-3. Switch themes and verify both dark and light
-4. Use token inspector to confirm CSS variables
-5. Compare your implementation side-by-side with the showcase
-6. Do not ship UI that diverges without explicit design review
+3. Switch themes and verify both light and dark
+4. Compare your implementation side-by-side with the showcase
+5. Do not ship UI that diverges without explicit design review
 
 The showcase imports **only** from this repository (`css/variables.css`, `scss/bootstrap-theme.scss`, `tokens/*.json`). No Plantasonic app code is imported.
 
@@ -393,8 +402,8 @@ Three-layer model:
 ```text
 foundation.tokens.json     Primitives — palette, spacing, typography, motion
         ↓
-theme.dark.tokens.json     Semantic roles — dark instrument theme (default)
-theme.light.tokens.json    Semantic roles — light variant
+theme.light.tokens.json    Semantic roles — light editorial theme (default)
+theme.dark.tokens.json     Semantic roles — dark variant
         ↓
 css/variables.css            Runtime CSS custom properties
 scss/bootstrap-theme.scss    Bootstrap SCSS variable overrides
@@ -458,8 +467,8 @@ Also link `css/variables.css` for runtime theming. `css-theme-bridge.scss` re-ex
 ### Theme switching
 
 ```html
-<html data-theme="dark">   <!-- default -->
-<html data-theme="light">
+<html data-theme="light">  <!-- default -->
+<html data-theme="dark">
 ```
 
 ### AI-assisted development

@@ -5,96 +5,110 @@
     "green": {
       "500": {
         "$type": "color",
-        "$value": "#00ff57"
+        "$value": "#4b9b3b"
       },
       "700": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "#6bb558"
       },
       "900": {
         "$type": "color",
-        "$value": "#070f0a"
+        "$value": "#35722a"
+      }
+    },
+    "rust": {
+      "500": {
+        "$type": "color",
+        "$value": "#c1622e"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#d47d4c"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#a83a28"
       }
     },
     "neutral": {
       "100": {
         "$type": "color",
-        "$value": "#e5e5e5"
+        "$value": "#e3dfd3"
       },
       "200": {
         "$type": "color",
-        "$value": "#cccccc"
+        "$value": "#cdc8b9"
       },
       "300": {
         "$type": "color",
-        "$value": "#b2b2b2"
+        "$value": "#b0ab9c"
       },
       "400": {
         "$type": "color",
-        "$value": "#999999"
+        "$value": "#8c897c"
       },
       "500": {
         "$type": "color",
-        "$value": "#808080"
+        "$value": "#6b6858"
       },
       "600": {
         "$type": "color",
-        "$value": "#666666"
+        "$value": "#524f42"
       },
       "700": {
         "$type": "color",
-        "$value": "#4d4d4d"
+        "$value": "#3a3830"
       },
       "800": {
         "$type": "color",
-        "$value": "#333333"
+        "$value": "#2a2a25"
       },
       "900": {
         "$type": "color",
-        "$value": "#1a1a1a"
+        "$value": "#17160f"
       },
       "white": {
         "$type": "color",
-        "$value": "#ffffff"
+        "$value": "#f0e6cc"
       },
       "black": {
         "$type": "color",
-        "$value": "#000000"
+        "$value": "#0d0d0b"
       }
     },
     "status": {
       "success": {
         "$type": "color",
-        "$value": "#00ff57"
+        "$value": "#4f9b85"
       },
       "warning": {
         "$type": "color",
-        "$value": "#f5c542"
+        "$value": "#d4b65a"
       },
       "error": {
         "$type": "color",
-        "$value": "#ff5c5c"
+        "$value": "#b23b2a"
       },
       "info": {
         "$type": "color",
-        "$value": "#4dff89"
+        "$value": "#7b93a8"
       }
     },
     "decorative": {
       "favorite": {
         "$type": "color",
-        "$value": "#f5c542"
+        "$value": "#d4b65a"
       }
     }
   },
   "gradient": {
     "light": {
       "$type": "color",
-      "$value": "linear-gradient(136deg, #00ff57 0%, #ffffff 100%)"
+      "$value": "linear-gradient(136deg, #4b9b3b 0%, #f0e6cc 100%)"
     },
     "dark": {
       "$type": "color",
-      "$value": "linear-gradient(136deg, #00ff57 0%, #070f0a 100%)"
+      "$value": "linear-gradient(136deg, #4b9b3b 0%, #0d0d0b 100%)"
     }
   },
   "font": {
@@ -187,7 +201,7 @@
       },
       "headings": {
         "$type": "fontWeight",
-        "$value": 700
+        "$value": 400
       },
       "label": {
         "$type": "fontWeight",
@@ -199,6 +213,11 @@
       }
     },
     "letter-spacing": {
+      "caps": {
+        "$type": "dimension",
+        "$value": "0.14em",
+        "$description": "Wide tracking for uppercase editorial labels: eyebrows, buttons, tile names, band text."
+      },
       "label": {
         "$type": "dimension",
         "$value": "0.08em"
@@ -296,25 +315,26 @@
     }
   },
   "radius": {
+    "$description": "Square edges throughout; only circles (pill) are rounded. The scale is kept so consumers can restore softness per theme without renaming.",
     "xs": {
       "$type": "dimension",
-      "$value": "0.125rem"
+      "$value": "0"
     },
     "sm": {
       "$type": "dimension",
-      "$value": "0.25rem"
+      "$value": "0"
     },
     "default": {
       "$type": "dimension",
-      "$value": "0.5rem"
+      "$value": "0"
     },
     "lg": {
       "$type": "dimension",
-      "$value": "1rem"
+      "$value": "0"
     },
     "xl": {
       "$type": "dimension",
-      "$value": "1.5rem"
+      "$value": "0"
     },
     "pill": {
       "$type": "dimension",

@@ -5,7 +5,7 @@ export const shellConfig: ApplicationShellConfig = {
   id: '__APP_NAME_KEBAB__',
   title: '__APP_NAME__',
   persistState: true,
-  theme: 'dark',
+  theme: 'light',
   workspace: 'single',
   navigation: {
     title: '__APP_NAME__',

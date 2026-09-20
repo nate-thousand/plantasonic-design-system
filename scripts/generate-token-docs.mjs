@@ -17,14 +17,16 @@ const lines = [
   '',
   'Regenerate: `npm run generate:token-docs`',
   '',
-  '| Token path | CSS variable | Dark | Light |',
+  'Light is the default theme (`:root`); dark applies under `[data-theme="dark"]`.',
+  '',
+  '| Token path | CSS variable | Light (default) | Dark |',
   '| --- | --- | --- | --- |',
 ];
 
 for (const [path, cssVar] of Object.entries(CSS_VAR_NAME)) {
   const d = dark.resolved.get(path) ?? '—';
   const l = light.resolved.get(path) ?? '—';
-  lines.push(`| \`${path}\` | \`${cssVar}\` | \`${d}\` | \`${l}\` |`);
+  lines.push(`| \`${path}\` | \`${cssVar}\` | \`${l}\` | \`${d}\` |`);
 }
 
 writeFileSync(OUT, lines.join('\n') + '\n', 'utf8');

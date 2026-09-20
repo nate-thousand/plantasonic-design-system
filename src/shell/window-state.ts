@@ -10,7 +10,7 @@ export const DEFAULT_WINDOW_STATE: ShellWindowState = {
   sidebarCollapsed: false,
   inspectorWidth: 280,
   dockVisible: true,
-  theme: 'dark',
+  theme: 'light',
   workspaceMode: 'single',
   panelStates: {},
 };

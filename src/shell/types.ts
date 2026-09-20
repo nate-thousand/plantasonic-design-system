@@ -210,7 +210,7 @@ export const DEFAULT_REGIONS: ShellRegionsConfig = {
 export const EXAMPLE_SHELL: ApplicationShellConfig = {
   id: 'plantasonic-studio',
   title: 'Plantasonic Studio',
-  theme: 'dark',
+  theme: 'light',
   persistState: true,
   regions: DEFAULT_REGIONS,
   workspace: 'split',

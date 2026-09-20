@@ -7,7 +7,12 @@
  *   3. @import 'plantasonic-design-system/scss/bootstrap-components';
  *   4. @import 'plantasonic-design-system/scss/bootstrap-utilities';
  *
- * Token source: tokens/*.tokens.json → _bootstrap-compile.generated.scss
+ * Token source: tokens/*.tokens.json → _bootstrap-compile.generated.scss (light theme literals;
+ * anything that must flip at runtime is re-bound to var() in bootstrap-components.scss).
+ *
+ * Visual language: light, editorial retail. Square edges (radius tokens are 0; circles use pill),
+ * hairline borders, no drop shadows on chrome, uppercase tracked labels, khaki primary CTA,
+ * borderless cards that float on the page.
  */
 
 @use 'sass:color';
@@ -37,6 +42,8 @@ $font-size-lg: $ds-font-size-h4;
 $line-height-base: $ds-line-height-relaxed;
 $headings-font-weight: $ds-headings-font-weight;
 $headings-color: $ds-color-text-primary;
+$headings-line-height: 1.15;
+$font-weight-bold: $ds-font-weight-label;
 $h1-font-size: $ds-font-size-h1;
 $h2-font-size: $ds-font-size-h2;
 $h3-font-size: $ds-font-size-h3;
@@ -52,7 +59,24 @@ $border-radius-pill: 50rem;
 $box-shadow: $ds-shadow-md;
 $box-shadow-sm: $ds-shadow-sm;
 $box-shadow-lg: $ds-shadow-lg;
-$box-shadow-inset: $ds-shadow-stage-inset;
+// Bootstrap's generic inset shadow feeds $input-box-shadow, $form-select-box-shadow and
+// $progress-box-shadow. With $enable-shadows on, mapping it to the stage vignette put a
+// 48px inset on every form control. Controls are flat with hairline borders; the stage
+// reads --ds-shadow-stage-inset directly.
+$box-shadow-inset: none;
+
+// Inline code, keyboard keys, rules and highlights: Bootstrap's pink / grey defaults
+// replaced with ink, mono and the tones.
+$code-color: $ds-color-text-secondary;
+$code-font-size: 0.8125em;
+$pre-color: $ds-color-text-primary;
+$kbd-color: $ds-color-text-inverse;
+$kbd-bg: $ds-color-surface-stage;
+$kbd-font-size: 0.75em;
+$hr-color: $ds-color-border-subtle;
+$hr-opacity: 1;
+$mark-bg: $ds-color-mint;
+$mark-padding: 0.1em 0.25em;
 
 $link-color: $ds-color-text-link;
 $link-hover-color: color.adjust($ds-color-text-link, $lightness: 8%);
@@ -64,30 +88,43 @@ $focus-ring-width: 0.2rem;
 $focus-ring-opacity: 1;
 
 // ── Buttons ─────────────────────────────────────────────────────────────────
+// Uppercase, tracked, regular weight. Primary is the khaki CTA fill; secondary is a
+// hairline outline. Green is reserved for state (active, focus, progress), not for buttons.
 
-$btn-font-weight: $ds-font-weight-label;
+// Base is the everyday control; .btn-lg is the site's full-width CTA scale.
+$btn-font-weight: $ds-font-weight-body;
+$btn-font-size: 0.8125rem;
+$btn-font-size-sm: 0.6875rem;
+$btn-font-size-lg: $ds-font-size-body-sm;
+$btn-padding-y: 0.7rem;
+$btn-padding-x: 1.5rem;
+$btn-padding-y-sm: 0.45rem;
+$btn-padding-x-sm: 1rem;
+$btn-padding-y-lg: 1rem;
+$btn-padding-x-lg: 2.25rem;
+$btn-line-height: 1.2;
 $btn-border-radius: $ds-radius-default;
 $btn-border-radius-sm: $ds-radius-sm;
 $btn-border-radius-lg: $ds-radius-lg;
 $btn-box-shadow: none;
-$btn-focus-box-shadow: $ds-shadow-focus;
+$btn-focus-box-shadow: none;
 $btn-active-box-shadow: none;
-$btn-primary-color: $ds-color-text-on-primary;
-$btn-primary-bg: $ds-color-primary;
-$btn-primary-border-color: $ds-color-primary;
-$btn-primary-hover-bg: $ds-color-primary-hover;
-$btn-primary-hover-border-color: $ds-color-primary-hover;
-$btn-primary-active-bg: $ds-color-primary-pressed;
-$btn-primary-active-border-color: $ds-color-primary-pressed;
+$btn-primary-color: $ds-color-on-khaki;
+$btn-primary-bg: $ds-color-khaki;
+$btn-primary-border-color: $ds-color-khaki;
+$btn-primary-hover-bg: $ds-color-khaki-hover;
+$btn-primary-hover-border-color: $ds-color-khaki-hover;
+$btn-primary-active-bg: $ds-color-khaki-hover;
+$btn-primary-active-border-color: $ds-color-khaki-hover;
 $btn-primary-disabled-bg: $ds-color-primary-disabled;
 $btn-primary-disabled-border-color: $ds-color-primary-disabled;
-$btn-secondary-color: $ds-color-text-on-secondary;
-$btn-secondary-bg: $ds-color-surface-card;
+$btn-secondary-color: $ds-color-text-primary;
+$btn-secondary-bg: transparent;
 $btn-secondary-border-color: $ds-color-border-default;
-$btn-secondary-hover-bg: $ds-color-surface-raised-hover;
-$btn-secondary-hover-border-color: $ds-color-border-default;
-$btn-secondary-active-bg: $ds-color-surface-overlay;
-$btn-secondary-active-border-color: $ds-color-border-default;
+$btn-secondary-hover-bg: transparent;
+$btn-secondary-hover-border-color: $ds-color-text-primary;
+$btn-secondary-active-bg: $ds-color-mint;
+$btn-secondary-active-border-color: $ds-color-text-primary;
 $btn-success-color: $ds-color-text-on-primary;
 $btn-success-bg: $ds-color-success;
 $btn-success-border-color: $ds-color-success;
@@ -99,22 +136,26 @@ $btn-info-border-color: $ds-color-info;
 $btn-warning-color: $ds-color-text-on-primary;
 $btn-warning-bg: $ds-color-warning;
 $btn-warning-border-color: $ds-color-warning;
-$btn-danger-color: $ds-color-text-primary;
+$btn-danger-color: $ds-color-text-inverse;
 $btn-danger-bg: $ds-color-error;
 $btn-danger-border-color: $ds-color-error;
 $btn-danger-hover-bg: color.adjust($ds-color-error, $lightness: -5%);
 $btn-danger-hover-border-color: color.adjust($ds-color-error, $lightness: -5%);
 $btn-outline-secondary-color: $ds-color-text-secondary;
-$btn-outline-secondary-border-color: $ds-color-border-strong;
-$btn-outline-secondary-hover-bg: $ds-color-surface-overlay;
+$btn-outline-secondary-border-color: $ds-color-border-default;
+$btn-outline-secondary-hover-bg: transparent;
 $btn-outline-secondary-hover-color: $ds-color-text-primary;
-$btn-outline-secondary-active-bg: $ds-color-surface-raised;
+$btn-outline-secondary-hover-border-color: $ds-color-text-primary;
+$btn-outline-secondary-active-bg: $ds-color-mint;
 $btn-outline-secondary-active-color: $ds-color-text-primary;
+$btn-outline-secondary-active-border-color: $ds-color-text-primary;
 $btn-link-color: $ds-color-text-secondary;
-$btn-link-hover-color: $ds-color-text-accent;
+$btn-link-hover-color: $ds-color-khaki;
 $btn-disabled-opacity: 0.45;
 
 // ── Forms ───────────────────────────────────────────────────────────────────
+// Flat fields with a hairline; focus is a border change plus the global :focus-visible
+// outline, not a glow.
 
 $input-bg: $ds-color-surface-input;
 $input-disabled-bg: $ds-color-surface-sunken;
@@ -122,10 +163,14 @@ $input-disabled-border-color: $ds-color-border-subtle;
 $input-color: $ds-color-text-primary;
 $input-border-color: $ds-color-border-default;
 $input-border-radius: $ds-radius-default;
+$input-padding-y: 0.75rem;
+$input-padding-x: 1rem;
 $input-focus-bg: $ds-color-surface-input;
-$input-focus-border-color: $ds-color-border-focus;
-$input-focus-box-shadow: $ds-shadow-focus;
+$input-focus-border-color: $ds-color-text-primary;
+$input-focus-box-shadow: none;
+$input-focus-width: 0;
 $input-placeholder-color: $ds-color-text-muted;
+$form-select-indicator-color: $ds-color-text-secondary;
 $input-group-addon-color: $ds-color-text-secondary;
 $input-group-addon-bg: $ds-color-surface-sunken;
 $input-group-addon-border-color: $ds-color-border-default;
@@ -151,8 +196,8 @@ $form-select-disabled-bg: $ds-color-surface-sunken;
 $form-select-disabled-border-color: $ds-color-border-subtle;
 $form-select-border-color: $ds-color-border-default;
 $form-select-color: $ds-color-text-primary;
-$form-select-focus-border-color: $ds-color-border-focus;
-$form-select-focus-box-shadow: $ds-shadow-focus;
+$form-select-focus-border-color: $ds-color-text-primary;
+$form-select-focus-box-shadow: none;
 $form-range-track-bg: $ps-slider-track;
 $form-range-track-height: $ds-space-12;
 $form-range-thumb-bg: $ps-slider-thumb;
@@ -164,13 +209,21 @@ $form-valid-border-color: $ds-color-success;
 $form-invalid-border-color: $ds-color-error;
 
 // ── Cards ───────────────────────────────────────────────────────────────────
+// Cards are tiles: a slightly lifted surface with no border, floating on the page.
 
-$card-bg: $ds-color-surface-card;
-$card-border-color: $ds-color-border-default;
+$card-bg: $ds-color-surface-raised;
+$card-border-width: 0;
+$card-border-color: transparent;
 $card-border-radius: $ds-radius-lg;
+$card-spacer-y: 1.25rem;
+$card-spacer-x: 1.25rem;
 $card-cap-bg: transparent;
-$card-cap-color: $ds-color-text-muted;
-$card-color: $ds-color-text-primary;
+$card-cap-padding-y: 1rem;
+$card-cap-padding-x: 1.25rem;
+// Runtime vars, not compile literals: the compile file holds light-theme values only,
+// and these two are emitted verbatim as `color:` (no Sass color math), so they must flip with the theme.
+$card-cap-color: var(--ds-color-text-muted);
+$card-color: var(--ds-color-text-primary);
 
 // ── Navigation ──────────────────────────────────────────────────────────────
 
@@ -193,8 +246,8 @@ $nav-tabs-link-hover-border-color: $ds-color-border-subtle;
 $nav-tabs-link-active-color: $ds-color-text-primary;
 $nav-tabs-link-active-bg: $ds-color-surface-overlay;
 $nav-tabs-link-active-border-color: $ds-color-border-subtle;
-$nav-pills-link-active-color: $ds-color-text-on-primary;
-$nav-pills-link-active-bg: $ds-color-primary;
+$nav-pills-link-active-color: $ds-color-text-primary;
+$nav-pills-link-active-bg: $ds-color-mint-strong;
 
 $breadcrumb-divider-color: $ds-color-text-muted;
 $breadcrumb-active-color: $ds-color-text-primary;
@@ -236,10 +289,15 @@ $modal-backdrop-opacity: 1;
 $modal-header-border-color: $ds-color-border-subtle;
 $modal-footer-border-color: $ds-color-border-subtle;
 
-$offcanvas-bg-color: $ds-color-surface-raised;
-$offcanvas-border-color: $ds-color-border-subtle;
+// The menu is a mint sheet with no border or shadow (site menu).
+$offcanvas-bg-color: $ds-color-mint;
+$offcanvas-border-color: transparent;
+$offcanvas-border-width: 0;
 $offcanvas-color: $ds-color-text-primary;
-$offcanvas-box-shadow: $ps-shadow-sidebar;
+$offcanvas-box-shadow: none;
+$offcanvas-horizontal-width: 480px;
+$offcanvas-padding-y: 1.5rem;
+$offcanvas-padding-x: 2.5rem;
 
 $tooltip-bg: $ds-color-surface-overlay;
 $tooltip-color: $ds-color-text-primary;
@@ -257,8 +315,8 @@ $popover-box-shadow: $ds-shadow-lg;
 
 $progress-bg: $ds-color-surface-sunken;
 $progress-bar-bg: $ds-color-primary;
-$progress-border-radius: $border-radius-pill;
-$progress-height: 0.5rem;
+$progress-border-radius: 0;
+$progress-height: 0.25rem;
 
 $alert-border-radius: $ds-radius-default;
 $alert-bg-scale: -80%;
@@ -278,7 +336,9 @@ $btn-close-opacity: 0.75;
 $btn-close-hover-opacity: 1;
 
 $badge-font-size: $ds-font-size-caption;
-$badge-font-weight: $ds-font-weight-label;
+$badge-font-weight: $ds-font-weight-body;
+$badge-padding-y: 0.4em;
+$badge-padding-x: 0.9em;
 $badge-border-radius: $ds-radius-sm;
 $badge-color: $ds-color-text-on-primary;
 
@@ -289,6 +349,8 @@ $spinner-border-width: 0.15em;
 // ── Tables & lists ──────────────────────────────────────────────────────────
 
 $table-bg: transparent;
+$table-cell-padding-y: 0.75rem;
+$table-cell-padding-x: 0.75rem;
 $table-color: $ds-color-text-primary;
 $table-border-color: $ds-color-border-subtle;
 $table-striped-bg: $ds-color-overlay-scrim-light;
@@ -307,17 +369,24 @@ $list-group-disabled-color: $ds-color-text-muted;
 $list-group-action-color: $ds-color-text-secondary;
 $list-group-action-hover-color: $ds-color-text-primary;
 
+// Accordion: uppercase khaki labels between thin rules, +/− indicator, no fill.
 $accordion-color: $ds-color-text-primary;
-$accordion-bg: $ds-color-surface-card;
-$accordion-border-color: $ds-color-border-subtle;
-$accordion-button-color: $ds-color-text-primary;
-$accordion-button-bg: $ds-color-surface-raised;
-$accordion-button-active-bg: $ds-color-surface-overlay;
-$accordion-button-active-color: $ds-color-text-primary;
+$accordion-bg: transparent;
+$accordion-border-color: $ds-color-text-secondary;
+$accordion-padding-y: 1.1rem;
+$accordion-padding-x: 0;
+$accordion-body-padding-y: 0;
+$accordion-body-padding-x: 0;
+$accordion-button-color: $ds-color-khaki;
+$accordion-button-bg: transparent;
+$accordion-button-active-bg: transparent;
+$accordion-button-active-color: $ds-color-khaki;
 $accordion-button-focus-border-color: $ds-color-border-focus;
-$accordion-button-focus-box-shadow: $ds-shadow-focus;
+$accordion-button-focus-box-shadow: none;
 
-$enable-shadows: true;
+// Chrome is flat. Floating overlays (dropdown, popover, toast) keep --ds-shadow-lg via
+// bootstrap-components.scss because they genuinely sit above the page.
+$enable-shadows: false;
 $enable-rounded: true;
 $enable-gradients: false;
 $enable-transitions: true;
