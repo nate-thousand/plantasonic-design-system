@@ -113,16 +113,38 @@ export type DsCssVar =
   | '--ds-shadow-focus'
   | '--ds-shadow-glow-accent'
   | '--ds-shadow-stage-inset'
+  | '--ds-transition-instant'
   | '--ds-transition-fast'
   | '--ds-transition-base'
   | '--ds-transition-slow'
+  | '--ds-transition-slower'
   | '--ds-ease-out'
   | '--ds-ease-in'
   | '--ds-ease-in-out'
+  | '--ds-ease-standard'
+  | '--ds-ease-emphasized'
+  | '--ds-ease-spring'
+  | '--ds-motion-duration-micro'
+  | '--ds-motion-duration-fast'
+  | '--ds-motion-duration-base'
+  | '--ds-motion-duration-slow'
+  | '--ds-motion-duration-slower'
+  | '--ds-motion-easing-standard'
+  | '--ds-motion-easing-emphasized'
+  | '--ds-motion-easing-entrance'
+  | '--ds-motion-easing-exit'
+  | '--ds-motion-easing-spring'
+  | '--ds-blur-sm'
+  | '--ds-blur-md'
+  | '--ds-blur-lg'
   | '--ps-nav-height'
   | '--ps-dock-height'
   | '--ps-sidebar-width'
   | '--ps-touch-target'
+  | '--ps-touch-target-large'
+  | '--ps-instrument-gutter'
+  | '--ps-floating-panel-min'
+  | '--ps-hud-opacity'
   | '--ps-overlay-radius'
   | '--ps-preset-card-radius'
   | '--ps-preset-card-border'
@@ -133,7 +155,52 @@ export type DsCssVar =
   | '--ps-performance-chrome-opacity'
   | '--ps-shadow-overlay'
   | '--ps-shadow-sidebar'
-  | '--ps-shadow-panel';
+  | '--ps-shadow-panel'
+  | '--ps-creative-stage-background'
+  | '--ps-creative-stage-border'
+  | '--ps-creative-stage-shadow'
+  | '--ps-creative-stage-padding'
+  | '--ps-creative-hud-text'
+  | '--ps-creative-hud-opacity'
+  | '--ps-creative-transport-background'
+  | '--ps-creative-transport-border'
+  | '--ps-creative-transport-shadow'
+  | '--ps-creative-visualizer-background'
+  | '--ps-creative-visualizer-border'
+  | '--ps-creative-visualizer-shadow'
+  | '--ps-creative-ascii-foreground'
+  | '--ps-creative-ascii-background'
+  | '--ps-creative-ascii-glow'
+  | '--ps-creative-waveform-line'
+  | '--ps-creative-waveform-fill'
+  | '--ps-creative-waveform-background'
+  | '--ps-creative-midi-active'
+  | '--ps-creative-midi-idle'
+  | '--ps-creative-midi-learn'
+  | '--ps-creative-performance-chrome-opacity'
+  | '--ps-creative-performance-background'
+  | '--ps-creative-instrument-gutter'
+  | '--ps-creative-instrument-background'
+  | '--ps-creative-preset-browser-background'
+  | '--ps-creative-preset-browser-border'
+  | '--ps-creative-preset-browser-active-border'
+  | '--ps-creative-preset-browser-radius'
+  | '--ps-creative-inspector-background'
+  | '--ps-creative-inspector-border'
+  | '--ps-creative-inspector-shadow'
+  | '--ps-creative-overlay-backdrop'
+  | '--ps-creative-overlay-shadow'
+  | '--ps-creative-overlay-radius'
+  | '--ps-creative-glass-background'
+  | '--ps-creative-glass-blur'
+  | '--ps-creative-glow-shadow'
+  | '--ps-creative-glow-accent'
+  | '--ps-creative-focus-ring-color'
+  | '--ps-creative-focus-ring-width'
+  | '--ps-creative-focus-ring-shadow'
+  | '--ps-creative-selection-background'
+  | '--ps-creative-selection-border'
+  | '--ps-creative-selection-text';
 
 export const dsCssVars = {
   'color.primary.default': '--ds-color-primary',
@@ -245,16 +312,38 @@ export const dsCssVars = {
   'shadow.focus': '--ds-shadow-focus',
   'shadow.glow-accent': '--ds-shadow-glow-accent',
   'shadow.stage-inset': '--ds-shadow-stage-inset',
+  'transition.instant': '--ds-transition-instant',
   'transition.fast': '--ds-transition-fast',
   'transition.base': '--ds-transition-base',
   'transition.slow': '--ds-transition-slow',
+  'transition.slower': '--ds-transition-slower',
   'ease.out': '--ds-ease-out',
   'ease.in': '--ds-ease-in',
   'ease.in-out': '--ds-ease-in-out',
+  'ease.standard': '--ds-ease-standard',
+  'ease.emphasized': '--ds-ease-emphasized',
+  'ease.spring': '--ds-ease-spring',
+  'motion.duration.micro': '--ds-motion-duration-micro',
+  'motion.duration.fast': '--ds-motion-duration-fast',
+  'motion.duration.base': '--ds-motion-duration-base',
+  'motion.duration.slow': '--ds-motion-duration-slow',
+  'motion.duration.slower': '--ds-motion-duration-slower',
+  'motion.easing.standard': '--ds-motion-easing-standard',
+  'motion.easing.emphasized': '--ds-motion-easing-emphasized',
+  'motion.easing.entrance': '--ds-motion-easing-entrance',
+  'motion.easing.exit': '--ds-motion-easing-exit',
+  'motion.easing.spring': '--ds-motion-easing-spring',
+  'blur.sm': '--ds-blur-sm',
+  'blur.md': '--ds-blur-md',
+  'blur.lg': '--ds-blur-lg',
   'product.nav-height': '--ps-nav-height',
   'product.dock-height': '--ps-dock-height',
   'product.sidebar-width': '--ps-sidebar-width',
   'product.touch-target': '--ps-touch-target',
+  'product.touch-target-large': '--ps-touch-target-large',
+  'product.instrument-gutter': '--ps-instrument-gutter',
+  'product.floating-panel-min': '--ps-floating-panel-min',
+  'product.hud-opacity': '--ps-hud-opacity',
   'product.overlay-radius': '--ps-overlay-radius',
   'product.preset-card-radius': '--ps-preset-card-radius',
   'product.preset-card-border': '--ps-preset-card-border',
@@ -266,6 +355,51 @@ export const dsCssVars = {
   'product.shadow-overlay': '--ps-shadow-overlay',
   'product.shadow-sidebar': '--ps-shadow-sidebar',
   'product.shadow-panel': '--ps-shadow-panel',
+  'creative.stage.background': '--ps-creative-stage-background',
+  'creative.stage.border': '--ps-creative-stage-border',
+  'creative.stage.shadow': '--ps-creative-stage-shadow',
+  'creative.stage.padding': '--ps-creative-stage-padding',
+  'creative.hud.text': '--ps-creative-hud-text',
+  'creative.hud.opacity': '--ps-creative-hud-opacity',
+  'creative.transport.background': '--ps-creative-transport-background',
+  'creative.transport.border': '--ps-creative-transport-border',
+  'creative.transport.shadow': '--ps-creative-transport-shadow',
+  'creative.visualizer.background': '--ps-creative-visualizer-background',
+  'creative.visualizer.border': '--ps-creative-visualizer-border',
+  'creative.visualizer.shadow': '--ps-creative-visualizer-shadow',
+  'creative.ascii.foreground': '--ps-creative-ascii-foreground',
+  'creative.ascii.background': '--ps-creative-ascii-background',
+  'creative.ascii.glow': '--ps-creative-ascii-glow',
+  'creative.waveform.line': '--ps-creative-waveform-line',
+  'creative.waveform.fill': '--ps-creative-waveform-fill',
+  'creative.waveform.background': '--ps-creative-waveform-background',
+  'creative.midi.active': '--ps-creative-midi-active',
+  'creative.midi.idle': '--ps-creative-midi-idle',
+  'creative.midi.learn': '--ps-creative-midi-learn',
+  'creative.performance.chrome-opacity': '--ps-creative-performance-chrome-opacity',
+  'creative.performance.background': '--ps-creative-performance-background',
+  'creative.instrument.gutter': '--ps-creative-instrument-gutter',
+  'creative.instrument.background': '--ps-creative-instrument-background',
+  'creative.preset-browser.background': '--ps-creative-preset-browser-background',
+  'creative.preset-browser.border': '--ps-creative-preset-browser-border',
+  'creative.preset-browser.active-border': '--ps-creative-preset-browser-active-border',
+  'creative.preset-browser.radius': '--ps-creative-preset-browser-radius',
+  'creative.inspector.background': '--ps-creative-inspector-background',
+  'creative.inspector.border': '--ps-creative-inspector-border',
+  'creative.inspector.shadow': '--ps-creative-inspector-shadow',
+  'creative.overlay.backdrop': '--ps-creative-overlay-backdrop',
+  'creative.overlay.shadow': '--ps-creative-overlay-shadow',
+  'creative.overlay.radius': '--ps-creative-overlay-radius',
+  'creative.glass.background': '--ps-creative-glass-background',
+  'creative.glass.blur': '--ps-creative-glass-blur',
+  'creative.glow.shadow': '--ps-creative-glow-shadow',
+  'creative.glow.accent': '--ps-creative-glow-accent',
+  'creative.focus-ring.color': '--ps-creative-focus-ring-color',
+  'creative.focus-ring.width': '--ps-creative-focus-ring-width',
+  'creative.focus-ring.shadow': '--ps-creative-focus-ring-shadow',
+  'creative.selection.background': '--ps-creative-selection-background',
+  'creative.selection.border': '--ps-creative-selection-border',
+  'creative.selection.text': '--ps-creative-selection-text',
 } as const;
 
 export type DsTokenPath = keyof typeof dsCssVars;

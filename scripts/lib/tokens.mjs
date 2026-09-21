@@ -123,16 +123,38 @@ export const CSS_VAR_NAME = {
   'shadow.focus': '--ds-shadow-focus',
   'shadow.glow-accent': '--ds-shadow-glow-accent',
   'shadow.stage-inset': '--ds-shadow-stage-inset',
+  'transition.instant': '--ds-transition-instant',
   'transition.fast': '--ds-transition-fast',
   'transition.base': '--ds-transition-base',
   'transition.slow': '--ds-transition-slow',
+  'transition.slower': '--ds-transition-slower',
   'ease.out': '--ds-ease-out',
   'ease.in': '--ds-ease-in',
   'ease.in-out': '--ds-ease-in-out',
+  'ease.standard': '--ds-ease-standard',
+  'ease.emphasized': '--ds-ease-emphasized',
+  'ease.spring': '--ds-ease-spring',
+  'motion.duration.micro': '--ds-motion-duration-micro',
+  'motion.duration.fast': '--ds-motion-duration-fast',
+  'motion.duration.base': '--ds-motion-duration-base',
+  'motion.duration.slow': '--ds-motion-duration-slow',
+  'motion.duration.slower': '--ds-motion-duration-slower',
+  'motion.easing.standard': '--ds-motion-easing-standard',
+  'motion.easing.emphasized': '--ds-motion-easing-emphasized',
+  'motion.easing.entrance': '--ds-motion-easing-entrance',
+  'motion.easing.exit': '--ds-motion-easing-exit',
+  'motion.easing.spring': '--ds-motion-easing-spring',
+  'blur.sm': '--ds-blur-sm',
+  'blur.md': '--ds-blur-md',
+  'blur.lg': '--ds-blur-lg',
   'product.nav-height': '--ps-nav-height',
   'product.dock-height': '--ps-dock-height',
   'product.sidebar-width': '--ps-sidebar-width',
   'product.touch-target': '--ps-touch-target',
+  'product.touch-target-large': '--ps-touch-target-large',
+  'product.instrument-gutter': '--ps-instrument-gutter',
+  'product.floating-panel-min': '--ps-floating-panel-min',
+  'product.hud-opacity': '--ps-hud-opacity',
   'product.overlay-radius': '--ps-overlay-radius',
   'product.preset-card-radius': '--ps-preset-card-radius',
   'product.preset-card-border': '--ps-preset-card-border',
@@ -144,6 +166,52 @@ export const CSS_VAR_NAME = {
   'product.shadow-overlay': '--ps-shadow-overlay',
   'product.shadow-sidebar': '--ps-shadow-sidebar',
   'product.shadow-panel': '--ps-shadow-panel',
+  // Creative workspace layer (scss/creative-workspace.scss, scss/instrument.scss).
+  'creative.stage.background': '--ps-creative-stage-background',
+  'creative.stage.border': '--ps-creative-stage-border',
+  'creative.stage.shadow': '--ps-creative-stage-shadow',
+  'creative.stage.padding': '--ps-creative-stage-padding',
+  'creative.hud.text': '--ps-creative-hud-text',
+  'creative.hud.opacity': '--ps-creative-hud-opacity',
+  'creative.transport.background': '--ps-creative-transport-background',
+  'creative.transport.border': '--ps-creative-transport-border',
+  'creative.transport.shadow': '--ps-creative-transport-shadow',
+  'creative.visualizer.background': '--ps-creative-visualizer-background',
+  'creative.visualizer.border': '--ps-creative-visualizer-border',
+  'creative.visualizer.shadow': '--ps-creative-visualizer-shadow',
+  'creative.ascii.foreground': '--ps-creative-ascii-foreground',
+  'creative.ascii.background': '--ps-creative-ascii-background',
+  'creative.ascii.glow': '--ps-creative-ascii-glow',
+  'creative.waveform.line': '--ps-creative-waveform-line',
+  'creative.waveform.fill': '--ps-creative-waveform-fill',
+  'creative.waveform.background': '--ps-creative-waveform-background',
+  'creative.midi.active': '--ps-creative-midi-active',
+  'creative.midi.idle': '--ps-creative-midi-idle',
+  'creative.midi.learn': '--ps-creative-midi-learn',
+  'creative.performance.chrome-opacity': '--ps-creative-performance-chrome-opacity',
+  'creative.performance.background': '--ps-creative-performance-background',
+  'creative.instrument.gutter': '--ps-creative-instrument-gutter',
+  'creative.instrument.background': '--ps-creative-instrument-background',
+  'creative.preset-browser.background': '--ps-creative-preset-browser-background',
+  'creative.preset-browser.border': '--ps-creative-preset-browser-border',
+  'creative.preset-browser.active-border': '--ps-creative-preset-browser-active-border',
+  'creative.preset-browser.radius': '--ps-creative-preset-browser-radius',
+  'creative.inspector.background': '--ps-creative-inspector-background',
+  'creative.inspector.border': '--ps-creative-inspector-border',
+  'creative.inspector.shadow': '--ps-creative-inspector-shadow',
+  'creative.overlay.backdrop': '--ps-creative-overlay-backdrop',
+  'creative.overlay.shadow': '--ps-creative-overlay-shadow',
+  'creative.overlay.radius': '--ps-creative-overlay-radius',
+  'creative.glass.background': '--ps-creative-glass-background',
+  'creative.glass.blur': '--ps-creative-glass-blur',
+  'creative.glow.shadow': '--ps-creative-glow-shadow',
+  'creative.glow.accent': '--ps-creative-glow-accent',
+  'creative.focus-ring.color': '--ps-creative-focus-ring-color',
+  'creative.focus-ring.width': '--ps-creative-focus-ring-width',
+  'creative.focus-ring.shadow': '--ps-creative-focus-ring-shadow',
+  'creative.selection.background': '--ps-creative-selection-background',
+  'creative.selection.border': '--ps-creative-selection-border',
+  'creative.selection.text': '--ps-creative-selection-text',
 };
 
 const CSS_SECTIONS = [
@@ -264,7 +332,11 @@ const CSS_SECTIONS = [
   },
   {
     label: 'Spacing',
-    paths: ['space.0', 'space.1', 'space.2', 'space.3', 'space.4', 'space.5', 'space.6', 'space.8'],
+    paths: [
+      'space.0', 'space.1', 'space.2', 'space.3', 'space.4', 'space.5', 'space.6', 'space.8',
+      'space.12', 'space.20', 'space.28', 'space.36', 'space.40', 'space.44', 'space.52',
+      'space.56', 'space.60', 'space.68', 'space.72', 'space.999',
+    ],
   },
   {
     label: 'Radius',
@@ -290,7 +362,20 @@ const CSS_SECTIONS = [
   },
   {
     label: 'Motion',
-    paths: ['transition.fast', 'transition.base', 'transition.slow', 'ease.out', 'ease.in', 'ease.in-out'],
+    paths: [
+      'transition.instant', 'transition.fast', 'transition.base', 'transition.slow', 'transition.slower',
+      'ease.out', 'ease.in', 'ease.in-out', 'ease.standard', 'ease.emphasized', 'ease.spring',
+      'motion.duration.micro', 'motion.duration.fast', 'motion.duration.base', 'motion.duration.slow', 'motion.duration.slower',
+      'motion.easing.standard', 'motion.easing.emphasized', 'motion.easing.entrance', 'motion.easing.exit', 'motion.easing.spring',
+    ],
+  },
+  {
+    label: 'Blur',
+    paths: ['blur.sm', 'blur.md', 'blur.lg'],
+  },
+  {
+    label: 'Creative workspace',
+    paths: Object.keys(CSS_VAR_NAME).filter((p) => p.startsWith('creative.')),
   },
   {
     label: 'Product layout',
@@ -299,7 +384,12 @@ const CSS_SECTIONS = [
       'product.dock-height',
       'product.sidebar-width',
       'product.touch-target',
+      'product.touch-target-large',
+      'product.instrument-gutter',
+      'product.floating-panel-min',
+      'product.hud-opacity',
       'product.overlay-radius',
+      'product.preset-card-radius',
       'product.preset-card-border',
       'product.preset-card-active-border',
       'product.slider-track',
@@ -462,10 +552,18 @@ export function validateTokens() {
   };
 }
 
+/** Every CSS_VAR_NAME path must be emitted: sections group them, and any path a section forgot
+ *  lands in a trailing "Other" block instead of silently disappearing from variables.css. */
+export function cssSectionsWithRemainder() {
+  const covered = new Set(CSS_SECTIONS.flatMap((s) => s.paths));
+  const remainder = Object.keys(CSS_VAR_NAME).filter((p) => !covered.has(p));
+  return remainder.length ? [...CSS_SECTIONS, { label: 'Other', paths: remainder }] : CSS_SECTIONS;
+}
+
 function buildCssBlock(resolved, types, pathsFilter = null, indent = '  ') {
   const lines = [];
 
-  for (const section of CSS_SECTIONS) {
+  for (const section of cssSectionsWithRemainder()) {
     const sectionLines = [];
     for (const path of section.paths) {
       if (pathsFilter && !pathsFilter.includes(path)) continue;

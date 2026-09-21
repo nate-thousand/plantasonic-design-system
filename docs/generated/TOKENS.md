@@ -117,16 +117,38 @@ Light is the default theme (`:root`); dark applies under `[data-theme="dark"]`.
 | `shadow.focus` | `--ds-shadow-focus` | `0 0 0 0.2rem #35722a` | `0 0 0 0.2rem rgba(107, 181, 88, 0.35)` |
 | `shadow.glow-accent` | `--ds-shadow-glow-accent` | `0 0 24px rgba(23, 22, 15, 0.25)` | `0 0 24px rgba(107, 181, 88, 0.35)` |
 | `shadow.stage-inset` | `--ds-shadow-stage-inset` | `inset 0 0 48px rgba(0, 0, 0, 0.35)` | `inset 0 0 48px rgba(0, 0, 0, 0.65)` |
+| `transition.instant` | `--ds-transition-instant` | `80ms` | `80ms` |
 | `transition.fast` | `--ds-transition-fast` | `150ms` | `150ms` |
 | `transition.base` | `--ds-transition-base` | `250ms` | `250ms` |
 | `transition.slow` | `--ds-transition-slow` | `400ms` | `400ms` |
+| `transition.slower` | `--ds-transition-slower` | `600ms` | `600ms` |
 | `ease.out` | `--ds-ease-out` | `0,0,0.2,1` | `0,0,0.2,1` |
 | `ease.in` | `--ds-ease-in` | `0.4,0,1,1` | `0.4,0,1,1` |
 | `ease.in-out` | `--ds-ease-in-out` | `0.4,0,0.2,1` | `0.4,0,0.2,1` |
+| `ease.standard` | `--ds-ease-standard` | `0.2,0,0,1` | `0.2,0,0,1` |
+| `ease.emphasized` | `--ds-ease-emphasized` | `0.05,0.7,0.1,1` | `0.05,0.7,0.1,1` |
+| `ease.spring` | `--ds-ease-spring` | `0.34,1.56,0.64,1` | `0.34,1.56,0.64,1` |
+| `motion.duration.micro` | `--ds-motion-duration-micro` | `80ms` | `80ms` |
+| `motion.duration.fast` | `--ds-motion-duration-fast` | `150ms` | `150ms` |
+| `motion.duration.base` | `--ds-motion-duration-base` | `250ms` | `250ms` |
+| `motion.duration.slow` | `--ds-motion-duration-slow` | `400ms` | `400ms` |
+| `motion.duration.slower` | `--ds-motion-duration-slower` | `600ms` | `600ms` |
+| `motion.easing.standard` | `--ds-motion-easing-standard` | `0.2,0,0,1` | `0.2,0,0,1` |
+| `motion.easing.emphasized` | `--ds-motion-easing-emphasized` | `0.05,0.7,0.1,1` | `0.05,0.7,0.1,1` |
+| `motion.easing.entrance` | `--ds-motion-easing-entrance` | `0,0,0.2,1` | `0,0,0.2,1` |
+| `motion.easing.exit` | `--ds-motion-easing-exit` | `0.4,0,1,1` | `0.4,0,1,1` |
+| `motion.easing.spring` | `--ds-motion-easing-spring` | `0.34,1.56,0.64,1` | `0.34,1.56,0.64,1` |
+| `blur.sm` | `--ds-blur-sm` | `4px` | `4px` |
+| `blur.md` | `--ds-blur-md` | `12px` | `12px` |
+| `blur.lg` | `--ds-blur-lg` | `24px` | `24px` |
 | `product.nav-height` | `--ps-nav-height` | `3.5rem` | `3.5rem` |
 | `product.dock-height` | `--ps-dock-height` | `4.5rem` | `4.5rem` |
 | `product.sidebar-width` | `--ps-sidebar-width` | `18rem` | `18rem` |
 | `product.touch-target` | `--ps-touch-target` | `2.75rem` | `2.75rem` |
+| `product.touch-target-large` | `--ps-touch-target-large` | `3.25rem` | `3.25rem` |
+| `product.instrument-gutter` | `--ps-instrument-gutter` | `1rem` | `1rem` |
+| `product.floating-panel-min` | `--ps-floating-panel-min` | `12rem` | `12rem` |
+| `product.hud-opacity` | `--ps-hud-opacity` | `0.86` | `0.86` |
 | `product.overlay-radius` | `--ps-overlay-radius` | `0` | `0` |
 | `product.preset-card-radius` | `--ps-preset-card-radius` | `0` | `0` |
 | `product.preset-card-border` | `--ps-preset-card-border` | `#c4bda9` | `rgba(240, 230, 204, 0.14)` |
@@ -138,3 +160,48 @@ Light is the default theme (`:root`); dark applies under `[data-theme="dark"]`.
 | `product.shadow-overlay` | `--ps-shadow-overlay` | `0 16px 48px rgba(0, 0, 0, 0.45)` | `0 16px 48px rgba(0, 0, 0, 0.65)` |
 | `product.shadow-sidebar` | `--ps-shadow-sidebar` | `4px 0 24px rgba(0, 0, 0, 0.15)` | `4px 0 24px rgba(0, 0, 0, 0.4)` |
 | `product.shadow-panel` | `--ps-shadow-panel` | `0 16px 48px rgba(0, 0, 0, 0.45)` | `0 16px 48px rgba(0, 0, 0, 0.65)` |
+| `creative.stage.background` | `--ps-creative-stage-background` | `#0d0d0b` | `#000000` |
+| `creative.stage.border` | `--ps-creative-stage-border` | `#c4bda9` | `rgba(240, 230, 204, 0.14)` |
+| `creative.stage.shadow` | `--ps-creative-stage-shadow` | `inset 0 0 48px rgba(0, 0, 0, 0.35)` | `inset 0 0 48px rgba(0, 0, 0, 0.65)` |
+| `creative.stage.padding` | `--ps-creative-stage-padding` | `1.5rem` | `1.5rem` |
+| `creative.hud.text` | `--ps-creative-hud-text` | `#3a3830` | `#8c897c` |
+| `creative.hud.opacity` | `--ps-creative-hud-opacity` | `0.86` | `0.86` |
+| `creative.transport.background` | `--ps-creative-transport-background` | `#f0e6cc` | `#0d0d0b` |
+| `creative.transport.border` | `--ps-creative-transport-border` | `#d8d1bd` | `rgba(240, 230, 204, 0.08)` |
+| `creative.transport.shadow` | `--ps-creative-transport-shadow` | `0 16px 48px rgba(0, 0, 0, 0.45)` | `0 16px 48px rgba(0, 0, 0, 0.65)` |
+| `creative.visualizer.background` | `--ps-creative-visualizer-background` | `#0d0d0b` | `#000000` |
+| `creative.visualizer.border` | `--ps-creative-visualizer-border` | `#c4bda9` | `rgba(240, 230, 204, 0.14)` |
+| `creative.visualizer.shadow` | `--ps-creative-visualizer-shadow` | `inset 0 0 48px rgba(0, 0, 0, 0.35)` | `inset 0 0 48px rgba(0, 0, 0, 0.65)` |
+| `creative.ascii.foreground` | `--ps-creative-ascii-foreground` | `#4b9b3b` | `#4b9b3b` |
+| `creative.ascii.background` | `--ps-creative-ascii-background` | `#0d0d0b` | `#000000` |
+| `creative.ascii.glow` | `--ps-creative-ascii-glow` | `0 0 24px rgba(23, 22, 15, 0.25)` | `0 0 24px rgba(107, 181, 88, 0.35)` |
+| `creative.waveform.line` | `--ps-creative-waveform-line` | `#4b9b3b` | `#4b9b3b` |
+| `creative.waveform.fill` | `--ps-creative-waveform-fill` | `rgba(75, 155, 59, 0.28)` | `rgba(75, 155, 59, 0.24)` |
+| `creative.waveform.background` | `--ps-creative-waveform-background` | `#0d0d0b` | `#000000` |
+| `creative.midi.active` | `--ps-creative-midi-active` | `#4b9b3b` | `#4b9b3b` |
+| `creative.midi.idle` | `--ps-creative-midi-idle` | `#d8d1bd` | `rgba(240, 230, 204, 0.08)` |
+| `creative.midi.learn` | `--ps-creative-midi-learn` | `#d4b65a` | `#d4b65a` |
+| `creative.performance.chrome-opacity` | `--ps-creative-performance-chrome-opacity` | `0.92` | `0.92` |
+| `creative.performance.background` | `--ps-creative-performance-background` | `#f0e6cc` | `#0d0d0b` |
+| `creative.instrument.gutter` | `--ps-creative-instrument-gutter` | `1rem` | `1rem` |
+| `creative.instrument.background` | `--ps-creative-instrument-background` | `#f0e6cc` | `#0d0d0b` |
+| `creative.preset-browser.background` | `--ps-creative-preset-browser-background` | `#faf6ea` | `#0d0d0b` |
+| `creative.preset-browser.border` | `--ps-creative-preset-browser-border` | `#c4bda9` | `rgba(240, 230, 204, 0.14)` |
+| `creative.preset-browser.active-border` | `--ps-creative-preset-browser-active-border` | `#35722a` | `#6bb558` |
+| `creative.preset-browser.radius` | `--ps-creative-preset-browser-radius` | `0` | `0` |
+| `creative.inspector.background` | `--ps-creative-inspector-background` | `#faf6ea` | `#0d0d0b` |
+| `creative.inspector.border` | `--ps-creative-inspector-border` | `#d8d1bd` | `rgba(240, 230, 204, 0.08)` |
+| `creative.inspector.shadow` | `--ps-creative-inspector-shadow` | `0 16px 48px rgba(0, 0, 0, 0.45)` | `0 16px 48px rgba(0, 0, 0, 0.65)` |
+| `creative.overlay.backdrop` | `--ps-creative-overlay-backdrop` | `rgba(13, 13, 11, 0.45)` | `rgba(13, 13, 11, 0.65)` |
+| `creative.overlay.shadow` | `--ps-creative-overlay-shadow` | `0 16px 48px rgba(0, 0, 0, 0.45)` | `0 16px 48px rgba(0, 0, 0, 0.65)` |
+| `creative.overlay.radius` | `--ps-creative-overlay-radius` | `0` | `0` |
+| `creative.glass.background` | `--ps-creative-glass-background` | `rgba(240, 230, 204, 0.85)` | `rgba(13, 13, 11, 0.85)` |
+| `creative.glass.blur` | `--ps-creative-glass-blur` | `12px` | `12px` |
+| `creative.glow.shadow` | `--ps-creative-glow-shadow` | `0 0 24px rgba(23, 22, 15, 0.25)` | `0 0 24px rgba(107, 181, 88, 0.35)` |
+| `creative.glow.accent` | `--ps-creative-glow-accent` | `0 0 24px rgba(23, 22, 15, 0.25)` | `0 0 24px rgba(107, 181, 88, 0.35)` |
+| `creative.focus-ring.color` | `--ps-creative-focus-ring-color` | `#35722a` | `#6bb558` |
+| `creative.focus-ring.width` | `--ps-creative-focus-ring-width` | `0.2rem` | `0.2rem` |
+| `creative.focus-ring.shadow` | `--ps-creative-focus-ring-shadow` | `0 0 0 0.2rem #35722a` | `0 0 0 0.2rem rgba(107, 181, 88, 0.35)` |
+| `creative.selection.background` | `--ps-creative-selection-background` | `rgba(75, 155, 59, 0.18)` | `rgba(75, 155, 59, 0.16)` |
+| `creative.selection.border` | `--ps-creative-selection-border` | `#35722a` | `#6bb558` |
+| `creative.selection.text` | `--ps-creative-selection-text` | `#35722a` | `#6bb558` |

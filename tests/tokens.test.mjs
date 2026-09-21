@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { buildVariablesCss, validateTokens, loadResolvedThemes, CSS_VAR_NAME } from '../scripts/lib/tokens.mjs';
 
@@ -40,6 +42,26 @@ describe('token validation', () => {
       assert.ok(light.resolved.has(path), `missing ${path}`);
       assert.ok(CSS_VAR_NAME[path], `no CSS var for ${path}`);
     }
+  });
+
+  it('emits every mapped CSS variable in variables.css', () => {
+    const css = buildVariablesCss();
+    const root = css.match(/:root \{([^}]*)\}/s)?.[1] ?? '';
+    for (const cssVar of Object.values(CSS_VAR_NAME)) {
+      assert.ok(root.includes(`${cssVar}:`), `${cssVar} missing from :root`);
+    }
+  });
+
+  it('covers every custom property the SCSS layers consume', () => {
+    // Anything var(--ds-*) / var(--ps-*) referenced in scss/ must be emitted by variables.css or
+    // defined inside the SCSS itself (per-instance --ds-l-* layout knobs are set by consumers).
+    const dir = new URL('../scss/', import.meta.url).pathname;
+    const scss = readdirSync(dir).filter((f) => f.endsWith('.scss')).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
+    const used = new Set([...scss.matchAll(/var\((--(?:ds|ps)-[a-z0-9-]+)/g)].map((m) => m[1]));
+    const definedInScss = new Set([...scss.matchAll(/(--(?:ds|ps)-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+    const emitted = new Set(Object.values(CSS_VAR_NAME));
+    const missing = [...used].filter((v) => !emitted.has(v) && !definedInScss.has(v) && !v.startsWith('--ds-l-'));
+    assert.deepEqual(missing, [], `undefined custom properties: ${missing.join(', ')}`);
   });
 
   it('radius scale is square except pill', () => {
