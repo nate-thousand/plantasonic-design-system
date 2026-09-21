@@ -73,7 +73,15 @@
     backdrop-filter: blur(var(--ps-creative-glass-blur));
   }
 
+  // A surface is a zero-size anchor at one of the nine positions; the panel must sit
+  // in flow so the surface shrink-wraps it and the centring transforms measure the
+  // panel, not an empty box. instrument.scss makes free-floating panels absolute for
+  // drag/snap; inside a surface that would spill the panel out of the anchor's corner.
   > .ps-floating-panel {
+    position: relative;
+    inset: auto;
+    inline-size: 100%;
+    min-inline-size: 0;
     padding: var(--ds-space-2);
     max-block-size: min(70vh, 32rem);
     overflow: auto;
@@ -112,14 +120,14 @@
     border-color: var(--ps-creative-transport-border);
     box-shadow: var(--ps-creative-transport-shadow);
   }
+  &--inspector { max-inline-size: min(20rem, calc(100% - 2 * var(--ps-creative-instrument-gutter))); }
   &--inspector > .ps-floating-panel {
-    max-inline-size: min(20rem, calc(100% - 2 * var(--ps-creative-instrument-gutter)));
     background: var(--ps-creative-inspector-background);
     border-color: var(--ps-creative-inspector-border);
     box-shadow: var(--ps-creative-inspector-shadow);
   }
+  &--browser { max-inline-size: min(18rem, calc(100% - 2 * var(--ps-creative-instrument-gutter))); }
   &--browser > .ps-floating-panel {
-    max-inline-size: min(18rem, calc(100% - 2 * var(--ps-creative-instrument-gutter)));
     background: var(--ps-creative-preset-browser-background);
     border-color: var(--ps-creative-preset-browser-border);
     border-radius: var(--ps-creative-preset-browser-radius);
