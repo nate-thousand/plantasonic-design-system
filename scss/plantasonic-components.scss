@@ -527,10 +527,12 @@
     min-width: 1.25rem;
     @include ps-interactive;
 
+    // Sharps are hardware black whatever the theme; the sunken surface was too pale on cream.
     &--black {
       flex: 0 0 0.75rem;
-      height: 55%;
-      background: var(--ds-color-surface-sunken);
+      height: 58%;
+      background: var(--ds-color-surface-stage);
+      border-color: var(--ds-color-surface-stage);
       margin: 0 -0.35rem;
       z-index: 1;
     }

@@ -87,13 +87,14 @@ Success is defined in [docs/VISION_AND_SCOPE.md](./docs/VISION_AND_SCOPE.md#succ
 
 ---
 
-## Phase 4c — Showcase Milestone 3: Plantasonic Components
+## Phase 4c — Showcase Milestone 3: Plantasonic Components ✅
 
-**Status:** In progress
+**Status:** Complete (2026-09-25) — the *Instrument* group in the showcase
 
 - Native `.ps-*` instrument components (controls, transport, MIDI, musical, presets, layout, feedback, visual)
 - `scss/plantasonic-components.scss` — token-driven component stylesheet
-- Showcase sections per category
+- Showcase pages: Overview (the composed Plantasonic 2.0 phone layout), Controls, Transport & metering, Keys & musical, MIDI, Presets, Layout, Feedback, Stage & overlays
+- First consumer: [Plantasonic 2.0](https://github.com/nate-thousand/plantasonic-2.0)
 
 ---
 
@@ -154,9 +155,9 @@ Success is defined in [docs/VISION_AND_SCOPE.md](./docs/VISION_AND_SCOPE.md#succ
 
 ---
 
-## Phase 8 — Light Theme Validation
+## Phase 8 — Light Theme Validation ✅
 
-**Status:** Planned
+**Status:** Complete (1.3.0) — light is the default theme; WCAG contrast tests run on both themes
 
 - WCAG contrast audit for light theme
 - Visual regression snapshots via showcase

@@ -7,7 +7,7 @@ export function renderPsControls(): string {
     'Controls',
     'Tactile instrument controls — knobs, sliders, toggles, and parameter inputs.',
     [
-      knob(), linearSlider(), verticalSlider(), toggle(), segmented(),
+      knob(), linearSlider(), verticalSlider(), faderCluster(), toggle(), segmented(),
       buttonGroup(), stepper(), numericInput(), paramChip(), valueDisplay(),
     ].join(''),
   );
@@ -52,6 +52,18 @@ function verticalSlider(): string {
     tokens: ['--ps-slider-track', '--ps-slider-thumb'],
     a11y: ['Min touch target height', 'Visible focus on container'],
   }, `<div class="ps-slider ps-slider--vertical" style="--ps-slider-value:72"><div class="ps-slider__track"><div class="ps-slider__fill"></div><div class="ps-slider__thumb"></div></div></div>`);
+}
+
+function faderCluster(): string {
+  const fader = (label: string, v: number): string => `<div class="d-flex flex-column align-items-center gap-2" style="height:8rem"><div class="ps-slider ps-slider--vertical" style="--ps-slider-value:${v};flex:1;height:auto;width:var(--ps-touch-target)" role="slider" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" tabindex="0"><div class="ps-slider__track"><div class="ps-slider__fill"></div><div class="ps-slider__thumb"></div></div></div><span class="ps-eyebrow ps-eyebrow--inline" style="font-size:var(--ds-font-size-overline);letter-spacing:var(--ds-letter-spacing-label)">${label}</span></div>`;
+  return psComponent({
+    name: 'Fader Cluster',
+    purpose: 'Several continuous controls that read as one instrument: the five ecology sliders.',
+    description: 'Vertical sliders in an equal-column grid, label underneath, the whole cluster a fixed height so the stage above keeps its room.',
+    usage: 'A grid of ps-slider--vertical; the label is ps-eyebrow--inline at overline size. Hide the labels for an unlabelled player test.',
+    tokens: ['--ps-slider-track', '--ps-slider-thumb', '--ps-touch-target'],
+    a11y: ['role="slider" with aria-valuenow on each', 'arrow keys change the value in apps'],
+  }, `<div class="d-grid" style="grid-template-columns:repeat(5,1fr);gap:.5rem;max-width:22rem">${fader('growth', 50)}${fader('bloom', 48)}${fader('roots', 50)}${fader('mold', 45)}${fader('bacteria', 50)}</div>`);
 }
 
 function toggle(): string {

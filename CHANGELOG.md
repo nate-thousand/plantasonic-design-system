@@ -5,6 +5,16 @@ All notable changes to the Plantasonic Design System will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Instrument components documented.** New *Instrument* group in the showcase (Overview, Controls, Transport & metering, Keys & musical, MIDI, Presets, Layout, Feedback, Stage & overlays): 55 `.ps-*` components with markup, tokens and accessibility notes, replacing the "Milestone 3 not started" stub. The overview composes the Plantasonic 2.0 phone layout (species filters, TP-7 bar with readout, five faders, wheel and seventeen keys) from the documented parts. Transport pages now show the black-key transport, its bar variant and readout.
+
+### Changed
+
+- **`.ps-piano__key--black` is hardware black** (`surface.stage`) in both themes; the sunken surface was too pale to read as a sharp on the light theme.
+
 ## [1.3.1] — 2026-09-25
 
 ### Fixed

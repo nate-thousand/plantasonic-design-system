@@ -32,7 +32,7 @@ function buildIndex(): SearchResult[] {
   }
 
   for (const name of PLANTASONIC_M3_COMPONENTS) {
-    items.push({ id: `ps-${name}`, label: name, type: 'component', href: '#overview' });
+    items.push({ id: `ps-${name}`, label: name, type: 'component', href: '#ps-overview' });
   }
 
   for (const name of NAV_FRAMEWORK_PRIMITIVES) {

@@ -22,6 +22,15 @@ import {
   renderTypography,
 } from './foundations';
 import { renderOverview, renderTokens } from './overview';
+import { renderPsOverview } from './plantasonic';
+import { renderPsControls } from './plantasonic/controls';
+import { renderPsTransport } from './plantasonic/instrument';
+import { renderPsMidi } from './plantasonic/midi';
+import { renderPsMusical } from './plantasonic/musical';
+import { renderPsPresets } from './plantasonic/presets';
+import { renderPsLayout } from './plantasonic/layout';
+import { renderPsFeedback } from './plantasonic/feedback';
+import { renderPsVisual } from './plantasonic/visual';
 import {
   renderEdFooter,
   renderEdOverview,
@@ -97,6 +106,15 @@ export const SECTIONS: Record<string, SectionRenderer> = {
   'ed-tiles': renderEdTiles,
   'ed-product': renderEdProduct,
   'ed-footer': renderEdFooter,
+  'ps-overview': renderPsOverview,
+  'ps-controls': renderPsControls,
+  'ps-transport': renderPsTransport,
+  'ps-musical': renderPsMusical,
+  'ps-midi': renderPsMidi,
+  'ps-presets': renderPsPresets,
+  'ps-layout': renderPsLayout,
+  'ps-feedback': renderPsFeedback,
+  'ps-visual': renderPsVisual,
   'nav-overview': renderNavOverview,
   'nav-app-shell': renderNavAppShell,
   'nav-sidebar': renderNavSidebar,

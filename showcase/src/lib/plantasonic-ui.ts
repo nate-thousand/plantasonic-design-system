@@ -16,25 +16,25 @@ export type PsComponentMeta = {
 };
 
 export const PS_M3_DOC: DocMeta = {
-  purpose: 'Canonical Plantasonic component library — instrument UI building blocks for every application.',
-  usage: 'Import markup patterns and ps-* classes from this showcase. Consume tokens and Bootstrap theme only.',
+  purpose: 'The instrument layer: the tactile parts a played or generative instrument is built from, on top of the editorial page language.',
+  usage: 'Import scss/plantasonic-components.scss after bootstrap-components. Copy the markup; wire behaviour (drag, keys, MIDI) in the app. Plantasonic 2.0 is the reference consumer.',
   bestPractices: [
-    'Use data-ds-tokens on components for inspector debugging',
-    'Support keyboard and touch via native roles and min touch targets',
-    'Respect data-ds-reduced-motion for animations',
+    'Every control is a min 44px touch target (--ps-touch-target); phones first',
+    'Values live in CSS custom properties (--ps-slider-value, --ps-knob-value) so the app owns state',
+    'Green marks state (active, playing, focus); khaki is the call to action; hardware black for keys',
   ],
   dos: [
     'Reuse ps-* components from the design system',
-    'Compose with Bootstrap layout utilities',
-    'Wire application logic in apps — not in these reference implementations',
+    'Compose with Bootstrap grid and the editorial layer',
+    'Keep audio, MIDI and rendering logic in the app, not here',
   ],
   donts: [
-    'Import from Plantasonic application repos',
-    'Hardcode colors, spacing, or radius',
-    'Implement audio, MIDI, or rendering engine logic here',
+    'Import from the Plantasonic app or the engines',
+    'Hardcode colors, spacing or radius',
+    'Round anything that is not a circle',
   ],
   implementationNotes: [
-    'Styles: scss/plantasonic-components.scss',
+    'Styles: scss/plantasonic-components.scss (+ scss/instrument.scss for the shell regions)',
     'All components use CSS custom properties for theme switching',
   ],
 };

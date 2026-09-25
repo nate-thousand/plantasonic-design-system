@@ -20,6 +20,7 @@ export const NAV_GROUPS = [
   'Foundations',
   'Bootstrap',
   'Editorial',
+  'Instrument',
   'Navigation',
   'Application Shell',
   'Reference',
@@ -32,6 +33,18 @@ export const EDITORIAL_CATEGORIES = [
   { id: 'ed-tiles', label: 'Tiles, bands & hero', complete: true },
   { id: 'ed-product', label: 'Product page', complete: true },
   { id: 'ed-footer', label: 'Footer', complete: true },
+] as const;
+
+export const INSTRUMENT_CATEGORIES = [
+  { id: 'ps-overview', label: 'Overview', complete: true },
+  { id: 'ps-controls', label: 'Controls', complete: true },
+  { id: 'ps-transport', label: 'Transport & metering', complete: true },
+  { id: 'ps-musical', label: 'Keys & musical', complete: true },
+  { id: 'ps-midi', label: 'MIDI', complete: true },
+  { id: 'ps-presets', label: 'Presets', complete: true },
+  { id: 'ps-layout', label: 'Layout', complete: true },
+  { id: 'ps-feedback', label: 'Feedback', complete: true },
+  { id: 'ps-visual', label: 'Stage & overlays', complete: true },
 ] as const;
 
 export const SHELL_CATEGORIES = [
@@ -102,6 +115,12 @@ export const NAV: NavItem[] = [
     label: c.label,
     group: 'Editorial' as const,
     keywords: [c.label.toLowerCase(), 'editorial', 'site', 'retail', 'tile', 'band', 'khaki', 'mint', 'sage'],
+  })),
+  ...INSTRUMENT_CATEGORIES.map((c) => ({
+    id: c.id,
+    label: c.label,
+    group: 'Instrument' as const,
+    keywords: [c.label.toLowerCase(), 'instrument', 'plantasonic', 'ps-', 'knob', 'slider', 'piano', 'transport', 'preset'],
   })),
   { id: 'nav-overview', label: 'Navigation Overview', group: 'Navigation', keywords: ['shell', 'framework', 'workspace', 'milestone 3.5'] },
   ...NAVIGATION_CATEGORIES.filter((c) => c.id !== 'nav-overview').map((c) => ({
@@ -401,10 +420,16 @@ export const NAV_FRAMEWORK_PRIMITIVES = [
   'Inspector', 'Workspace', 'Panels', 'Command Palette', 'Search', 'Breadcrumbs',
 ] as const;
 
+/** Instrument components documented under the Instrument group (scss/plantasonic-components.scss). */
 export const PLANTASONIC_M3_COMPONENTS = [
-  'Knob', 'Slider', 'Transport Bar', 'Dock', 'Preset Card', 'Preset Browser',
-  'Parameter Group', 'MIDI Status', 'Piano Keyboard', 'Visualizer Frame',
-  'Notification', 'Overlay', 'Empty State', 'Error State', 'Loading State',
+  'Rotary Knob', 'Linear Slider', 'Vertical Slider', 'Fader Cluster', 'Toggle', 'Segmented Control', 'Stepper', 'Numeric Input', 'Parameter Chip', 'Value Display',
+  'Transport', 'Transport Bar', 'Transport Readout', 'Tempo Display', 'Time Display', 'Status Dot', 'Level Meter', 'Stereo Meter', 'CPU Meter',
+  'Piano Keyboard', 'Note Badge', 'Scale Badge', 'Chord Badge', 'Musical Parameter',
+  'MIDI Status', 'MIDI Device Card', 'MIDI Learn', 'MIDI Activity', 'Velocity Meter', 'Aftertouch',
+  'Preset Card', 'Preset Grid', 'Preset Browser', 'Category Badge', 'Favorite', 'Recent Dot',
+  'Dock', 'Toolbar', 'Sidebar', 'Inspector', 'Floating Panel', 'Section Header', 'Parameter Group', 'Control Cluster', 'Split View',
+  'Notification', 'Banner', 'Empty State', 'Loading Overlay', 'Skeleton', 'Progress Overlay',
+  'Visualizer Frame', 'Stage Container', 'HUD Overlay', 'Debug Overlay', 'Performance Overlay',
 ];
 
 export const SHELL_MODULES = [

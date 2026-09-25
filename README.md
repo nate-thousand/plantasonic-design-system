@@ -353,6 +353,7 @@ npm run site:dev    # from repository root, then open http://localhost:5174
 - 12 Bootstrap category pages with full interaction state coverage
 - Bootstrap Overview with coverage checklist
 - Editorial group: type & tones, top bar & menu, tiles / bands / hero, product page, footer (`scss/editorial.scss`)
+- Instrument group: controls, transport & metering, keys & musical, MIDI, presets, layout, feedback, stage & overlays (`scss/plantasonic-components.scss`)
 - Theme switching (light/dark) without reload via css-theme-bridge
 
 **Foundations + tooling:**

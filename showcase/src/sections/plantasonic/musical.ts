@@ -3,14 +3,26 @@ import { psComponent, psSection } from '../../lib/plantasonic-ui';
 export function renderPsMusical(): string {
   return psSection(
     'Musical Components',
-    'Note, scale, chord, and keyboard reference UI.',
+    'The keys, and the badges that say what is playing: note, scale, chord, parameter.',
     [pianoKeyboard(), noteBadge(), scaleBadge(), chordBadge(), musicalParam()].join(''),
   );
 }
 
 function pianoKeyboard(): string {
-  return psComponent({ name: 'Piano Keyboard', purpose: 'Visual piano key layout for note input display.', description: 'Compact octave reference with white/black keys.', usage: 'ps-piano + ps-piano__key modifiers', tokens: ['--ds-color-surface-raised', '--ds-color-primary'], a11y: ['Each key: button with aria-label note name', 'roving tabindex'] },
-    `<div class="ps-piano" role="group" aria-label="One octave"><button type="button" class="ps-piano__key ps-piano__key--active" aria-label="C4">C</button><button type="button" class="ps-piano__key ps-piano__key--black" aria-label="C#4"></button><button type="button" class="ps-piano__key" aria-label="D4">D</button><button type="button" class="ps-piano__key ps-piano__key--black" aria-label="D#4"></button><button type="button" class="ps-piano__key" aria-label="E4">E</button><button type="button" class="ps-piano__key" aria-label="F4">F</button><button type="button" class="ps-piano__key ps-piano__key--black" aria-label="F#4"></button><button type="button" class="ps-piano__key" aria-label="G4">G</button></div>`);
+  const names = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const keys = Array.from({ length: 17 }, (_, i) => {
+    const n = names[(48 + i) % 12];
+    const black = n.includes('#');
+    return `<button type="button" class="ps-piano__key${black ? ' ps-piano__key--black' : ''}${i === 4 ? ' ps-piano__key--active' : ''}" aria-label="${n}${Math.floor((48 + i) / 12) - 1}">${black ? '' : n}</button>`;
+  }).join('');
+  return psComponent({
+    name: 'Piano Keyboard',
+    purpose: 'The keys. Seventeen from C3 to E4 is what fits a phone in portrait.',
+    description: 'White keys flex equally; sharps overlap them at 58% height. Sharps are hardware black in both themes. --active is the primary green.',
+    usage: 'ps-piano > ps-piano__key (+ --black, --active). Multi-touch, glide and velocity are app behaviour: pointer events + elementFromPoint.',
+    tokens: ['--ds-color-surface-raised', '--ds-color-surface-stage', '--ds-color-primary'],
+    a11y: ['Each key a button with the note name as aria-label', 'computer keyboard mapping in the app (a to ;)'],
+  }, `<div class="ps-piano" role="group" aria-label="Keys, C3 to E4" style="height:9rem;max-width:34rem">${keys}</div>`);
 }
 
 function noteBadge(): string {
